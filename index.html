@@ -1,1 +1,760 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e293b" />
+  <title>KS New Project — Site & Budget Tracker</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --accent: #1e293b;
+      --accent-2: #0f766e;
+      --border: #e2e8f0;
+      --danger: #b91c1c;
+      --ok: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* Status / Top Bar with Tabs */
+    .status-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--accent);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .status-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      white-space: nowrap;
+    }
+
+    .btn-mini {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .status-tabs {
+      display: flex;
+      overflow-x: auto;
+      background: #0f172a;
+      scrollbar-width: none;
+    }
+
+    .status-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 1 0 auto;
+      background: transparent;
+      color: #94a3b8;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: #ffffff;
+      border-bottom-color: #2dd4bf;
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* PIN Lock Overlay */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 340px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      font-size: 24px;
+      letter-spacing: 12px;
+      padding: 10px;
+      margin: 14px 0;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+    }
+
+    .lock-msg {
+      min-height: 18px;
+      font-size: 12px;
+      color: #fca5a5;
+      margin-bottom: 10px;
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px;
+      display: none;
+    }
+
+    .wrap.unlocked { display: block; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .kpi-label { font-size: 11px; color: var(--muted); }
+    .kpi-val { font-size: 18px; font-weight: 700; margin-top: 4px; }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .panel.active { display: block; }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .btn {
+      background: var(--accent-2);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: #475569;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-del {
+      background: #fee2e2;
+      color: var(--danger);
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .item-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .photo-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-cap {
+      padding: 8px;
+      font-size: 11px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 4-Digit PIN Lock Screen -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div style="font-size:16px;font-weight:700;">KS New Project</div>
+      <div style="font-size:12px;color:#94a3b8;margin-top:4px;">30 × 300 ft Site Tracker • 4-Digit PIN</div>
+      <input type="password" id="pinInput" class="pin-input" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="••••" autocomplete="off" />
+      <div class="lock-msg" id="lockMsg"></div>
+      <button class="btn" style="width:100%;" onclick="unlockApp()">Unlock</button>
+    </div>
+  </div>
+
+  <!-- Status Bar with Tabs -->
+  <header class="status-bar">
+    <div class="status-top">
+      <div>
+        <div class="brand-title">KS New Project</div>
+        <div class="brand-sub">30 × 300 ft Plot • v0.1</div>
+      </div>
+      <div class="status-actions">
+        <span class="sync-badge" id="syncBadge">Local / Syncing</span>
+        <button class="btn-mini" onclick="lockApp()">Lock</button>
+      </div>
+    </div>
+    <nav class="status-tabs" id="statusTabs">
+      <button class="tab-btn active" data-tab="phases" onclick="switchTab('phases')">Phases</button>
+      <button class="tab-btn" data-tab="materials" onclick="switchTab('materials')">Material Stock</button>
+      <button class="tab-btn" data-tab="contractors" onclick="switchTab('contractors')">Contractor Ledger</button>
+      <button class="tab-btn" data-tab="photos" onclick="switchTab('photos')">Site Photos</button>
+      <button class="tab-btn" data-tab="budget" onclick="switchTab('budget')">Budget & PIN</button>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="wrap" id="appWrap">
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Planned Budget</div>
+        <div class="kpi-val" id="kpiPlanned">₹0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Total Spent (Mat + Cont + Exp)</div>
+        <div class="kpi-val" id="kpiSpent">₹0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Remaining Budget</div>
+        <div class="kpi-val" id="kpiBalance">₹0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Completed Phases</div>
+        <div class="kpi-val" id="kpiPhases">0</div>
+      </div>
+    </section>
+
+    <!-- 1. Phases Tab -->
+    <section class="panel active" id="panel-phases">
+      <div class="panel-title">Construction Phases</div>
+      <div class="form-grid">
+        <input type="text" id="phaseName" placeholder="Phase (e.g. Front Setback & Footing)" />
+        <input type="text" id="phaseZone" placeholder="Zone (e.g. Front / Rear / 30ft Span)" />
+        <select id="phaseStatus">
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <input type="date" id="phaseDate" />
+      </div>
+      <button class="btn" onclick="addPhase()">Add Phase</button>
+      <div class="list" id="phaseList"></div>
+    </section>
+
+    <!-- 2. Material Stock Tab -->
+    <section class="panel" id="panel-materials">
+      <div class="panel-title">Material Stock & Purchases</div>
+      <div class="form-grid">
+        <input type="text" id="matName" placeholder="Material (e.g. Cement, TMT Steel, Brick)" />
+        <input type="number" id="matQty" placeholder="Qty (e.g. 100)" />
+        <input type="text" id="matUnit" placeholder="Unit (e.g. Bags, Kg, Nos)" />
+        <input type="number" id="matAmount" placeholder="Total Cost (₹)" />
+      </div>
+      <button class="btn" onclick="addMaterial()">Save Material Entry</button>
+      <div class="list" id="materialList"></div>
+    </section>
+
+    <!-- 3. Contractor Ledger Tab -->
+    <section class="panel" id="panel-contractors">
+      <div class="panel-title">Contractor Ledger</div>
+      <div class="form-grid">
+        <input type="text" id="conName" placeholder="Contractor / Mistri Name" />
+        <input type="text" id="conWork" placeholder="Work Scope (e.g. Masonry, Shutter)" />
+        <select id="conType">
+          <option value="Advance / Paid">Advance / Paid</option>
+          <option value="Bill / Work Done">Bill / Work Done</option>
+        </select>
+        <input type="number" id="conAmount" placeholder="Amount (₹)" />
+      </div>
+      <button class="btn" onclick="addContractorEntry()">Add Ledger Entry</button>
+      <div class="list" id="contractorList"></div>
+    </section>
+
+    <!-- 4. Site Photos Tab -->
+    <section class="panel" id="panel-photos">
+      <div class="panel-title">Site Photos</div>
+      <div class="form-grid">
+        <input type="file" id="photoFile" accept="image/*" capture="environment" />
+        <input type="text" id="photoCaption" placeholder="Caption (e.g. Trench depth / Rear gate)" />
+      </div>
+      <button class="btn" onclick="addSitePhoto()">Upload Compressed Photo</button>
+      <div class="note">Photos automatically compress before saving so Firebase Realtime Database stays lightweight.</div>
+      <div class="photo-grid" id="photoList"></div>
+    </section>
+
+    <!-- 5. Budget & PIN Settings Tab -->
+    <section class="panel" id="panel-budget">
+      <div class="panel-title">Project Budget & Extra Expenses</div>
+      <div class="form-grid">
+        <input type="number" id="plannedBudgetInput" placeholder="Set Total Planned Budget (₹)" />
+        <button class="btn" onclick="savePlannedBudget()">Update Budget</button>
+      </div>
+
+      <div class="panel-title" style="margin-top:16px;">Other Site Expense</div>
+      <div class="form-grid">
+        <input type="text" id="expTitle" placeholder="Expense (e.g. Soil test, NOC, Transport)" />
+        <input type="number" id="expAmount" placeholder="Amount (₹)" />
+        <input type="date" id="expDate" />
+      </div>
+      <button class="btn" onclick="addExpense()">Add Expense</button>
+      <div class="list" id="expenseList"></div>
+
+      <div class="panel-title" style="margin-top:18px;">Change 4-Digit PIN</div>
+      <div class="form-grid">
+        <input type="password" id="newPinInput" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="New 4-digit PIN" />
+        <button class="btn-secondary" onclick="changePin()">Save New PIN</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Firebase Realtime Database (Compat SDK for easy single-file use) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    // 1. Replace with your actual Firebase config values
+    const DEFAULT_PIN = "1234";
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "ks-new-project-d4e5f.firebaseapp.com",
+      databaseURL: "https://ks-new-project-d4e5f-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "ks-new-project-d4e5f",
+      storageBucket: "ks-new-project-d4e5f.appspot.com",
+      messagingSenderId: "681331763955",
+      appId: "YOUR_APP_ID"
+    };
+
+    const DB_ROOT = "ks_new_project_v1";
+    let db = null;
+    let useFirebase = false;
+
+    const initialState = {
+      pin: DEFAULT_PIN,
+      plannedBudget: 0,
+      phases: [],
+      materials: [],
+      contractors: [],
+      expenses: [],
+      photos: []
+    };
+
+    let state = structuredClone(initialState);
+
+    function initFirebase() {
+      const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("YOUR_");
+      if (!configured) {
+        document.getElementById("syncBadge").textContent = "Offline Local Mode";
+        return;
+      }
+      try {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.database();
+        useFirebase = true;
+        document.getElementById("syncBadge").textContent = "Firebase Live";
+
+        db.ref(DB_ROOT).on("value", (snap) => {
+          const val = snap.val();
+          if (val) {
+            state = {
+              pin: val.pin || DEFAULT_PIN,
+              plannedBudget: Number(val.plannedBudget || 0),
+              phases: Array.isArray(val.phases) ? val.phases : [],
+              materials: Array.isArray(val.materials) ? val.materials : [],
+              contractors: Array.isArray(val.contractors) ? val.contractors : [],
+              expenses: Array.isArray(val.expenses) ? val.expenses : [],
+              photos: Array.isArray(val.photos) ? val.photos : []
+            };
+            localStorage.setItem(DB_ROOT, JSON.stringify(state));
+            renderAll();
+          }
+        });
+      } catch (err) {
+        console.error(err);
+        document.getElementById("syncBadge").textContent = "Local Fallback";
+      }
+    }
+
+    function loadLocalFallback() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(DB_ROOT));
+        if (saved) state = { ...structuredClone(initialState), ...saved };
+      } catch (_) {}
+    }
+
+    function persistState() {
+      localStorage.setItem(DB_ROOT, JSON.stringify(state));
+      renderAll();
+      if (useFirebase && db) {
+        db.ref(DB_ROOT).set(state).catch((e) => console.error("Firebase save error:", e));
+      }
+    }
+
+    // PIN Lock
+    function unlockApp() {
+      const entered = document.getElementById("pinInput").value.trim();
+      const currentPin = state.pin || DEFAULT_PIN;
+      if (entered === currentPin) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("appWrap").classList.add("unlocked");
+        document.getElementById("lockMsg").textContent = "";
+        document.getElementById("pinInput").value = "";
+        renderAll();
+      } else {
+        document.getElementById("lockMsg").textContent = "Galat PIN. Dobara try karein.";
+      }
+    }
+
+    function lockApp() {
+      document.getElementById("appWrap").classList.remove("unlocked");
+      document.getElementById("lockScreen").style.display = "flex";
+    }
+
+    function changePin() {
+      const nextPin = document.getElementById("newPinInput").value.trim();
+      if (!/^\d{4}$/.test(nextPin)) {
+        alert("Please enter a valid 4-digit numeric PIN.");
+        return;
+      }
+      state.pin = nextPin;
+      document.getElementById("newPinInput").value = "";
+      persistState();
+      alert("4-digit PIN updated.");
+    }
+
+    // Status-bar Tab Switcher
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === "panel-" + tabName);
+      });
+    }
+
+    function fmtINR(num) {
+      return "₹" + Number(num || 0).toLocaleString("en-IN");
+    }
+
+    // CRUD Actions
+    function addPhase() {
+      const name = document.getElementById("phaseName").value.trim();
+      if (!name) return;
+      state.phases.unshift({
+        id: Date.now(),
+        name,
+        zone: document.getElementById("phaseZone").value.trim() || "General",
+        status: document.getElementById("phaseStatus").value,
+        date: document.getElementById("phaseDate").value || new Date().toISOString().slice(0, 10)
+      });
+      document.getElementById("phaseName").value = "";
+      document.getElementById("phaseZone").value = "";
+      persistState();
+    }
+
+    function cyclePhaseStatus(id) {
+      const order = ["Pending", "In Progress", "Completed"];
+      state.phases = state.phases.map((p) => {
+        if (p.id !== id) return p;
+        const next = order[(order.indexOf(p.status) + 1) % order.length];
+        return { ...p, status: next };
+      });
+      persistState();
+    }
+
+    function addMaterial() {
+      const name = document.getElementById("matName").value.trim();
+      const qty = Number(document.getElementById("matQty").value || 0);
+      const unit = document.getElementById("matUnit").value.trim() || "Unit";
+      const amount = Number(document.getElementById("matAmount").value || 0);
+      if (!name || amount <= 0) return;
+      state.materials.unshift({ id: Date.now(), name, qty, unit, amount });
+      document.getElementById("matName").value = "";
+      document.getElementById("matQty").value = "";
+      document.getElementById("matAmount").value = "";
+      persistState();
+    }
+
+    function addContractorEntry() {
+      const name = document.getElementById("conName").value.trim();
+      const work = document.getElementById("conWork").value.trim() || "Site Work";
+      const type = document.getElementById("conType").value;
+      const amount = Number(document.getElementById("conAmount").value || 0);
+      if (!name || amount <= 0) return;
+      state.contractors.unshift({ id: Date.now(), name, work, type, amount });
+      document.getElementById("conName").value = "";
+      document.getElementById("conWork").value = "";
+      document.getElementById("conAmount").value = "";
+      persistState();
+    }
+
+    function savePlannedBudget() {
+      const val = Number(document.getElementById("plannedBudgetInput").value || 0);
+      if (val < 0) return;
+      state.plannedBudget = val;
+      persistState();
+    }
+
+    function addExpense() {
+      const title = document.getElementById("expTitle").value.trim();
+      const amount = Number(document.getElementById("expAmount").value || 0);
+      const date = document.getElementById("expDate").value || new Date().toISOString().slice(0, 10);
+      if (!title || amount <= 0) return;
+      state.expenses.unshift({ id: Date.now(), title, amount, date });
+      document.getElementById("expTitle").value = "";
+      document.getElementById("expAmount").value = "";
+      persistState();
+    }
+
+    function deleteItem(collection, id) {
+      state[collection] = state[collection].filter((item) => item.id !== id);
+      persistState();
+    }
+
+    // Compress image on client before saving
+    function addSitePhoto() {
+      const input = document.getElementById("photoFile");
+      const caption = document.getElementById("photoCaption").value.trim() || "Site Progress";
+      if (!input.files || !input.files[0]) return;
+
+      const file = input.files[0];
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxW = 640;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.65);
+
+          state.photos.unshift({
+            id: Date.now(),
+            caption,
+            dataUrl,
+            date: new Date().toLocaleDateString("en-IN")
+          });
+          input.value = "";
+          document.getElementById("photoCaption").value = "";
+          persistState();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderAll() {
+      const matTotal = state.materials.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const conPaid = state.contractors
+        .filter((x) => x.type === "Advance / Paid")
+        .reduce((s, x) => s + Number(x.amount || 0), 0);
+      const expTotal = state.expenses.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const totalSpent = matTotal + conPaid + expTotal;
+      const remaining = Number(state.plannedBudget || 0) - totalSpent;
+      const doneCount = state.phases.filter((p) => p.status === "Completed").length;
+
+      document.getElementById("kpiPlanned").textContent = fmtINR(state.plannedBudget);
+      document.getElementById("kpiSpent").textContent = fmtINR(totalSpent);
+      document.getElementById("kpiBalance").textContent = fmtINR(remaining);
+      document.getElementById("kpiPhases").textContent = `${doneCount} / ${state.phases.length}`;
+      if (!document.getElementById("plannedBudgetInput").value && state.plannedBudget) {
+        document.getElementById("plannedBudgetInput").value = state.plannedBudget;
+      }
+
+      // Phases
+      document.getElementById("phaseList").innerHTML = state.phases.map((p) => `
+        <div class="item">
+          <div>
+            <strong>${p.name}</strong> — <span>${p.status}</span>
+            <div class="item-meta">Zone: ${p.zone} • Date: ${p.date}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-secondary" onclick="cyclePhaseStatus(${p.id})">Status</button>
+            <button class="btn-del" onclick="deleteItem('phases', ${p.id})">Del</button>
+          </div>
+        </div>
+      `).join("") || `<div class="note">No phases added yet.</div>`;
+
+      // Materials
+      document.getElementById("materialList").innerHTML = state.materials.map((m) => `
+        <div class="item">
+          <div>
+            <strong>${m.name}</strong> (${m.qty} ${m.unit})
+            <div class="item-meta">Cost: ${fmtINR(m.amount)}</div>
+          </div>
+          <button class="btn-del" onclick="deleteItem('materials', ${m.id})">Del</button>
+        </div>
+      `).join("") || `<div class="note">No material entries yet.</div>`;
+
+      // Contractors
+      document.getElementById("contractorList").innerHTML = state.contractors.map((c) => `
+        <div class="item">
+          <div>
+            <strong>${c.name}</strong> — ${c.type} (${fmtINR(c.amount)})
+            <div class="item-meta">Work: ${c.work}</div>
+          </div>
+          <button class="btn-del" onclick="deleteItem('contractors', ${c.id})">Del</button>
+        </div>
+      `).join("") || `<div class="note">No contractor ledger entries yet.</div>`;
+
+      // Expenses
+      document.getElementById("expenseList").innerHTML = state.expenses.map((e) => `
+        <div class="item">
+          <div>
+            <strong>${e.title}</strong> (${fmtINR(e.amount)})
+            <div class="item-meta">Date: ${e.date}</div>
+          </div>
+          <button class="btn-del" onclick="deleteItem('expenses', ${e.id})">Del</button>
+        </div>
+      `).join("") || `<div class="note">No extra expenses added yet.</div>`;
+
+      // Photos
+      document.getElementById("photoList").innerHTML = state.photos.map((ph) => `
+        <div class="photo-card">
+          <img src="${ph.dataUrl}" alt="${ph.caption}" />
+          <div class="photo-cap">
+            <div><strong>${ph.caption}</strong></div>
+            <div class="item-meta">${ph.date}</div>
+            <button class="btn-del" style="margin-top:6px;" onclick="deleteItem('photos', ${ph.id})">Delete</button>
+          </div>
+        </div>
+      `).join("") || `<div class="note">No site photos uploaded yet.</div>`;
+    }
+
+    loadLocalFallback();
+    initFirebase();
+  </script>
+</body>
+</html>
 
