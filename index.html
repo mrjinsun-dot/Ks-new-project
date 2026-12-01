@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KS New Project v2.7 — 30' × 300' Mega Showroom Tracker</title>
+  <title>KS New Project v2.8 — 30' × 300' Mega Showroom Tracker</title>
   <style>
     /* ==================== DESIGN TOKENS & BASE RESET ==================== */
     :root {
@@ -68,6 +68,15 @@
       display: none !important;
     }
 
+    .sr-file-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.001;
+      cursor: pointer;
+    }
+
     .royal-bg {
       background-color: var(--navy-900);
       background-image:
@@ -94,7 +103,7 @@
     .lock-card {
       width: 100%;
       max-width: 360px;
-      background: rgba(15, 23, 42, 0.90);
+      background: rgba(15, 23, 42, 0.92);
       border: 1px solid rgba(251, 191, 36, 0.30);
       border-radius: 24px;
       padding: 24px 20px;
@@ -351,6 +360,7 @@
 
     .sync-dot.online {
       background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
     }
 
     .btn-lock {
@@ -1630,7 +1640,7 @@
         </div>
       </section>
 
-      <!-- TAB 5: साइट डायरी (v2.7 Multi-Photo + Multi-Drive Link Support) -->
+      <!-- TAB 5: साइट डायरी (Multi-Photo + Multi-Drive Link Support) -->
       <section id="pane-diary" class="tab-pane">
         <div class="card">
           <div class="card-head">
@@ -1856,7 +1866,6 @@
   <script>
     const STORAGE_KEY = 'ks_new_project_data';
     const SCHEMA_VERSION = 4;
-    const FIREBASE_PATH = 'ks_new_project';
 
     const DEFAULT_PHASES = [
       { id: 'p1', title: '1. खुदाई और नींव (Excavation & Foundation)', progress: 0, note: '30×300 ft प्लॉट मार्किंग व फुटिंग कार्य' },
@@ -2050,14 +2059,19 @@
     };
 
     window.applyRemoteState = function(remoteData) {
-      applyLoadedData(remoteData);
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(serializeState()));
-      } catch (_) {}
-      if (state.unlocked) renderAll();
+      const localTs = Number(serializeState().updatedAt) || 0;
+      const remoteTs = Number(remoteData && remoteData.updatedAt) || 0;
+      // Merge only when remote has valid data and is newer or local has no entries yet
+      const hasLocalEntries = (state.expenses.length + state.materialLogs.length + state.diary.length) > 0;
+      if (!hasLocalEntries || remoteTs >= localTs) {
+        applyLoadedData(remoteData);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(serializeState()));
+        } catch (_) {}
+        if (state.unlocked) renderAll();
+      }
     };
 
-    // Load saved local data immediately so PIN & records work 100% offline/online
     loadLocalData();
 
     // ==================== HELPERS & MODALS ====================
@@ -3114,44 +3128,47 @@
     }
   </script>
 
-  <!-- ==================== OPTIONAL FIREBASE REALTIME CLOUD SYNC (NON-BLOCKING) ==================== -->
+  <!-- ==================== FIREBASE REALTIME CLOUD SYNC (NON-BLOCKING) ==================== -->
+  <!-- Project: ks-new-project-d4e5f | DB: https://ks-new-project-d4e5f-default-rtdb.asia-southeast1.firebasedatabase.app/ -->
   <script type="module">
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_AUTH_DOMAIN",
-      databaseURL: "YOUR_DATABASE_URL",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_STORAGE_BUCKET",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      // Optional: paste your project's Web API Key & App ID from Firebase Console -> Project Settings if required by your DB rules
+      apiKey: "CONFIGURED_VIA_RTDB_URL",
+      authDomain: "ks-new-project-d4e5f.firebaseapp.com",
+      databaseURL: "https://ks-new-project-d4e5f-default-rtdb.asia-southeast1.firebasedatabase.app/",
+      projectId: "ks-new-project-d4e5f",
+      storageBucket: "ks-new-project-d4e5f.appspot.com",
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:ksnewproject"
     };
 
-    const hasRealFirebase =
-      firebaseConfig.apiKey &&
-      !firebaseConfig.apiKey.includes('YOUR_') &&
-      firebaseConfig.databaseURL &&
-      !firebaseConfig.databaseURL.includes('YOUR_');
+    try {
+      const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+      const { getDatabase, ref, set, onValue } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js');
 
-    if (hasRealFirebase) {
-      try {
-        const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
-        const { getDatabase, ref, set, onValue } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js');
-        const fbApp = initializeApp(firebaseConfig);
-        const db = getDatabase(fbApp);
-        const dbRef = ref(db, 'ks_new_project');
+      const fbApp = initializeApp(firebaseConfig);
+      const db = getDatabase(fbApp);
+      const dbRef = ref(db, 'ks_new_project');
 
-        window.setCloudSyncHooks((payload) => {
-          set(dbRef, payload).catch(err => console.warn('Cloud push error:', err));
-        }, true, 'Cloud Synced');
-
-        onValue(dbRef, (snap) => {
-          const val = snap.val();
-          if (val) window.applyRemoteState(val);
+      window.setCloudSyncHooks((payload) => {
+        set(dbRef, payload).catch(err => {
+          console.warn('Cloud push error:', err);
+          window.setCloudSyncHooks(null, false, 'Local Ready');
         });
-      } catch (err) {
-        console.warn('Firebase module skipped, running local:', err);
+      }, true, 'Cloud Synced');
+
+      onValue(dbRef, (snap) => {
+        const val = snap.val();
+        if (val && typeof val === 'object') {
+          window.applyRemoteState(val);
+        }
+      }, (err) => {
+        console.warn('Cloud listener fallback:', err);
         window.setCloudSyncHooks(null, false, 'Local Ready');
-      }
+      });
+    } catch (err) {
+      console.warn('Firebase module skipped, running local:', err);
+      window.setCloudSyncHooks(null, false, 'Local Ready');
     }
   </script>
 </body>
