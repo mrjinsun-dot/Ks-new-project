@@ -1,762 +1,3159 @@
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1e293b" />
-  <title>KS New Project — Site & Budget Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KS New Project v2.7 — 30' × 300' Mega Showroom Tracker</title>
   <style>
+    /* ==================== DESIGN TOKENS & BASE RESET ==================== */
     :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --accent: #1e293b;
-      --accent-2: #0f766e;
+      --navy-950: #070c18;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --gold-600: #b45309;
+      --gold-500: #d97706;
+      --gold-400: #f59e0b;
+      --gold-300: #fbbf24;
+      --gold-100: #fef3c7;
+      --gold-50: #fffbeb;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --crimson-700: #b91c1c;
+      --crimson-600: #dc2626;
+      --crimson-100: #fee2e2;
+      --crimson-50: #fef2f2;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
       --border: #e2e8f0;
-      --danger: #b91c1c;
-      --ok: #15803d;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 18px 40px rgba(7, 12, 24, 0.34);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Status / Top Bar with Tabs */
-    .status-bar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--accent);
-      color: #fff;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: 15px;
+      line-height: 1.45;
     }
 
-    .status-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      font-size: 13px;
+    .hidden {
+      display: none !important;
     }
 
-    .brand-title {
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.2px;
+    .royal-bg {
+      background-color: var(--navy-900);
+      background-image:
+        radial-gradient(circle at 86% 14%, rgba(217, 119, 6, 0.24), transparent 55%),
+        radial-gradient(circle at 14% 88%, rgba(251, 191, 36, 0.14), transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
     }
 
-    .brand-sub {
-      font-size: 11px;
-      color: #cbd5e1;
-    }
-
-    .status-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .sync-badge {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.14);
-      white-space: nowrap;
-    }
-
-    .btn-mini {
-      background: rgba(255,255,255,0.16);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 11px;
-      cursor: pointer;
-    }
-
-    .status-tabs {
-      display: flex;
-      overflow-x: auto;
-      background: #0f172a;
-      scrollbar-width: none;
-    }
-
-    .status-tabs::-webkit-scrollbar { display: none; }
-
-    .tab-btn {
-      flex: 1 0 auto;
-      background: transparent;
-      color: #94a3b8;
-      border: none;
-      border-bottom: 3px solid transparent;
-      padding: 10px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .tab-btn.active {
-      color: #ffffff;
-      border-bottom-color: #2dd4bf;
-      background: rgba(255,255,255,0.05);
-    }
-
-    /* PIN Lock Overlay */
-    .lock-screen {
+    /* ==================== 4-DIGIT PIN LOCK SCREEN ==================== */
+    #pinLockScreen {
       position: fixed;
       inset: 0;
-      z-index: 50;
-      background: #0f172a;
-      color: #fff;
+      z-index: 9999;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
+      overflow-y: auto;
+      color: #ffffff;
     }
 
     .lock-card {
       width: 100%;
-      max-width: 340px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 14px;
+      max-width: 360px;
+      background: rgba(15, 23, 42, 0.90);
+      border: 1px solid rgba(251, 191, 36, 0.30);
+      border-radius: 24px;
       padding: 24px 20px;
       text-align: center;
+      box-shadow: var(--shadow-lg);
     }
 
-    .pin-input {
-      width: 100%;
-      text-align: center;
-      font-size: 24px;
-      letter-spacing: 12px;
-      padding: 10px;
-      margin: 14px 0;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #fff;
+    .lock-emblem {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+      border: 1px solid rgba(254, 243, 199, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(217, 119, 6, 0.36);
     }
 
-    .lock-msg {
-      min-height: 18px;
+    .lock-title-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .lock-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .ver-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(251, 191, 36, 0.20);
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      color: var(--gold-300);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .lock-sub {
       font-size: 12px;
-      color: #fca5a5;
-      margin-bottom: 10px;
+      font-weight: 600;
+      color: var(--gold-300);
+      margin-top: 3px;
     }
 
-    /* Main Container */
-    .wrap {
-      max-width: 920px;
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 22px 0 8px;
+    }
+
+    .pin-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      background: rgba(30, 41, 59, 0.92);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--gold-300);
+      border-color: #ffffff;
+      transform: scale(1.18);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.72);
+    }
+
+    .pin-status {
+      min-height: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .pin-status.error { color: #fda4af; }
+    .pin-status.warn { color: var(--gold-300); }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 280px;
       margin: 0 auto;
-      padding: 14px;
+    }
+
+    .key-btn {
+      height: 56px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(30, 41, 59, 0.92);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+
+    .key-btn:active {
+      transform: scale(0.93);
+      background: var(--gold-500);
+      color: #ffffff;
+    }
+
+    .key-btn.key-clear {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-300);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .key-btn.key-back {
+      background: rgba(15, 23, 42, 0.95);
+      color: #e2e8f0;
+    }
+
+    .lock-hint {
+      margin-top: 16px;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    .lock-hint strong {
+      color: #f8fafc;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-10px); }
+      40%, 80% { transform: translateX(10px); }
+    }
+
+    .shake {
+      animation: shakeAnim 0.36s ease-in-out;
+    }
+
+    /* ==================== TOP STATUS BAR WITH INTEGRATED 5 TABS ==================== */
+    #appShell {
+      min-height: 100vh;
+      padding-bottom: 36px;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy-900);
+      color: #ffffff;
+      border-bottom: 2px solid rgba(217, 119, 6, 0.48);
+      box-shadow: 0 6px 20px rgba(9, 14, 26, 0.28);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 9px 12px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(254, 243, 199, 0.4);
+    }
+
+    .brand-title-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--gold-300);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sync-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-400);
+    }
+
+    .sync-dot.online {
+      background: #10b981;
+    }
+
+    .btn-lock {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      background: rgba(217, 119, 6, 0.22);
+      color: var(--gold-300);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-lock:active {
+      background: var(--crimson-600);
+      border-color: var(--crimson-600);
+      color: #ffffff;
+    }
+
+    .status-tabs-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 4px 12px 9px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .tab-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .tab-strip::-webkit-scrollbar {
       display: none;
     }
 
-    .wrap.unlocked { display: block; }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(30, 41, 59, 0.88);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+      color: #ffffff;
+      border-color: rgba(254, 243, 199, 0.55);
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.35);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 12px;
+    }
+
+    /* ==================== 4 KPI CARDS STATUS BAR ==================== */
+    .status-bar {
+      border-radius: var(--radius-xl);
+      padding: 13px;
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(251, 191, 36, 0.22);
       margin-bottom: 14px;
     }
 
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .kpi-label { font-size: 11px; color: var(--muted); }
-    .kpi-val { font-size: 18px; font-weight: 700; margin-top: 4px; }
-
-    .panel {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .panel.active { display: block; }
-
-    .panel-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .form-grid {
+    .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    @media (min-width: 720px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-card {
+      background: rgba(30, 41, 59, 0.80);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: var(--radius-lg);
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .btn-edit-kpi {
+      padding: 2px 7px;
+      border-radius: 7px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(217, 119, 6, 0.26);
+      color: var(--gold-300);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-edit-kpi:active {
+      background: var(--gold-500);
+      color: #ffffff;
+    }
+
+    .kpi-val {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-val.gold { color: var(--gold-300); }
+    .kpi-val.emerald { color: #34d399; }
+    .kpi-val.crimson { color: #fb7185; }
+
+    .kpi-note {
+      font-size: 10.5px;
+      color: #94a3b8;
+      margin-top: 3px;
+    }
+
+    .mini-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-500), var(--gold-300));
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+      animation: tabFade 0.2s ease-out;
+    }
+
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== CARDS, PROGRESS & BUTTONS ==================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
-    input, select, textarea {
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-900);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .bar-track {
       width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
-      background: var(--surface-2);
-      color: var(--ink);
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .bar-fill-gold {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy-800), var(--gold-500));
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .bar-fill-emerald {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald-600), #10b981);
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .bar-fill-crimson {
+      height: 100%;
+      background: linear-gradient(90deg, var(--crimson-600), #f43f5e);
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .cat-row {
+      margin-bottom: 11px;
+    }
+
+    .cat-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .cat-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+
+    .cat-track {
+      width: 100%;
+      height: 8px;
+      background: #f1f5f9;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .cat-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy-900), var(--gold-500));
+      border-radius: var(--radius-pill);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .action-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
 
     .btn {
-      background: var(--accent-2);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
+      transition: transform 0.08s ease;
+      user-select: none;
+      text-decoration: none;
     }
 
-    .btn-secondary {
-      background: #475569;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 12px;
-      cursor: pointer;
+    .btn:active {
+      transform: scale(0.97);
     }
+
+    .btn-navy { background: var(--navy-900); color: #ffffff; }
+    .btn-gold { background: var(--gold-500); color: #ffffff; }
+    .btn-emerald { background: var(--emerald-600); color: #ffffff; }
+    .btn-blue { background: var(--blue-600); color: #ffffff; }
+    .btn-outline { background: var(--bg-subtle); color: var(--text-main); border-color: var(--border); }
+    .btn-gold-soft { background: var(--gold-100); color: var(--gold-600); border-color: #fde68a; }
+    .btn-blue-soft { background: var(--blue-50); color: var(--blue-700); border-color: var(--blue-100); }
 
     .btn-del {
-      background: #fee2e2;
-      color: var(--danger);
-      border: none;
-      border-radius: 6px;
-      padding: 5px 8px;
-      font-size: 11px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--crimson-100);
+      background: var(--crimson-50);
+      color: var(--crimson-600);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .list {
+    /* ==================== FORMS & INPUTS ==================== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .form-group {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 4px;
     }
 
-    .item {
+    .form-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold-500);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    /* ==================== PHASES, LEDGER, STOCK & HYBRID DIARY ==================== */
+    .phase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .phase-card.done {
+      border-color: #6ee7b7;
+      background: linear-gradient(to bottom, #ffffff, #f0fdf4);
+    }
+
+    .phase-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+    }
+
+    .phase-num {
+      width: 30px;
+      height: 30px;
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
+      background: var(--navy-900);
+      color: var(--gold-300);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    .item-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
-
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
+    .phase-card.done .phase-num {
+      background: var(--emerald-600);
+      color: #ffffff;
     }
 
-    .photo-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--surface-2);
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
     }
 
-    .photo-card img {
+    .badge-pending { background: #f1f5f9; color: #475569; }
+    .badge-running { background: var(--gold-100); color: var(--gold-600); }
+    .badge-done { background: var(--emerald-100); color: var(--emerald-700); }
+    .badge-low { background: var(--crimson-100); color: var(--crimson-700); }
+    .badge-drive { background: var(--blue-100); color: var(--blue-700); }
+
+    input[type="range"].slider {
+      -webkit-appearance: none;
       width: 100%;
-      height: 120px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: var(--radius-pill);
+      outline: none;
+      margin: 12px 0 8px;
+    }
+
+    input[type="range"].slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--gold-500);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    .quick-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .q-btn {
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .q-btn.active {
+      background: var(--gold-500);
+      color: #ffffff;
+      border-color: var(--gold-500);
+    }
+
+    .party-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .party-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .party-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .party-chip.active {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--navy-900);
+    }
+
+    .party-amt {
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-100);
+      color: var(--gold-600);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .list-item {
+      padding: 12px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .list-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .stock-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .stock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .stock-card {
+      padding: 13px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .stock-card.low {
+      border-color: #fca5a5;
+      background: #fff8f8;
+    }
+
+    .stock-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .stock-cell {
+      padding: 6px 4px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+    }
+
+    .stock-cell.bal {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #ffffff;
+    }
+
+    .seg-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      background: #e2e8f0;
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+    }
+
+    .seg-btn {
+      padding: 8px;
+      border: none;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-sub);
+    }
+
+    .seg-btn.in-active { background: var(--emerald-600); color: #ffffff; }
+    .seg-btn.out-active { background: var(--gold-500); color: #ffffff; }
+    .seg-btn.drive-active { background: var(--blue-600); color: #ffffff; }
+    .seg-btn.cam-active { background: var(--navy-900); color: #ffffff; }
+
+    .hybrid-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      background: var(--bg-subtle);
+    }
+
+    .drive-input-row {
+      display: flex;
+      gap: 7px;
+      align-items: stretch;
+    }
+
+    .drive-input-row .form-control {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .drive-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    .drive-card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--blue-600);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .upload-drop {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius-lg);
+      padding: 15px 12px;
+      text-align: center;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .upload-drop:active {
+      border-color: var(--gold-500);
+      background: var(--gold-50);
+    }
+
+    .overlay-file-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.001;
+      cursor: pointer;
+      z-index: 5;
+      font-size: 16px;
+    }
+
+    .cam-btn-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      display: flex;
+    }
+
+    .cam-btn-wrap .btn {
+      width: 100%;
+    }
+
+    .cam-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .diary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .diary-img {
+      width: 100%;
+      max-height: 230px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .multi-thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .multi-thumb-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .thumb-tile {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      aspect-ratio: 4 / 3;
+    }
+
+    .thumb-tile img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       display: block;
+      cursor: pointer;
     }
 
-    .photo-cap {
-      padding: 8px;
-      font-size: 11px;
+    .thumb-remove {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(185, 28, 28, 0.92);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .note {
+    .drive-link-pill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .diary-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* ==================== MODALS & TOASTS ==================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(9, 14, 26, 0.78);
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-x {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      color: var(--text-sub);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .err-box {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--crimson-50);
+      border: 1px solid var(--crimson-100);
+      color: var(--crimson-700);
       font-size: 12px;
-      color: var(--muted);
+      font-weight: 600;
       margin-top: 8px;
+    }
+
+    #toastBox {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 11000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-left: 4px solid var(--gold-400);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      max-width: 380px;
+      width: 100%;
+    }
+
+    .toast.error {
+      border-left-color: var(--crimson-600);
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 22px 12px;
+      color: var(--text-muted);
+      font-size: 13px;
     }
   </style>
 </head>
 <body>
 
-  <!-- 4-Digit PIN Lock Screen -->
-  <div class="lock-screen" id="lockScreen">
+  <!-- ==================== 4-DIGIT SECURITY PIN LOCK SCREEN ==================== -->
+  <div id="pinLockScreen" class="royal-bg">
     <div class="lock-card">
-      <div style="font-size:16px;font-weight:700;">KS New Project</div>
-      <div style="font-size:12px;color:#94a3b8;margin-top:4px;">30 × 300 ft Site Tracker • 4-Digit PIN</div>
-      <input type="password" id="pinInput" class="pin-input" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="••••" autocomplete="off" />
-      <div class="lock-msg" id="lockMsg"></div>
-      <button class="btn" style="width:100%;" onclick="unlockApp()">Unlock</button>
+      <div class="lock-emblem" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <rect x="9" y="10" width="6" height="5" rx="1"/>
+          <path d="M10 10V8a2 2 0 1 1 4 0v2"/>
+        </svg>
+      </div>
+      <div class="lock-title-row">
+        <h1 class="lock-title">KS New Project</h1>
+        <span class="ver-pill">v2.8</span>
+      </div>
+      <p class="lock-sub">30' × 300' Mega Showroom • Ground to Finish Tracker</p>
+
+      <div id="pinDots" class="pin-dots">
+        <span id="dot0" class="pin-dot"></span>
+        <span id="dot1" class="pin-dot"></span>
+        <span id="dot2" class="pin-dot"></span>
+        <span id="dot3" class="pin-dot"></span>
+      </div>
+
+      <div id="pinMsg" class="pin-status">4-अंकीय सुरक्षा PIN दर्ज करें</div>
+
+      <div class="keypad">
+        <button type="button" class="key-btn" onclick="pressPinDigit('1')">1</button>
+        <button type="button" class="key-btn" onclick="pressPinDigit('2')">2</button>
+        <button type="button" class="key-btn" onclick="pressPinDigit('3')">3</button>
+        <button type="button" class="key-btn" onclick="pressPinDigit('4')">4</button>
+        <button type="button" class="key-btn" onclick="pressPinDigit('5')">5</button>
+        <button type="button" class="key-btn" onclick="pressPinDigit('6')">6</button>
+        <button type="button" class="key-btn" onclick="pressPinDigit('7')">7</button>
+        <button type="button" class="key-btn" onclick="pressPinDigit('8')">8</button>
+        <button type="button" class="key-btn" onclick="pressPinDigit('9')">9</button>
+        <button type="button" class="key-btn key-clear" onclick="clearPin()">Clear</button>
+        <button type="button" class="key-btn" onclick="pressPinDigit('0')">0</button>
+        <button type="button" class="key-btn key-back" onclick="backspacePin()" aria-label="Backspace">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+            <line x1="18" y1="9" x2="12" y2="15"/>
+            <line x1="12" y1="9" x2="18" y2="15"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="lock-hint">Default PIN: <strong>1234</strong></p>
     </div>
   </div>
 
-  <!-- Status Bar with Tabs -->
-  <header class="status-bar">
-    <div class="status-top">
-      <div>
-        <div class="brand-title">KS New Project</div>
-        <div class="brand-sub">30 × 300 ft Plot • v0.1</div>
+  <!-- ==================== MAIN APPLICATION SHELL ==================== -->
+  <div id="appShell" class="hidden">
+    <!-- Top Sticky Status Bar with Integrated 5 Navigation Tabs -->
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="brand-box">
+          <div class="brand-badge">KS</div>
+          <div style="min-width: 0;">
+            <div class="brand-title-line">
+              <div class="brand-title">KS New Project</div>
+              <span class="ver-pill">v2.8</span>
+            </div>
+            <div class="brand-sub">30' × 300' Mega Showroom • Ground to Finish Tracker</div>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="sync-chip">
+            <span id="syncDot" class="sync-dot"></span>
+            <span id="syncLabel">Local Ready</span>
+          </div>
+          <button type="button" class="btn-lock" onclick="lockApp()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span>Lock</span>
+          </button>
+        </div>
       </div>
-      <div class="status-actions">
-        <span class="sync-badge" id="syncBadge">Local / Syncing</span>
-        <button class="btn-mini" onclick="lockApp()">Lock</button>
+
+      <div class="status-tabs-wrap">
+        <nav class="tab-strip" aria-label="Project Sections">
+          <button type="button" class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">डैशबोर्ड</button>
+          <button type="button" class="tab-btn" data-tab="phases" onclick="switchTab('phases')">चरण / माइलस्टोन</button>
+          <button type="button" class="tab-btn" data-tab="expenses" onclick="switchTab('expenses')">खर्च और ठेकेदार</button>
+          <button type="button" class="tab-btn" data-tab="materials" onclick="switchTab('materials')">मटेरियल स्टॉक</button>
+          <button type="button" class="tab-btn" data-tab="diary" onclick="switchTab('diary')">साइट डायरी</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- 4 Budget / Progress KPI Cards Status Bar -->
+      <section class="status-bar royal-bg">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">कुल बजट (Total Budget)</span>
+              <button type="button" class="btn-edit-kpi" onclick="openModal('budgetModal')">Edit</button>
+            </div>
+            <div id="kpiBudget" class="kpi-val gold">₹1,50,00,000</div>
+            <div class="kpi-note">अनुमानित शोरूम बजट</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">कुल खर्च (Total Spent)</span>
+            </div>
+            <div id="kpiSpent" class="kpi-val">₹0</div>
+            <div id="kpiSpentNote" class="kpi-note">0% बजट उपयोग</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">शेष बजट (Remaining)</span>
+            </div>
+            <div id="kpiRemaining" class="kpi-val emerald">₹1,50,00,000</div>
+            <div id="kpiRemainingNote" class="kpi-note">उपलब्ध शेष राशि</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">कुल प्रगति (Progress)</span>
+            </div>
+            <div id="kpiProgress" class="kpi-val gold">0%</div>
+            <div class="mini-track">
+              <div id="kpiProgressFill" class="mini-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: डैशबोर्ड -->
+      <section id="pane-dashboard" class="tab-pane active">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">बजट उपयोग स्थिति (Budget Utilization)</div>
+              <div class="card-sub">कुल बजट बनाम अब तक का खर्च</div>
+            </div>
+            <strong id="dashPctText" style="font-size: 16px; color: var(--gold-600);">0%</strong>
+          </div>
+          <div class="bar-track">
+            <div id="dashPctBar" class="bar-fill-gold" style="width: 0%;"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-top: 6px;">
+            <span>खर्च: <strong id="dashSpentVal" style="color: var(--text-main);">₹0</strong></span>
+            <span>कुल बजट: <strong id="dashBudgetVal" style="color: var(--text-main);">₹1,50,00,000</strong></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">श्रेणीवार खर्च (Category-Wise Kharch)</div>
+              <div class="card-sub">किस श्रेणी में कितना भुगतान हुआ</div>
+            </div>
+          </div>
+          <div id="categoryBreakdown"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">बैकअप, एक्सपोर्ट और PIN सुरक्षा</div>
+              <div class="card-sub">CSV रिपोर्ट, JSON बैकअप/रीस्टोर और 4-डिजिट PIN बदलें</div>
+            </div>
+          </div>
+          <div class="action-grid">
+            <button type="button" class="btn btn-emerald" onclick="exportCSV()">Export CSV</button>
+            <button type="button" class="btn btn-navy" onclick="backupJSON()">Backup JSON</button>
+            <label class="btn btn-outline" style="margin: 0; position: relative;">
+              <span>Restore JSON</span>
+              <input type="file" accept=".json,application/json" onchange="handleRestoreJSON(event)" class="sr-file-input" />
+            </label>
+            <button type="button" class="btn btn-gold-soft" onclick="openChangePinModal()">PIN बदलें</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">हालिया गतिविधियाँ (Recent Activity)</div>
+              <div class="card-sub">नवीनतम खर्च, स्टॉक और साइट डायरी अपडेट</div>
+            </div>
+          </div>
+          <div id="recentActivity"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: चरण / माइलस्टोन -->
+      <section id="pane-phases" class="tab-pane">
+        <div id="phasesList"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">+ नया निर्माण चरण जोड़ें</div>
+              <div class="card-sub">30' × 300' शोरूम के किसी अतिरिक्त चरण को जोड़ें</div>
+            </div>
+          </div>
+          <form onsubmit="handleAddPhase(event)" class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="newPhaseTitle">चरण का नाम *</label>
+              <input type="text" id="newPhaseTitle" class="form-control" required placeholder="जैसे: पार्किंग पेवर ब्लॉक और गेट" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newPhaseNote">नोट / विवरण</label>
+              <input type="text" id="newPhaseNote" class="form-control" placeholder="संक्षिप्त विवरण..." />
+            </div>
+            <button type="submit" class="btn btn-gold">नया चरण सेव करें</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: खर्च और ठेकेदार -->
+      <section id="pane-expenses" class="tab-pane">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">+ नया खर्च / ठेकेदार पेमेंट दर्ज करें</div>
+              <div class="card-sub">हर भुगतान का पार्टीवार और तारीखवार हिसाब रखें</div>
+            </div>
+          </div>
+
+          <form onsubmit="handleAddExpense(event)" class="form-grid cols-2">
+            <div class="form-group">
+              <label class="form-label" for="expDate">तारीख *</label>
+              <input type="date" id="expDate" class="form-control" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="expCategory">श्रेणी *</label>
+              <select id="expCategory" class="form-control" required>
+                <option value="सिविल कार्य">सिविल कार्य (Civil Work)</option>
+                <option value="मटेरियल खरीद">मटेरियल खरीद (Material)</option>
+                <option value="इलेक्ट्रिकल/प्लंबिंग">इलेक्ट्रिकल / प्लंबिंग (MEP)</option>
+                <option value="ग्लास/फसाड">ग्लास / फसाड (Glass Facade)</option>
+                <option value="इंटीरियर/फर्नीचर">इंटीरियर / फर्नीचर (Interiors)</option>
+                <option value="अन्य">अन्य (Other)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="expParty">ठेकेदार / पार्टी का नाम *</label>
+              <input type="text" id="expParty" list="partyDatalist" class="form-control" required placeholder="जैसे: शर्मा कंस्ट्रक्शन / राजू मिस्त्री" />
+              <datalist id="partyDatalist"></datalist>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="expAmount">राशि ₹ *</label>
+              <input type="number" id="expAmount" class="form-control" required min="1" step="any" placeholder="0" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="expMode">भुगतान माध्यम</label>
+              <select id="expMode" class="form-control">
+                <option value="Cash">Cash (नकद)</option>
+                <option value="UPI">UPI</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cheque">Cheque</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="expNote">नोट / बिल नंबर</label>
+              <input type="text" id="expNote" class="form-control" placeholder="बिल नं. या कार्य विवरण" />
+            </div>
+
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" class="btn btn-navy" style="width: 100%;">खर्च / पेमेंट सेव करें</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">ठेकेदार / पार्टी खाता</div>
+              <div class="card-sub">पार्टी चिप पर टैप करके उसका हिसाब फ़िल्टर करें</div>
+            </div>
+            <button type="button" id="clearPartyBtn" class="btn btn-outline hidden" style="padding: 5px 10px; font-size: 11px;" onclick="clearPartyFilter()">सभी दिखाएं</button>
+          </div>
+          <div id="partyChips" class="party-strip"></div>
+
+          <div class="form-grid cols-3" style="margin-top: 12px;">
+            <input type="text" id="expSearch" class="form-control" placeholder="पार्टी या नोट खोजें..." oninput="renderExpenses()" />
+            <select id="expFilterCat" class="form-control" onchange="renderExpenses()">
+              <option value="">सभी श्रेणियां</option>
+              <option value="सिविल कार्य">सिविल कार्य</option>
+              <option value="मटेरियल खरीद">मटेरियल खरीद</option>
+              <option value="इलेक्ट्रिकल/प्लंबिंग">इलेक्ट्रिकल/प्लंबिंग</option>
+              <option value="ग्लास/फसाड">ग्लास/फसाड</option>
+              <option value="इंटीरियर/फर्नीचर">इंटीरियर/फर्नीचर</option>
+              <option value="अन्य">अन्य</option>
+            </select>
+            <select id="expFilterMode" class="form-control" onchange="renderExpenses()">
+              <option value="">सभी माध्यम</option>
+              <option value="Cash">Cash</option>
+              <option value="UPI">UPI</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Cheque">Cheque</option>
+            </select>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin: 12px 0 8px; padding: 8px 12px; background: var(--gold-50); border: 1px solid #fde68a; border-radius: 10px; font-size: 12.5px;">
+            <span id="expCount" style="font-weight: 700; color: var(--text-sub);">0 एंट्री</span>
+            <span style="font-weight: 800; color: var(--navy-900);">कुल योग: <span id="expSum">₹0</span></span>
+          </div>
+
+          <div id="expensesList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: मटेरियल स्टॉक -->
+      <section id="pane-materials" class="tab-pane">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">लाइव मटेरियल स्टॉक</div>
+              <div class="card-sub">आवक, खपत और उपलब्ध शेष स्टॉक</div>
+            </div>
+          </div>
+          <div id="stockCards" class="stock-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">आवक / खपत दर्ज करें</div>
+              <div class="card-sub">साइट पर आए या इस्तेमाल हुए मटेरियल की एंट्री करें</div>
+            </div>
+          </div>
+
+          <div class="seg-toggle">
+            <button type="button" id="segIn" class="seg-btn in-active" onclick="setStockType('inward')">+ आवक (Inward)</button>
+            <button type="button" id="segOut" class="seg-btn" onclick="setStockType('consume')">- खपत (Consumption)</button>
+          </div>
+
+          <form onsubmit="handleAddStock(event)" class="form-grid cols-2">
+            <div class="form-group">
+              <label class="form-label" for="matDate">तारीख *</label>
+              <input type="date" id="matDate" class="form-control" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="matItem">मटेरियल चुनें *</label>
+              <select id="matItem" class="form-control" required></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="matQty">मात्रा *</label>
+              <input type="number" id="matQty" class="form-control" required min="0.1" step="any" placeholder="0" />
+            </div>
+
+            <div id="matAmtGroup" class="form-group">
+              <label class="form-label" for="matAmt">कुल राशि ₹ (Optional)</label>
+              <input type="number" id="matAmt" class="form-control" min="0" step="any" placeholder="0" />
+            </div>
+
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label class="form-label" for="matNote">सप्लायर / कार्य स्थान</label>
+              <input type="text" id="matNote" class="form-control" placeholder="जैसे: श्रीराम ट्रेडर्स / कॉलम ढलाई" />
+            </div>
+
+            <div id="matAutoExpGroup" style="grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-sub);">
+              <input type="checkbox" id="matAutoExp" checked style="width: 16px; height: 16px; accent-color: var(--emerald-600);" />
+              <label for="matAutoExp">राशि दर्ज होने पर इसे 'खर्च' खाते में भी ऑटो-जोड़ें</label>
+            </div>
+
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" id="matSubmit" class="btn btn-emerald" style="width: 100%;">आवक (Inward) सेव करें</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">स्टॉक लेनदेन इतिहास</div>
+          </div>
+          <div id="stockHistory"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: साइट डायरी (v2.7 Multi-Photo + Multi-Drive Link Support) -->
+      <section id="pane-diary" class="tab-pane">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">+ दैनिक साइट डायरी व फोटो (v2.8 Multi-Photo)</div>
+              <div class="card-sub">एक साथ कई कैमरा/गैलरी फोटो या कई Google Drive लिंक जोड़ें</div>
+            </div>
+          </div>
+
+          <form onsubmit="handleAddDiary(event)" class="form-grid">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="diaryDate">तारीख *</label>
+                <input type="date" id="diaryDate" class="form-control" required />
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="diaryMistri">मिस्त्री</label>
+                  <input type="number" id="diaryMistri" class="form-control" min="0" value="0" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="diaryHelper">हेल्पर</label>
+                  <input type="number" id="diaryHelper" class="form-control" min="0" value="0" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid cols-2">
+              <div class="form-group">
+                <label class="form-label" for="diaryZone">ज़ोन / श्रेणी टैग (Zone Tag)</label>
+                <select id="diaryZone" class="form-control">
+                  <option value="Front Setback">Front Setback</option>
+                  <option value="30-ft Beam / Column">30-ft Beam / Column</option>
+                  <option value="Foundation / Civil">Foundation / Civil</option>
+                  <option value="Material Stock">Material Stock</option>
+                  <option value="Electrical / Plumbing">Electrical / Plumbing</option>
+                  <option value="Finishing / Interior">Finishing / Interior</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="diaryCaption">फोटो शीर्षक / कैप्शन (Photo Title)</label>
+                <input type="text" id="diaryCaption" class="form-control" placeholder="जैसे: 30-ft क्लियर-स्पैन बीम शटरिंग" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="diaryWork">आज का कार्य विवरण *</label>
+              <textarea id="diaryWork" class="form-control" required placeholder="जैसे: 30 ft फ्रंट के कॉलम और बीम शटरिंग का कार्य प्रगति पर..."></textarea>
+            </div>
+
+            <!-- Hybrid Photo Attachment Box -->
+            <div class="hybrid-box">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
+                <span class="form-label">फोटो अटैचमेंट (Drive लिंक या कैमरा फोटो — वैकल्पिक)</span>
+                <div id="attachBadges" style="display: flex; gap: 5px; flex-wrap: wrap;"></div>
+              </div>
+
+              <div class="seg-toggle" style="margin-bottom: 10px;">
+                <button type="button" id="photoModeDrive" class="seg-btn drive-active" onclick="setPhotoMode('drive')">Google Drive लिंक (HD)</button>
+                <button type="button" id="photoModeCam" class="seg-btn" onclick="setPhotoMode('camera')">डायरेक्ट कैमरा / गैलरी</button>
+              </div>
+
+              <!-- Panel A: Multiple Google Drive Links -->
+              <div id="driveInputSection">
+                <div class="form-group">
+                  <label class="form-label" for="diaryDriveUrl">Google Drive Photo / Folder Link पेस्ट करें (1 या अधिक)</label>
+                  <div class="drive-input-row">
+                    <input type="url" id="diaryDriveUrl" class="form-control" placeholder="https://drive.google.com/file/d/... लिंक पेस्ट करें" onkeydown="if(event.key==='Enter'){event.preventDefault();addDriveLinkToDraft();}" />
+                    <button type="button" class="btn btn-blue" style="padding: 8px 11px; font-size: 11.5px; white-space: nowrap;" onclick="addDriveLinkToDraft()">+ लिंक जोड़ें</button>
+                  </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 5px; flex-wrap: wrap;">
+                  <span style="font-size: 11px; color: var(--text-muted);">Drive शेयरिंग <strong>"Anyone with the link"</strong> रखें।</span>
+                  <button type="button" class="btn btn-blue-soft" style="padding: 4px 9px; font-size: 11px;" onclick="pasteAndAddDriveLink()">Clipboard से पेस्ट कर जोड़ें</button>
+                </div>
+
+                <!-- Draft Drive Links List & Thumbnails -->
+                <div id="driveDraftList" class="drive-link-pill-list hidden"></div>
+              </div>
+
+              <!-- Panel B: Direct Camera / Multi-Select Gallery Photo Upload -->
+              <div id="cameraInputSection" class="hidden">
+                <div class="upload-drop" onclick="triggerFileInput('diaryPhoto')">
+                  <input type="file" id="diaryPhoto" accept="image/*" multiple onchange="handlePhotoPick(event)" class="overlay-file-input" />
+                  <div id="photoPrompt" style="font-size: 13px; font-weight: 700; color: var(--navy-900);">गैलरी से एक साथ कई फोटो या कैमरा चुनें</div>
+                  <div id="photoSubPrompt" style="font-size: 11px; color: var(--text-muted); margin-top: 3px;">यहाँ टैप करें (Multi-Select • ऑटो-कंप्रेस 900px JPEG)</div>
+                </div>
+
+                <div class="cam-btn-row">
+                  <div class="cam-btn-wrap" onclick="triggerFileInput('diaryCamDirect')">
+                    <input type="file" id="diaryCamDirect" accept="image/*" capture="environment" onchange="handlePhotoPick(event)" class="overlay-file-input" />
+                    <span class="btn btn-navy" style="padding: 9px 10px; font-size: 12px;">+ कैमरा से खींचें</span>
+                  </div>
+                  <div class="cam-btn-wrap" onclick="triggerFileInput('diaryGalleryDirect')">
+                    <input type="file" id="diaryGalleryDirect" accept="image/*" multiple onchange="handlePhotoPick(event)" class="overlay-file-input" />
+                    <span class="btn btn-outline" style="padding: 9px 10px; font-size: 12px;">+ गैलरी (Multiple)</span>
+                  </div>
+                </div>
+
+                <div id="photoThumbWrap" class="hidden" style="margin-top: 10px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <span id="photoFileMeta" style="font-size: 11.5px; font-weight: 700; color: var(--emerald-700);"></span>
+                    <button type="button" class="btn btn-outline" style="padding: 4px 9px; font-size: 11px;" onclick="clearPhotoPick()">सभी हटाएं</button>
+                  </div>
+                  <div id="photoDraftGrid" class="multi-thumb-grid"></div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-gold">साइट डायरी सेव करें</button>
+          </form>
+        </div>
+
+        <!-- Date & Zone Tag Filter Bar -->
+        <div class="card" style="padding: 13px;">
+          <div class="card-head" style="margin-bottom: 8px;">
+            <div class="card-title" style="font-size: 14px;">साइट डायरी फ़िल्टर (Date & Zone Tag)</div>
+            <button type="button" id="clearDiaryFilterBtn" class="btn btn-outline hidden" style="padding: 4px 9px; font-size: 11px;" onclick="clearDiaryFilters()">फ़िल्टर हटाएं</button>
+          </div>
+          <div class="form-grid cols-2">
+            <input type="date" id="diaryFilterDate" class="form-control" onchange="renderDiary()" />
+            <select id="diaryFilterZone" class="form-control" onchange="renderDiary()">
+              <option value="">सभी ज़ोन / टैग (All Tags)</option>
+              <option value="Front Setback">Front Setback</option>
+              <option value="30-ft Beam / Column">30-ft Beam / Column</option>
+              <option value="Foundation / Civil">Foundation / Civil</option>
+              <option value="Material Stock">Material Stock</option>
+              <option value="Electrical / Plumbing">Electrical / Plumbing</option>
+              <option value="Finishing / Interior">Finishing / Interior</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="diaryList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODALS (DEFAULT HIDDEN) ==================== -->
+  <div id="budgetModal" class="modal-backdrop" onclick="closeModal('budgetModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <strong style="font-size: 16px; color: var(--navy-900);">कुल बजट अपडेट करें</strong>
+        <button type="button" class="modal-x" onclick="closeModal('budgetModal')">×</button>
+      </div>
+      <form onsubmit="handleBudgetSave(event)">
+        <div class="form-group">
+          <label class="form-label" for="budgetInput">नया अनुमानित बजट ₹ (INR) *</label>
+          <input type="number" id="budgetInput" class="form-control" required min="1000" step="any" />
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" onclick="closeModal('budgetModal')">रद्द करें</button>
+          <button type="submit" class="btn btn-gold">बजट सेव करें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="changePinModal" class="modal-backdrop" onclick="closeModal('changePinModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <strong style="font-size: 16px; color: var(--navy-900);">सुरक्षा PIN बदलें (Change PIN)</strong>
+        <button type="button" class="modal-x" onclick="closeModal('changePinModal')">×</button>
+      </div>
+      <form onsubmit="handlePinUpdate(event)" class="form-grid">
+        <div class="form-group">
+          <label class="form-label" for="currPinInput">वर्तमान 4-अंकीय PIN *</label>
+          <input type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" id="currPinInput" class="form-control" required placeholder="••••" style="text-align: center; letter-spacing: 6px; font-weight: 800;" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="newPinInput">नया 4-अंकीय PIN *</label>
+          <input type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" id="newPinInput" class="form-control" required placeholder="••••" style="text-align: center; letter-spacing: 6px; font-weight: 800;" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="confPinInput">नए PIN की पुष्टि करें *</label>
+          <input type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" id="confPinInput" class="form-control" required placeholder="••••" style="text-align: center; letter-spacing: 6px; font-weight: 800;" />
+        </div>
+        <div id="pinErrBox" class="err-box hidden"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" onclick="closeModal('changePinModal')">रद्द करें</button>
+          <button type="submit" class="btn btn-gold">PIN सेव करें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Fullscreen Photo Viewer supporting both Drive HD & Direct Base64 Photos -->
+  <div id="photoModal" class="modal-backdrop" onclick="closePhotoViewer()">
+    <div class="modal-box" style="max-width: 720px; background: var(--navy-900); border-color: #334155;" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <div style="min-width: 0;">
+          <strong id="photoCaption" style="font-size: 13.5px; color: #ffffff; display: block;">Site Photo</strong>
+          <span id="photoTagBadge" class="badge badge-running" style="margin-top: 4px;"></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+          <a id="photoModalDriveBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-blue hidden" style="padding: 6px 11px; font-size: 11.5px;">Open in Drive ↗</a>
+          <button type="button" class="modal-x" onclick="closePhotoViewer()">×</button>
+        </div>
+      </div>
+      <div style="text-align: center;">
+        <img id="photoFullImg" alt="Full Site Photo" style="display: none; max-width: 100%; max-height: 75vh; border-radius: 12px; margin: 0 auto;" />
       </div>
     </div>
-    <nav class="status-tabs" id="statusTabs">
-      <button class="tab-btn active" data-tab="phases" onclick="switchTab('phases')">Phases</button>
-      <button class="tab-btn" data-tab="materials" onclick="switchTab('materials')">Material Stock</button>
-      <button class="tab-btn" data-tab="contractors" onclick="switchTab('contractors')">Contractor Ledger</button>
-      <button class="tab-btn" data-tab="photos" onclick="switchTab('photos')">Site Photos</button>
-      <button class="tab-btn" data-tab="budget" onclick="switchTab('budget')">Budget & PIN</button>
-    </nav>
-  </header>
+  </div>
 
-  <!-- Main Workspace -->
-  <main class="wrap" id="appWrap">
-    <section class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-label">Planned Budget</div>
-        <div class="kpi-val" id="kpiPlanned">₹0</div>
+  <div id="confirmModal" class="modal-backdrop" onclick="closeModal('confirmModal')">
+    <div class="modal-box" style="max-width: 360px;" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <strong id="confirmTitle" style="font-size: 16px; color: var(--navy-900);">पुष्टि करें</strong>
+        <button type="button" class="modal-x" onclick="closeModal('confirmModal')">×</button>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">Total Spent (Mat + Cont + Exp)</div>
-        <div class="kpi-val" id="kpiSpent">₹0</div>
+      <p id="confirmDesc" style="font-size: 13.5px; color: var(--text-sub);"></p>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeModal('confirmModal')">नहीं</button>
+        <button type="button" id="confirmOkBtn" class="btn" style="background: var(--crimson-600); color: #ffffff;">हाँ, हटाएं</button>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">Remaining Budget</div>
-        <div class="kpi-val" id="kpiBalance">₹0</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Completed Phases</div>
-        <div class="kpi-val" id="kpiPhases">0</div>
-      </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- 1. Phases Tab -->
-    <section class="panel active" id="panel-phases">
-      <div class="panel-title">Construction Phases</div>
-      <div class="form-grid">
-        <input type="text" id="phaseName" placeholder="Phase (e.g. Front Setback & Footing)" />
-        <input type="text" id="phaseZone" placeholder="Zone (e.g. Front / Rear / 30ft Span)" />
-        <select id="phaseStatus">
-          <option value="Pending">Pending</option>
-          <option value="In Progress">In Progress</option>
-          <option value="Completed">Completed</option>
-        </select>
-        <input type="date" id="phaseDate" />
-      </div>
-      <button class="btn" onclick="addPhase()">Add Phase</button>
-      <div class="list" id="phaseList"></div>
-    </section>
+  <div id="toastBox"></div>
 
-    <!-- 2. Material Stock Tab -->
-    <section class="panel" id="panel-materials">
-      <div class="panel-title">Material Stock & Purchases</div>
-      <div class="form-grid">
-        <input type="text" id="matName" placeholder="Material (e.g. Cement, TMT Steel, Brick)" />
-        <input type="number" id="matQty" placeholder="Qty (e.g. 100)" />
-        <input type="text" id="matUnit" placeholder="Unit (e.g. Bags, Kg, Nos)" />
-        <input type="number" id="matAmount" placeholder="Total Cost (₹)" />
-      </div>
-      <button class="btn" onclick="addMaterial()">Save Material Entry</button>
-      <div class="list" id="materialList"></div>
-    </section>
-
-    <!-- 3. Contractor Ledger Tab -->
-    <section class="panel" id="panel-contractors">
-      <div class="panel-title">Contractor Ledger</div>
-      <div class="form-grid">
-        <input type="text" id="conName" placeholder="Contractor / Mistri Name" />
-        <input type="text" id="conWork" placeholder="Work Scope (e.g. Masonry, Shutter)" />
-        <select id="conType">
-          <option value="Advance / Paid">Advance / Paid</option>
-          <option value="Bill / Work Done">Bill / Work Done</option>
-        </select>
-        <input type="number" id="conAmount" placeholder="Amount (₹)" />
-      </div>
-      <button class="btn" onclick="addContractorEntry()">Add Ledger Entry</button>
-      <div class="list" id="contractorList"></div>
-    </section>
-
-    <!-- 4. Site Photos Tab -->
-    <section class="panel" id="panel-photos">
-      <div class="panel-title">Site Photos</div>
-      <div class="form-grid">
-        <input type="file" id="photoFile" accept="image/*" capture="environment" />
-        <input type="text" id="photoCaption" placeholder="Caption (e.g. Trench depth / Rear gate)" />
-      </div>
-      <button class="btn" onclick="addSitePhoto()">Upload Compressed Photo</button>
-      <div class="note">Photos automatically compress before saving so Firebase Realtime Database stays lightweight.</div>
-      <div class="photo-grid" id="photoList"></div>
-    </section>
-
-    <!-- 5. Budget & PIN Settings Tab -->
-    <section class="panel" id="panel-budget">
-      <div class="panel-title">Project Budget & Extra Expenses</div>
-      <div class="form-grid">
-        <input type="number" id="plannedBudgetInput" placeholder="Set Total Planned Budget (₹)" />
-        <button class="btn" onclick="savePlannedBudget()">Update Budget</button>
-      </div>
-
-      <div class="panel-title" style="margin-top:16px;">Other Site Expense</div>
-      <div class="form-grid">
-        <input type="text" id="expTitle" placeholder="Expense (e.g. Soil test, NOC, Transport)" />
-        <input type="number" id="expAmount" placeholder="Amount (₹)" />
-        <input type="date" id="expDate" />
-      </div>
-      <button class="btn" onclick="addExpense()">Add Expense</button>
-      <div class="list" id="expenseList"></div>
-
-      <div class="panel-title" style="margin-top:18px;">Change 4-Digit PIN</div>
-      <div class="form-grid">
-        <input type="password" id="newPinInput" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="New 4-digit PIN" />
-        <button class="btn-secondary" onclick="changePin()">Save New PIN</button>
-      </div>
-    </section>
-  </main>
-
-  <!-- Firebase Realtime Database (Compat SDK for easy single-file use) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-
+  <!-- ==================== CORE APPLICATION LOGIC (INSTANT OFFLINE-FIRST SCRIPT) ==================== -->
   <script>
-    // Default 4-digit PIN (aap app ke andar se bhi badal sakte hain)
-    const DEFAULT_PIN = "1234";
+    const STORAGE_KEY = 'ks_new_project_data';
+    const SCHEMA_VERSION = 4;
+    const FIREBASE_PATH = 'ks_new_project';
 
-    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-    const firebaseConfig = {
-      apiKey: "AIzaSyAz_J4BOcnpdjR4GeIO5RTZQr_euz2Y-uo",
-      authDomain: "ks-new-project-d4e5f.firebaseapp.com",
-      databaseURL: "https://ks-new-project-d4e5f-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "ks-new-project-d4e5f",
-      storageBucket: "ks-new-project-d4e5f.firebasestorage.app",
-      messagingSenderId: "681331763955",
-      appId: "1:681331763955:web:e7bb92d1ab17b90580e586",
-      measurementId: "G-6YD7L9XJJM"
-    };
+    const DEFAULT_PHASES = [
+      { id: 'p1', title: '1. खुदाई और नींव (Excavation & Foundation)', progress: 0, note: '30×300 ft प्लॉट मार्किंग व फुटिंग कार्य' },
+      { id: 'p2', title: '2. प्लिंथ और कॉलम (Plinth & Columns)', progress: 0, note: 'रोड लेवल सेटिंग, प्लिंथ बीम और ग्राउंड कॉलम' },
+      { id: 'p3', title: '3. 30-ft क्लियर-स्पैन बीम और छत (Clear-Span Structure)', progress: 0, note: 'बिना बीच के पिलर के 30 ft चौड़ा स्लैब' },
+      { id: 'p4', title: '4. चिनाई और प्लास्टर (Brickwork & Plaster)', progress: 0, note: 'बाहरी व अंदरूनी दीवारें और प्लास्टर' },
+      { id: 'p5', title: '5. फ्रंट ग्लास फसाड (Glass Facade)', progress: 0, note: '30 ft फ्रंट डबल-हाइट टफन्ड ग्लास एलिवेशन' },
+      { id: 'p6', title: '6. इलेक्ट्रिकल, AC और फॉल्स सीलिंग (MEP & Ceiling)', progress: 0, note: 'वायरिंग, सेंट्रल AC डक्टिंग और सीलिंग' },
+      { id: 'p7', title: '7. डिस्प्ले रैक, लाइटिंग और हैंडओवर (Interiors & Handover)', progress: 0, note: 'शोरूम रैक, लाइटिंग और फाइनल फिनिशिंग' }
+    ];
 
-    const DB_ROOT = "ks_new_project_v1";
-    let db = null;
-    let useFirebase = false;
+    const DEFAULT_MATERIALS = [
+      { id: 'm-cement', name: 'सीमेंट / Cement', unit: 'Bags', lowThreshold: 50 },
+      { id: 'm-steel', name: 'सरिया / TMT Steel', unit: 'Kg', lowThreshold: 500 },
+      { id: 'm-bricks', name: 'ईंट / Bricks', unit: 'Pcs', lowThreshold: 2000 },
+      { id: 'm-sand', name: 'रेत / Sand', unit: 'Tractor/CFT', lowThreshold: 5 },
+      { id: 'm-aggregate', name: 'गिट्टी / Aggregate', unit: 'Tractor/CFT', lowThreshold: 5 }
+    ];
 
-    const initialState = {
-      pin: DEFAULT_PIN,
-      plannedBudget: 0,
-      phases: [],
-      materials: [],
-      contractors: [],
+    const state = {
+      schemaVersion: SCHEMA_VERSION,
+      appVersion: 'v2.8',
+      securityPin: '1234',
+      unlocked: false,
+      pinBuffer: '',
+      pinAttempts: 0,
+      lockUntil: 0,
+      activeTab: 'dashboard',
+      budget: 15000000,
+      phases: JSON.parse(JSON.stringify(DEFAULT_PHASES)),
       expenses: [],
-      photos: []
+      materials: JSON.parse(JSON.stringify(DEFAULT_MATERIALS)),
+      materialLogs: [],
+      diary: [],
+      selectedParty: '',
+      stockType: 'inward',
+      photoMode: 'drive',
+      draftDriveLinks: [],
+      draftPhotos: [],
+      cloudPushFn: null
     };
 
-    let state = structuredClone(initialState);
+    // ==================== PIN LOCK & SECURITY ====================
+    function updatePinDots() {
+      for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById('dot' + i);
+        if (dot) dot.classList.toggle('filled', i < state.pinBuffer.length);
+      }
+    }
 
-    function initFirebase() {
-      const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("YOUR_");
-      if (!configured) {
-        document.getElementById("syncBadge").textContent = "Offline Local Mode";
+    function setPinMsg(text, tone) {
+      const el = document.getElementById('pinMsg');
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'pin-status' + (tone ? ' ' + tone : '');
+    }
+
+    window.pressPinDigit = function(digit) {
+      const now = Date.now();
+      if (state.lockUntil > now) {
+        const sec = Math.ceil((state.lockUntil - now) / 1000);
+        setPinMsg(`कृपया ${sec} सेकंड बाद पुनः प्रयास करें`, 'warn');
         return;
       }
-      try {
-        firebase.initializeApp(firebaseConfig);
-        db = firebase.database();
-        useFirebase = true;
-        document.getElementById("syncBadge").textContent = "Firebase Live";
+      if (state.pinBuffer.length >= 4) return;
+      state.pinBuffer += String(digit);
+      updatePinDots();
 
-        db.ref(DB_ROOT).on("value", (snap) => {
-          const val = snap.val();
-          if (val) {
-            state = {
-              pin: val.pin || DEFAULT_PIN,
-              plannedBudget: Number(val.plannedBudget || 0),
-              phases: Array.isArray(val.phases) ? val.phases : [],
-              materials: Array.isArray(val.materials) ? val.materials : [],
-              contractors: Array.isArray(val.contractors) ? val.contractors : [],
-              expenses: Array.isArray(val.expenses) ? val.expenses : [],
-              photos: Array.isArray(val.photos) ? val.photos : []
-            };
-            localStorage.setItem(DB_ROOT, JSON.stringify(state));
+      if (state.pinBuffer.length === 4) {
+        setTimeout(() => {
+          const validPin = String(state.securityPin || '1234');
+          if (state.pinBuffer === validPin) {
+            state.pinBuffer = '';
+            state.pinAttempts = 0;
+            state.unlocked = true;
+            updatePinDots();
+            document.getElementById('pinLockScreen').classList.add('hidden');
+            document.getElementById('appShell').classList.remove('hidden');
+            setDefaultDates();
             renderAll();
+          } else {
+            state.pinAttempts += 1;
+            const dotsEl = document.getElementById('pinDots');
+            if (dotsEl) {
+              dotsEl.classList.remove('shake');
+              void dotsEl.offsetWidth;
+              dotsEl.classList.add('shake');
+            }
+            state.pinBuffer = '';
+            updatePinDots();
+            if (state.pinAttempts >= 5) {
+              state.lockUntil = Date.now() + 30000;
+              state.pinAttempts = 0;
+              setPinMsg('5 गलत प्रयास! 30 सेकंड के लिए लॉक किया गया।', 'warn');
+            } else {
+              setPinMsg(`गलत PIN! पुनः प्रयास करें (${5 - state.pinAttempts} प्रयास शेष)`, 'error');
+            }
           }
-        });
-      } catch (err) {
-        console.error(err);
-        document.getElementById("syncBadge").textContent = "Local Fallback";
+        }, 90);
       }
+    };
+
+    window.backspacePin = function() {
+      if (state.pinBuffer.length > 0) {
+        state.pinBuffer = state.pinBuffer.slice(0, -1);
+        updatePinDots();
+      }
+    };
+
+    window.clearPin = function() {
+      state.pinBuffer = '';
+      updatePinDots();
+      setPinMsg('4-अंकीय सुरक्षा PIN दर्ज करें', '');
+    };
+
+    window.lockApp = function() {
+      state.unlocked = false;
+      state.pinBuffer = '';
+      updatePinDots();
+      setPinMsg('ऐप लॉक है — अनलॉक करने के लिए PIN दर्ज करें', '');
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('pinLockScreen').classList.remove('hidden');
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (state.unlocked) return;
+      if (/^[0-9]$/.test(e.key)) window.pressPinDigit(e.key);
+      else if (e.key === 'Backspace') window.backspacePin();
+      else if (e.key === 'Escape') window.clearPin();
+    });
+
+    // ==================== PERSISTENCE & SCHEMA MIGRATION ====================
+    function serializeState() {
+      return {
+        schemaVersion: SCHEMA_VERSION,
+        appVersion: 'v2.8',
+        projectName: 'KS New Project',
+        securityPin: String(state.securityPin || '1234'),
+        budget: Number(state.budget) || 15000000,
+        phases: state.phases,
+        expenses: state.expenses,
+        materials: state.materials,
+        materialLogs: state.materialLogs,
+        diary: state.diary,
+        updatedAt: Date.now()
+      };
     }
 
-    function loadLocalFallback() {
+    function applyLoadedData(raw) {
+      if (!raw || typeof raw !== 'object') return;
+      if (raw.securityPin && /^\d{4}$/.test(String(raw.securityPin))) {
+        state.securityPin = String(raw.securityPin);
+      }
+      if (raw.budget !== undefined && !isNaN(Number(raw.budget))) {
+        state.budget = Number(raw.budget);
+      }
+      if (Array.isArray(raw.phases) && raw.phases.length > 0) state.phases = raw.phases;
+      if (Array.isArray(raw.expenses)) state.expenses = raw.expenses;
+      if (Array.isArray(raw.materials) && raw.materials.length > 0) state.materials = raw.materials;
+      if (Array.isArray(raw.materialLogs)) state.materialLogs = raw.materialLogs;
+      if (Array.isArray(raw.diary)) state.diary = raw.diary;
+    }
+
+    function loadLocalData() {
       try {
-        const saved = JSON.parse(localStorage.getItem(DB_ROOT));
-        if (saved) state = { ...structuredClone(initialState), ...saved };
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) applyLoadedData(JSON.parse(saved));
+      } catch (err) {
+        console.warn('Local load error:', err);
+      }
+    }
+
+    function persistData() {
+      const payload = serializeState();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        toast('ब्राउज़र स्टोरेज भर गया है! कृपया Drive लिंक का उपयोग करें या Backup JSON लें।', true);
+      }
+      if (typeof state.cloudPushFn === 'function') {
+        state.cloudPushFn(payload);
+      }
+    }
+
+    window.setCloudSyncHooks = function(pushFn, isOnline, labelText) {
+      state.cloudPushFn = pushFn;
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncLabel');
+      if (dot) dot.classList.toggle('online', !!isOnline);
+      if (label && labelText) label.textContent = labelText;
+    };
+
+    window.applyRemoteState = function(remoteData) {
+      applyLoadedData(remoteData);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(serializeState()));
       } catch (_) {}
+      if (state.unlocked) renderAll();
+    };
+
+    // Load saved local data immediately so PIN & records work 100% offline/online
+    loadLocalData();
+
+    // ==================== HELPERS & MODALS ====================
+    function formatINR(num) {
+      const val = Math.round(Number(num) || 0);
+      return '₹' + val.toLocaleString('en-IN');
     }
 
-    function persistState() {
-      localStorage.setItem(DB_ROOT, JSON.stringify(state));
-      renderAll();
-      if (useFirebase && db) {
-        db.ref(DB_ROOT).set(state).catch((e) => console.error("Firebase save error:", e));
-      }
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    // PIN Lock
-    function unlockApp() {
-      const entered = document.getElementById("pinInput").value.trim();
-      const currentPin = state.pin || DEFAULT_PIN;
-      if (entered === currentPin) {
-        document.getElementById("lockScreen").style.display = "none";
-        document.getElementById("appWrap").classList.add("unlocked");
-        document.getElementById("lockMsg").textContent = "";
-        document.getElementById("pinInput").value = "";
-        renderAll();
-      } else {
-        document.getElementById("lockMsg").textContent = "Galat PIN. Dobara try karein.";
-      }
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function lockApp() {
-      document.getElementById("appWrap").classList.remove("unlocked");
-      document.getElementById("lockScreen").style.display = "flex";
+    function formatDateHI(iso) {
+      if (!iso) return '';
+      const p = iso.split('-');
+      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
     }
 
-    function changePin() {
-      const nextPin = document.getElementById("newPinInput").value.trim();
-      if (!/^\d{4}$/.test(nextPin)) {
-        alert("Please enter a valid 4-digit numeric PIN.");
+    function toast(msg, isErr) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      const el = document.createElement('div');
+      el.className = 'toast' + (isErr ? ' error' : '');
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    window.openModal = function(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (id === 'budgetModal') document.getElementById('budgetInput').value = state.budget;
+      el.classList.add('open');
+    };
+
+    window.closeModal = function(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    };
+
+    function confirmAction(title, desc, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmDesc').textContent = desc;
+      const btn = document.getElementById('confirmOkBtn');
+      const clone = btn.cloneNode(true);
+      btn.parentNode.replaceChild(clone, btn);
+      clone.addEventListener('click', () => {
+        closeModal('confirmModal');
+        onConfirm();
+      });
+      openModal('confirmModal');
+    }
+
+    window.openChangePinModal = function() {
+      document.getElementById('currPinInput').value = '';
+      document.getElementById('newPinInput').value = '';
+      document.getElementById('confPinInput').value = '';
+      document.getElementById('pinErrBox').classList.add('hidden');
+      openModal('changePinModal');
+    };
+
+    window.handlePinUpdate = function(e) {
+      e.preventDefault();
+      const curr = document.getElementById('currPinInput').value.trim();
+      const next = document.getElementById('newPinInput').value.trim();
+      const conf = document.getElementById('confPinInput').value.trim();
+      const errBox = document.getElementById('pinErrBox');
+
+      if (curr !== String(state.securityPin || '1234')) {
+        errBox.textContent = 'वर्तमान PIN गलत है!';
+        errBox.classList.remove('hidden');
         return;
       }
-      state.pin = nextPin;
-      document.getElementById("newPinInput").value = "";
-      persistState();
-      alert("4-digit PIN updated.");
-    }
+      if (!/^\d{4}$/.test(next)) {
+        errBox.textContent = 'नया PIN ठीक 4 अंकों (0-9) का होना चाहिए!';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (next !== conf) {
+        errBox.textContent = 'नया PIN और पुष्टि PIN मेल नहीं खा रहे हैं!';
+        errBox.classList.remove('hidden');
+        return;
+      }
 
-    // Status-bar Tab Switcher
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      state.securityPin = next;
+      persistData();
+      closeModal('changePinModal');
+      toast('सुरक्षा PIN सफलतापूर्वक बदल दिया गया!');
+    };
+
+    window.handleBudgetSave = function(e) {
+      e.preventDefault();
+      const val = Number(document.getElementById('budgetInput').value);
+      if (val >= 1000) {
+        state.budget = val;
+        persistData();
+        renderAll();
+        closeModal('budgetModal');
+        toast('कुल बजट अपडेट हो गया!');
+      }
+    };
+
+    window.switchTab = function(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
       });
-      document.querySelectorAll(".panel").forEach((panel) => {
-        panel.classList.toggle("active", panel.id === "panel-" + tabName);
+      document.querySelectorAll('.tab-pane').forEach(pane => {
+        pane.classList.toggle('active', pane.id === 'pane-' + tabName);
+      });
+    };
+
+    function setDefaultDates() {
+      const t = todayISO();
+      ['expDate', 'matDate', 'diaryDate'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.value) el.value = t;
       });
     }
 
-    function fmtINR(num) {
-      return "₹" + Number(num || 0).toLocaleString("en-IN");
-    }
+    // ==================== GOOGLE DRIVE URL PARSER ====================
+    function extractDriveInfo(rawUrl) {
+      const url = String(rawUrl || '').trim();
+      if (!url) return null;
 
-    // CRUD Actions
-    function addPhase() {
-      const name = document.getElementById("phaseName").value.trim();
-      if (!name) return;
-      state.phases.unshift({
-        id: Date.now(),
-        name,
-        zone: document.getElementById("phaseZone").value.trim() || "General",
-        status: document.getElementById("phaseStatus").value,
-        date: document.getElementById("phaseDate").value || new Date().toISOString().slice(0, 10)
-      });
-      document.getElementById("phaseName").value = "";
-      document.getElementById("phaseZone").value = "";
-      persistState();
-    }
+      let fileId = '';
+      let isFolder = false;
 
-    function cyclePhaseStatus(id) {
-      const order = ["Pending", "In Progress", "Completed"];
-      state.phases = state.phases.map((p) => {
-        if (p.id !== id) return p;
-        const next = order[(order.indexOf(p.status) + 1) % order.length];
-        return { ...p, status: next };
-      });
-      persistState();
-    }
+      if (/drive\.google\.com\/drive\/.*folders\/([a-zA-Z0-9_-]{15,})/i.test(url)) {
+        const m = url.match(/folders\/([a-zA-Z0-9_-]{15,})/i);
+        if (m) {
+          fileId = m[1];
+          isFolder = true;
+        }
+      } else {
+        const patterns = [
+          /\/file\/d\/([a-zA-Z0-9_-]{15,})/i,
+          /\/d\/([a-zA-Z0-9_-]{15,})/i,
+          /[?&]id=([a-zA-Z0-9_-]{15,})/i,
+          /lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]{15,})/i
+        ];
+        for (const rx of patterns) {
+          const m = url.match(rx);
+          if (m && m[1]) {
+            fileId = m[1];
+            break;
+          }
+        }
+      }
 
-    function addMaterial() {
-      const name = document.getElementById("matName").value.trim();
-      const qty = Number(document.getElementById("matQty").value || 0);
-      const unit = document.getElementById("matUnit").value.trim() || "Unit";
-      const amount = Number(document.getElementById("matAmount").value || 0);
-      if (!name || amount <= 0) return;
-      state.materials.unshift({ id: Date.now(), name, qty, unit, amount });
-      document.getElementById("matName").value = "";
-      document.getElementById("matQty").value = "";
-      document.getElementById("matAmount").value = "";
-      persistState();
-    }
-
-    function addContractorEntry() {
-      const name = document.getElementById("conName").value.trim();
-      const work = document.getElementById("conWork").value.trim() || "Site Work";
-      const type = document.getElementById("conType").value;
-      const amount = Number(document.getElementById("conAmount").value || 0);
-      if (!name || amount <= 0) return;
-      state.contractors.unshift({ id: Date.now(), name, work, type, amount });
-      document.getElementById("conName").value = "";
-      document.getElementById("conWork").value = "";
-      document.getElementById("conAmount").value = "";
-      persistState();
-    }
-
-    function savePlannedBudget() {
-      const val = Number(document.getElementById("plannedBudgetInput").value || 0);
-      if (val < 0) return;
-      state.plannedBudget = val;
-      persistState();
-    }
-
-    function addExpense() {
-      const title = document.getElementById("expTitle").value.trim();
-      const amount = Number(document.getElementById("expAmount").value || 0);
-      const date = document.getElementById("expDate").value || new Date().toISOString().slice(0, 10);
-      if (!title || amount <= 0) return;
-      state.expenses.unshift({ id: Date.now(), title, amount, date });
-      document.getElementById("expTitle").value = "";
-      document.getElementById("expAmount").value = "";
-      persistState();
-    }
-
-    function deleteItem(collection, id) {
-      state[collection] = state[collection].filter((item) => item.id !== id);
-      persistState();
-    }
-
-    // Compress image on client before saving
-    function addSitePhoto() {
-      const input = document.getElementById("photoFile");
-      const caption = document.getElementById("photoCaption").value.trim() || "Site Progress";
-      if (!input.files || !input.files[0]) return;
-
-      const file = input.files[0];
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const maxW = 640;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.65);
-
-          state.photos.unshift({
-            id: Date.now(),
-            caption,
-            dataUrl,
-            date: new Date().toLocaleDateString("en-IN")
-          });
-          input.value = "";
-          document.getElementById("photoCaption").value = "";
-          persistState();
+      if (fileId) {
+        return {
+          isDrive: true,
+          isFolder,
+          fileId,
+          openUrl: url,
+          thumbUrl: isFolder ? '' : `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`
         };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+      }
+
+      if (/^https?:\/\//i.test(url)) {
+        const isImg = /\.(jpg|jpeg|png|webp|gif)(\?.*)?$/i.test(url);
+        return {
+          isDrive: false,
+          isFolder: false,
+          fileId: '',
+          openUrl: url,
+          thumbUrl: isImg ? url : ''
+        };
+      }
+
+      return null;
     }
+
+    // ==================== RENDER DASHBOARD & KPI ====================
+    function renderKPIs() {
+      const totalSpent = state.expenses.reduce((sum, x) => sum + (Number(x.amount) || 0), 0);
+      const remaining = state.budget - totalSpent;
+      const pct = state.budget > 0 ? Math.round((totalSpent / state.budget) * 100) : 0;
+      const avgProg = state.phases.length > 0
+        ? Math.round(state.phases.reduce((sum, p) => sum + (Number(p.progress) || 0), 0) / state.phases.length)
+        : 0;
+
+      document.getElementById('kpiBudget').textContent = formatINR(state.budget);
+      document.getElementById('kpiSpent').textContent = formatINR(totalSpent);
+      document.getElementById('kpiSpentNote').textContent = `${pct}% बजट उपयोग`;
+
+      const remEl = document.getElementById('kpiRemaining');
+      remEl.textContent = formatINR(remaining);
+      remEl.className = 'kpi-val ' + (remaining < 0 ? 'crimson' : 'emerald');
+      document.getElementById('kpiRemainingNote').textContent = remaining < 0 ? 'बजट से अधिक खर्च!' : 'उपलब्ध शेष राशि';
+
+      document.getElementById('kpiProgress').textContent = `${avgProg}%`;
+      document.getElementById('kpiProgressFill').style.width = `${Math.min(100, avgProg)}%`;
+
+      document.getElementById('dashPctText').textContent = `${pct}%`;
+      document.getElementById('dashSpentVal').textContent = formatINR(totalSpent);
+      document.getElementById('dashBudgetVal').textContent = formatINR(state.budget);
+
+      const bar = document.getElementById('dashPctBar');
+      bar.style.width = `${Math.min(100, pct)}%`;
+      bar.className = pct > 100 ? 'bar-fill-crimson' : (pct > 85 ? 'bar-fill-gold' : 'bar-fill-emerald');
+    }
+
+    function renderDashboard() {
+      const catEl = document.getElementById('categoryBreakdown');
+      const totalSpent = state.expenses.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      if (state.expenses.length === 0) {
+        catEl.innerHTML = '<div class="empty-msg">अभी तक कोई खर्च दर्ज नहीं है।</div>';
+      } else {
+        const totals = {};
+        state.expenses.forEach(x => {
+          totals[x.category] = (totals[x.category] || 0) + (Number(x.amount) || 0);
+        });
+        catEl.innerHTML = Object.entries(totals).sort((a, b) => b[1] - a[1]).map(([cat, amt]) => {
+          const p = totalSpent > 0 ? Math.round((amt / totalSpent) * 100) : 0;
+          return `
+            <div class="cat-row">
+              <div class="cat-meta">
+                <span style="font-weight: 700; color: var(--text-sub);">${esc(cat)}</span>
+                <span style="font-weight: 800; color: var(--navy-900);">${formatINR(amt)} <span style="color: var(--text-muted); font-weight: 600;">(${p}%)</span></span>
+              </div>
+              <div class="cat-track"><div class="cat-fill" style="width: ${p}%;"></div></div>
+            </div>`;
+        }).join('');
+      }
+
+      const actEl = document.getElementById('recentActivity');
+      const feed = [
+        ...state.expenses.map(x => ({
+          ts: x.createdAt || 0,
+          date: x.date,
+          title: `${x.party} (${x.category})`,
+          sub: x.note || x.mode,
+          right: formatINR(x.amount),
+          color: 'var(--crimson-600)'
+        })),
+        ...state.materialLogs.map(m => ({
+          ts: m.createdAt || 0,
+          date: m.date,
+          title: `${m.materialName} — ${m.type === 'inward' ? 'आवक' : 'खपत'}`,
+          sub: m.note || '',
+          right: `${m.type === 'inward' ? '+' : '-'}${m.qty} ${m.unit}`,
+          color: m.type === 'inward' ? 'var(--emerald-600)' : 'var(--gold-600)'
+        })),
+        ...state.diary.map(d => ({
+          ts: d.createdAt || 0,
+          date: d.date,
+          title: `साइट डायरी: ${d.caption || d.zoneTag || d.work.slice(0, 32)}`,
+          sub: `मिस्त्री: ${d.mistri || 0}, हेल्पर: ${d.helper || 0}`,
+          right: formatDateHI(d.date),
+          color: 'var(--navy-900)'
+        }))
+      ].sort((a, b) => b.ts - a.ts).slice(0, 6);
+
+      if (feed.length === 0) {
+        actEl.innerHTML = '<div class="empty-msg">कोई हालिया गतिविधि नहीं है।</div>';
+      } else {
+        actEl.innerHTML = feed.map(item => `
+          <div class="list-item">
+            <div style="min-width: 0;">
+              <div style="font-size: 13px; font-weight: 700; color: var(--navy-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(item.title)}</div>
+              <div style="font-size: 11.5px; color: var(--text-muted);">${formatDateHI(item.date)}${item.sub ? ' • ' + esc(item.sub) : ''}</div>
+            </div>
+            <strong style="font-size: 12.5px; color: ${item.color}; white-space: nowrap;">${esc(item.right)}</strong>
+          </div>`).join('');
+      }
+    }
+
+    // ==================== RENDER PHASES ====================
+    function renderPhases() {
+      const box = document.getElementById('phasesList');
+      box.innerHTML = state.phases.map((p, idx) => {
+        const prog = Number(p.progress) || 0;
+        const done = prog >= 100;
+        const badgeCls = done ? 'badge-done' : (prog > 0 ? 'badge-running' : 'badge-pending');
+        const badgeTxt = done ? 'पूर्ण' : (prog > 0 ? 'प्रगति पर' : 'लंबित');
+        return `
+          <div class="phase-card ${done ? 'done' : ''}">
+            <div class="phase-top">
+              <div style="display: flex; gap: 10px; min-width: 0;">
+                <div class="phase-num">${done ? '✓' : idx + 1}</div>
+                <div style="min-width: 0;">
+                  <div style="font-size: 14px; font-weight: 800; color: var(--navy-900);">${esc(p.title)}</div>
+                  ${p.note ? `<div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">${esc(p.note)}</div>` : ''}
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                <span class="badge ${badgeCls}">${badgeTxt}</span>
+                <strong style="font-size: 14px; color: ${done ? 'var(--emerald-700)' : 'var(--gold-600)'};">${prog}%</strong>
+                ${state.phases.length > 1 ? `<button type="button" class="btn-del" onclick="deletePhase('${p.id}')" title="चरण हटाएं">×</button>` : ''}
+              </div>
+            </div>
+            <input type="range" class="slider" min="0" max="100" step="5" value="${prog}" oninput="previewPhase('${p.id}', this.value)" onchange="savePhase('${p.id}', this.value)" />
+            <div class="quick-row">
+              ${[0, 25, 50, 100].map(v => `<button type="button" class="q-btn ${prog === v ? 'active' : ''}" onclick="savePhase('${p.id}', ${v})">${v}%</button>`).join('')}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    window.previewPhase = function(id, val) {
+      const p = state.phases.find(x => x.id === id);
+      if (p) {
+        p.progress = Number(val);
+        renderKPIs();
+      }
+    };
+
+    window.savePhase = function(id, val) {
+      const p = state.phases.find(x => x.id === id);
+      if (!p) return;
+      p.progress = Number(val);
+      persistData();
+      renderAll();
+      toast('चरण प्रगति सेव हो गई!');
+    };
+
+    window.handleAddPhase = function(e) {
+      e.preventDefault();
+      const title = document.getElementById('newPhaseTitle').value.trim();
+      const note = document.getElementById('newPhaseNote').value.trim();
+      if (!title) return;
+      state.phases.push({ id: 'p-' + Date.now(), title, progress: 0, note });
+      document.getElementById('newPhaseTitle').value = '';
+      document.getElementById('newPhaseNote').value = '';
+      persistData();
+      renderAll();
+      toast('नया निर्माण चरण जोड़ा गया!');
+    };
+
+    window.deletePhase = function(id) {
+      confirmAction('निर्माण चरण हटाएं?', 'क्या आप वाकई इस निर्माण चरण को हटाना चाहते हैं?', () => {
+        state.phases = state.phases.filter(x => x.id !== id);
+        persistData();
+        renderAll();
+        toast('निर्माण चरण हटा दिया गया');
+      });
+    };
+
+    // ==================== RENDER EXPENSES & LEDGER ====================
+    window.handleAddExpense = function(e) {
+      e.preventDefault();
+      const date = document.getElementById('expDate').value || todayISO();
+      const category = document.getElementById('expCategory').value;
+      const party = document.getElementById('expParty').value.trim();
+      const amount = Number(document.getElementById('expAmount').value);
+      const mode = document.getElementById('expMode').value;
+      const note = document.getElementById('expNote').value.trim();
+      if (!party || amount <= 0) return;
+
+      state.expenses.unshift({
+        id: 'exp-' + Date.now(),
+        date,
+        category,
+        party,
+        amount,
+        mode,
+        note,
+        createdAt: Date.now()
+      });
+
+      document.getElementById('expAmount').value = '';
+      document.getElementById('expNote').value = '';
+      persistData();
+      renderAll();
+      toast('खर्च / पेमेंट सेव हो गया!');
+    };
+
+    window.selectParty = function(name) {
+      state.selectedParty = state.selectedParty === name ? '' : name;
+      renderExpenses();
+    };
+
+    window.clearPartyFilter = function() {
+      state.selectedParty = '';
+      renderExpenses();
+    };
+
+    window.deleteExpense = function(id) {
+      confirmAction('खर्च एंट्री हटाएं?', 'क्या आप इस भुगतान की एंट्री को हटाना चाहते हैं?', () => {
+        state.expenses = state.expenses.filter(x => x.id !== id);
+        persistData();
+        renderAll();
+        toast('खर्च एंट्री हटा दी गई');
+      });
+    };
+
+    function renderExpenses() {
+      const partyTotals = {};
+      state.expenses.forEach(x => {
+        const key = (x.party || 'अन्य').trim();
+        partyTotals[key] = (partyTotals[key] || 0) + (Number(x.amount) || 0);
+      });
+
+      document.getElementById('partyDatalist').innerHTML = Object.keys(partyTotals)
+        .map(p => `<option value="${esc(p)}">`).join('');
+
+      const chipsEl = document.getElementById('partyChips');
+      const clearBtn = document.getElementById('clearPartyBtn');
+      clearBtn.classList.toggle('hidden', !state.selectedParty);
+
+      const sortedParties = Object.entries(partyTotals).sort((a, b) => b[1] - a[1]);
+      if (sortedParties.length === 0) {
+        chipsEl.innerHTML = '<span style="font-size: 12px; color: var(--text-muted);">अभी किसी ठेकेदार / पार्टी का खाता नहीं बना है।</span>';
+      } else {
+        chipsEl.innerHTML = sortedParties.map(([name, amt]) => `
+          <button type="button" class="party-chip ${state.selectedParty === name ? 'active' : ''}" onclick="selectParty('${esc(name).replace(/'/g, "\\'")}')">
+            <span>${esc(name)}</span>
+            <span class="party-amt">${formatINR(amt)}</span>
+          </button>`).join('');
+      }
+
+      const q = (document.getElementById('expSearch').value || '').toLowerCase().trim();
+      const fCat = document.getElementById('expFilterCat').value;
+      const fMode = document.getElementById('expFilterMode').value;
+
+      const filtered = state.expenses.filter(x => {
+        if (state.selectedParty && (x.party || '').trim() !== state.selectedParty) return false;
+        if (fCat && x.category !== fCat) return false;
+        if (fMode && x.mode !== fMode) return false;
+        if (q && !`${x.party} ${x.note} ${x.category}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const sum = filtered.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      document.getElementById('expCount').textContent = `${filtered.length} एंट्री`;
+      document.getElementById('expSum').textContent = formatINR(sum);
+
+      const listEl = document.getElementById('expensesList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="empty-msg">कोई खर्च एंट्री नहीं मिली।</div>';
+      } else {
+        listEl.innerHTML = filtered.map(x => `
+          <div class="list-item">
+            <div style="min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                <strong style="font-size: 13.5px; color: var(--navy-900);">${esc(x.party)}</strong>
+                <span class="badge badge-running">${esc(x.category)}</span>
+                <span class="badge badge-pending">${esc(x.mode)}</span>
+              </div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 3px;">
+                ${formatDateHI(x.date)}${x.note ? ' • ' + esc(x.note) : ''}
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+              <strong style="font-size: 14px; color: var(--navy-900);">${formatINR(x.amount)}</strong>
+              <button type="button" class="btn-del" onclick="deleteExpense('${x.id}')" title="हटाएं">×</button>
+            </div>
+          </div>`).join('');
+      }
+    }
+
+    // ==================== RENDER MATERIALS & STOCK ====================
+    window.setStockType = function(type) {
+      state.stockType = type;
+      const isIn = type === 'inward';
+      document.getElementById('segIn').className = 'seg-btn' + (isIn ? ' in-active' : '');
+      document.getElementById('segOut').className = 'seg-btn' + (!isIn ? ' out-active' : '');
+      document.getElementById('matAmtGroup').classList.toggle('hidden', !isIn);
+      document.getElementById('matAutoExpGroup').classList.toggle('hidden', !isIn);
+      const subBtn = document.getElementById('matSubmit');
+      subBtn.textContent = isIn ? 'आवक (Inward) सेव करें' : 'खपत (Consumption) सेव करें';
+      subBtn.className = 'btn ' + (isIn ? 'btn-emerald' : 'btn-gold');
+    };
+
+    window.handleAddStock = function(e) {
+      e.preventDefault();
+      const mat = state.materials.find(m => m.id === document.getElementById('matItem').value);
+      if (!mat) return;
+      const date = document.getElementById('matDate').value || todayISO();
+      const qty = Number(document.getElementById('matQty').value);
+      if (qty <= 0) return;
+
+      const isIn = state.stockType === 'inward';
+      const amount = isIn ? (Number(document.getElementById('matAmt').value) || 0) : 0;
+      const note = document.getElementById('matNote').value.trim();
+
+      state.materialLogs.unshift({
+        id: 'ml-' + Date.now(),
+        materialId: mat.id,
+        materialName: mat.name,
+        unit: mat.unit,
+        type: state.stockType,
+        date,
+        qty,
+        amount,
+        note,
+        createdAt: Date.now()
+      });
+
+      if (isIn && amount > 0 && document.getElementById('matAutoExp').checked) {
+        state.expenses.unshift({
+          id: 'exp-mat-' + Date.now(),
+          date,
+          category: 'मटेरियल खरीद',
+          party: note || `${mat.name} सप्लायर`,
+          amount,
+          mode: 'Cash',
+          note: `${mat.name} (${qty} ${mat.unit})`,
+          createdAt: Date.now()
+        });
+      }
+
+      document.getElementById('matQty').value = '';
+      document.getElementById('matAmt').value = '';
+      document.getElementById('matNote').value = '';
+      persistData();
+      renderAll();
+      toast(isIn ? 'मटेरियल आवक सेव हो गई!' : 'मटेरियल खपत सेव हो गई!');
+    };
+
+    window.deleteStock = function(id) {
+      confirmAction('स्टॉक एंट्री हटाएं?', 'क्या आप इस मटेरियल एंट्री को हटाना चाहते हैं?', () => {
+        state.materialLogs = state.materialLogs.filter(x => x.id !== id);
+        persistData();
+        renderAll();
+        toast('स्टॉक एंट्री हटा दी गई');
+      });
+    };
+
+    function renderMaterials() {
+      const sel = document.getElementById('matItem');
+      const prev = sel.value;
+      sel.innerHTML = state.materials.map(m => `<option value="${m.id}">${esc(m.name)} (${esc(m.unit)})</option>`).join('');
+      if (prev) sel.value = prev;
+
+      const cardsEl = document.getElementById('stockCards');
+      cardsEl.innerHTML = state.materials.map(m => {
+        const inQty = state.materialLogs.filter(l => l.materialId === m.id && l.type === 'inward').reduce((s, l) => s + Number(l.qty), 0);
+        const outQty = state.materialLogs.filter(l => l.materialId === m.id && l.type === 'consume').reduce((s, l) => s + Number(l.qty), 0);
+        const bal = inQty - outQty;
+        const low = inQty > 0 && bal <= m.lowThreshold;
+        return `
+          <div class="stock-card ${low ? 'low' : ''}">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+              <strong style="font-size: 13.5px; color: var(--navy-900);">${esc(m.name)}</strong>
+              ${low ? '<span class="badge badge-low">कम स्टॉक</span>' : `<span class="badge badge-pending">${esc(m.unit)}</span>`}
+            </div>
+            <div class="stock-3">
+              <div class="stock-cell">
+                <div style="font-size: 10px; color: var(--text-muted);">कुल आवक</div>
+                <strong style="font-size: 13px; color: var(--emerald-700);">${inQty}</strong>
+              </div>
+              <div class="stock-cell">
+                <div style="font-size: 10px; color: var(--text-muted);">कुल खपत</div>
+                <strong style="font-size: 13px; color: var(--gold-600);">${outQty}</strong>
+              </div>
+              <div class="stock-cell bal">
+                <div style="font-size: 10px; color: #cbd5e1;">शेष स्टॉक</div>
+                <strong style="font-size: 13px; color: var(--gold-300);">${bal}</strong>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      const histEl = document.getElementById('stockHistory');
+      if (state.materialLogs.length === 0) {
+        histEl.innerHTML = '<div class="empty-msg">अभी तक मटेरियल की कोई एंट्री दर्ज नहीं है।</div>';
+      } else {
+        histEl.innerHTML = state.materialLogs.map(l => {
+          const isIn = l.type === 'inward';
+          return `
+            <div class="list-item">
+              <div style="min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <strong style="font-size: 13px; color: var(--navy-900);">${esc(l.materialName)}</strong>
+                  <span class="badge ${isIn ? 'badge-done' : 'badge-running'}">${isIn ? '+ आवक' : '- खपत'}</span>
+                </div>
+                <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">
+                  ${formatDateHI(l.date)}${l.note ? ' • ' + esc(l.note) : ''}${l.amount > 0 ? ' • ' + formatINR(l.amount) : ''}
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+                <strong style="font-size: 13.5px; color: ${isIn ? 'var(--emerald-700)' : 'var(--gold-600)'};">${isIn ? '+' : '-'}${l.qty} ${esc(l.unit)}</strong>
+                <button type="button" class="btn-del" onclick="deleteStock('${l.id}')" title="हटाएं">×</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    // ==================== HYBRID MULTI-PHOTO & MULTI-DRIVE HANDLERS ====================
+    function updateAttachStatusBadges() {
+      const box = document.getElementById('attachBadges');
+      if (!box) return;
+      const badges = [];
+      if (state.draftDriveLinks.length > 0) {
+        badges.push(`<span class="badge badge-drive">${state.draftDriveLinks.length} Drive लिंक</span>`);
+      }
+      if (state.draftPhotos.length > 0) {
+        badges.push(`<span class="badge badge-done">${state.draftPhotos.length} कैमरा फोटो</span>`);
+      }
+      box.innerHTML = badges.join('');
+    }
+
+    window.setPhotoMode = function(mode) {
+      state.photoMode = mode;
+      const isDrive = mode === 'drive';
+      document.getElementById('photoModeDrive').className = 'seg-btn' + (isDrive ? ' drive-active' : '');
+      document.getElementById('photoModeCam').className = 'seg-btn' + (!isDrive ? ' cam-active' : '');
+      document.getElementById('driveInputSection').classList.toggle('hidden', !isDrive);
+      document.getElementById('cameraInputSection').classList.toggle('hidden', isDrive);
+    };
+
+    function renderDraftDriveLinks() {
+      const listEl = document.getElementById('driveDraftList');
+      updateAttachStatusBadges();
+      if (state.draftDriveLinks.length === 0) {
+        listEl.classList.add('hidden');
+        listEl.innerHTML = '';
+        return;
+      }
+      listEl.classList.remove('hidden');
+      listEl.innerHTML = state.draftDriveLinks.map((url, idx) => {
+        const info = extractDriveInfo(url);
+        const label = info && info.isDrive
+          ? (info.isFolder ? `Drive Folder #${idx + 1}` : `Drive HD Photo #${idx + 1} (${info.fileId.slice(0, 8)}...)`)
+          : `External Link #${idx + 1}`;
+        return `
+          <div class="drive-card" style="margin-top: 0; padding: 9px 11px;">
+            <div style="display: flex; align-items: center; gap: 9px; min-width: 0;">
+              ${info && info.thumbUrl
+                ? `<img src="${esc(info.thumbUrl)}" alt="Drive Thumb" style="width: 44px; height: 44px; object-fit: cover; border-radius: 8px; border: 1px solid #cbd5e1; flex-shrink: 0;" onerror="this.style.display='none'" />`
+                : `<div class="drive-card-icon" style="width: 36px; height: 36px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>`}
+              <div style="min-width: 0;">
+                <div style="font-size: 12px; font-weight: 800; color: var(--blue-700);">${esc(label)}</div>
+                <div style="font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;">${esc(url)}</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+              <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-blue" style="padding: 5px 8px; font-size: 10.5px;">Open ↗</a>
+              <button type="button" class="btn-del" style="width: 28px; height: 28px;" onclick="removeDraftDriveLink(${idx})" title="लिंक हटाएं">×</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    window.addDriveLinkToDraft = function() {
+      const input = document.getElementById('diaryDriveUrl');
+      const url = (input.value || '').trim();
+      if (!url) {
+        toast('कृपया पहले Google Drive लिंक पेस्ट करें।', true);
+        return;
+      }
+      const info = extractDriveInfo(url);
+      if (!info) {
+        toast('कृपया मान्य http/https लिंक दर्ज करें।', true);
+        return;
+      }
+      if (state.draftDriveLinks.includes(url)) {
+        toast('यह लिंक पहले से जुड़ा हुआ है।', true);
+        return;
+      }
+      state.draftDriveLinks.push(url);
+      input.value = '';
+      renderDraftDriveLinks();
+      toast(`Drive लिंक जुड़ गया (कुल ${state.draftDriveLinks.length})`);
+    };
+
+    window.removeDraftDriveLink = function(idx) {
+      state.draftDriveLinks.splice(idx, 1);
+      renderDraftDriveLinks();
+    };
+
+    window.pasteAndAddDriveLink = async function() {
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text && text.trim()) {
+            document.getElementById('diaryDriveUrl').value = text.trim();
+            window.addDriveLinkToDraft();
+            return;
+          }
+        }
+      } catch (_) {}
+      const input = document.getElementById('diaryDriveUrl');
+      input.focus();
+      toast('इनपुट बॉक्स में दबाकर Paste करें और "+ लिंक जोड़ें" दबाएं');
+    };
+
+    window.triggerFileInput = function(inputId) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      try {
+        if (typeof inp.showPicker === 'function') inp.showPicker();
+        else inp.click();
+      } catch (_) {
+        try { inp.click(); } catch (__) {}
+      }
+    };
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('File read error'));
+        reader.onload = ev => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Image decode error'));
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxDim = 900;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve({
+              dataUrl: canvas.toDataURL('image/jpeg', 0.72),
+              width: w,
+              height: h
+            });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderDraftPhotosGrid() {
+      const wrap = document.getElementById('photoThumbWrap');
+      const grid = document.getElementById('photoDraftGrid');
+      const meta = document.getElementById('photoFileMeta');
+      updateAttachStatusBadges();
+
+      if (state.draftPhotos.length === 0) {
+        wrap.classList.add('hidden');
+        grid.innerHTML = '';
+        document.getElementById('photoPrompt').textContent = 'गैलरी से एक साथ कई फोटो या कैमरा चुनें';
+        document.getElementById('photoSubPrompt').textContent = 'यहाँ टैप करें (Multi-Select • ऑटो-कंप्रेस 900px JPEG)';
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      meta.textContent = `${state.draftPhotos.length} फोटो अटैच हैं`;
+      document.getElementById('photoPrompt').textContent = `${state.draftPhotos.length} फोटो चुनी गई (और जोड़ने के लिए टैप करें)`;
+      document.getElementById('photoSubPrompt').textContent = 'हर फोटो पर × दबाकर हटा सकते हैं';
+
+      grid.innerHTML = state.draftPhotos.map((src, idx) => `
+        <div class="thumb-tile">
+          <img src="${src}" alt="Selected Photo ${idx + 1}" />
+          <button type="button" class="thumb-remove" onclick="removeDraftPhoto(${idx})" title="फोटो हटाएं">×</button>
+        </div>`).join('');
+    }
+
+    window.handlePhotoPick = async function(e) {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+
+      const remainingSlots = Math.max(0, 10 - state.draftPhotos.length);
+      if (remainingSlots === 0) {
+        toast('एक डायरी एंट्री में अधिकतम 10 फोटो जोड़ सकते हैं।', true);
+        e.target.value = '';
+        return;
+      }
+
+      const toProcess = files.slice(0, remainingSlots);
+      let addedCount = 0;
+
+      for (const file of toProcess) {
+        try {
+          const res = await compressImageFile(file);
+          state.draftPhotos.push(res.dataUrl);
+          addedCount++;
+        } catch (err) {
+          console.warn('Photo compress skip:', err);
+        }
+      }
+
+      e.target.value = '';
+      renderDraftPhotosGrid();
+      if (addedCount > 0) {
+        toast(`${addedCount} फोटो जोड़ी गई (कुल ${state.draftPhotos.length})`);
+      }
+    };
+
+    window.removeDraftPhoto = function(idx) {
+      state.draftPhotos.splice(idx, 1);
+      renderDraftPhotosGrid();
+    };
+
+    window.clearPhotoPick = function() {
+      state.draftPhotos = [];
+      ['diaryPhoto', 'diaryCamDirect', 'diaryGalleryDirect'].forEach(id => {
+        const inp = document.getElementById(id);
+        if (inp) inp.value = '';
+      });
+      renderDraftPhotosGrid();
+    };
+
+    window.handleAddDiary = function(e) {
+      e.preventDefault();
+      const date = document.getElementById('diaryDate').value || todayISO();
+      const mistri = Number(document.getElementById('diaryMistri').value) || 0;
+      const helper = Number(document.getElementById('diaryHelper').value) || 0;
+      const zoneTag = document.getElementById('diaryZone').value;
+      const caption = document.getElementById('diaryCaption').value.trim();
+      const work = document.getElementById('diaryWork').value.trim();
+
+      const pendingUrl = (document.getElementById('diaryDriveUrl').value || '').trim();
+      if (pendingUrl && extractDriveInfo(pendingUrl) && !state.draftDriveLinks.includes(pendingUrl)) {
+        state.draftDriveLinks.push(pendingUrl);
+      }
+
+      if (!work) return;
+
+      const photosList = [...state.draftPhotos];
+      const driveList = [...state.draftDriveLinks];
+
+      state.diary.unshift({
+        id: 'd-' + Date.now(),
+        date,
+        mistri,
+        helper,
+        zoneTag,
+        caption,
+        work,
+        photos: photosList,
+        driveUrls: driveList,
+        photoData: photosList[0] || '',
+        driveUrl: driveList[0] || '',
+        createdAt: Date.now()
+      });
+
+      document.getElementById('diaryCaption').value = '';
+      document.getElementById('diaryWork').value = '';
+      document.getElementById('diaryDriveUrl').value = '';
+      state.draftDriveLinks = [];
+      renderDraftDriveLinks();
+      clearPhotoPick();
+      persistData();
+      renderAll();
+      toast('साइट डायरी व फोटो सेव हो गई!');
+    };
+
+    window.deleteDiary = function(id) {
+      confirmAction('साइट डायरी हटाएं?', 'क्या आप इस साइट डायरी एंट्री को हटाना चाहते हैं?', () => {
+        state.diary = state.diary.filter(x => x.id !== id);
+        persistData();
+        renderAll();
+        toast('साइट डायरी हटा दी गई');
+      });
+    };
+
+    window.clearDiaryFilters = function() {
+      document.getElementById('diaryFilterDate').value = '';
+      document.getElementById('diaryFilterZone').value = '';
+      renderDiary();
+    };
+
+    window.openPhotoViewer = function(src, caption, tag, driveOpenUrl) {
+      const img = document.getElementById('photoFullImg');
+      const driveBtn = document.getElementById('photoModalDriveBtn');
+
+      if (src) {
+        img.src = src;
+        img.style.display = 'block';
+      } else {
+        img.style.display = 'none';
+      }
+
+      if (driveOpenUrl) {
+        driveBtn.href = driveOpenUrl;
+        driveBtn.classList.remove('hidden');
+      } else {
+        driveBtn.classList.add('hidden');
+      }
+
+      document.getElementById('photoCaption').textContent = caption || 'Site Photo';
+      const badge = document.getElementById('photoTagBadge');
+      badge.textContent = tag || 'Site Log';
+      badge.classList.toggle('hidden', !tag);
+      openModal('photoModal');
+    };
+
+    window.closePhotoViewer = function() {
+      closeModal('photoModal');
+    };
+
+    function renderDiary() {
+      const fDate = document.getElementById('diaryFilterDate').value;
+      const fZone = document.getElementById('diaryFilterZone').value;
+      const clearBtn = document.getElementById('clearDiaryFilterBtn');
+      clearBtn.classList.toggle('hidden', !fDate && !fZone);
+
+      const filtered = state.diary.filter(d => {
+        if (fDate && d.date !== fDate) return false;
+        if (fZone && (d.zoneTag || '') !== fZone) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById('diaryList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="card"><div class="empty-msg">कोई साइट डायरी एंट्री नहीं मिली।</div></div>';
+      } else {
+        listEl.innerHTML = filtered.map(d => {
+          const cap = d.caption || d.work.slice(0, 48);
+          const tag = d.zoneTag || '';
+          const safeCap = esc(cap).replace(/'/g, "\\'");
+          const safeTag = esc(tag).replace(/'/g, "\\'");
+
+          const driveList = Array.isArray(d.driveUrls) && d.driveUrls.length > 0
+            ? d.driveUrls
+            : (d.driveUrl ? [d.driveUrl] : []);
+
+          const photoList = Array.isArray(d.photos) && d.photos.length > 0
+            ? d.photos
+            : (d.photoData ? [d.photoData] : []);
+
+          let mediaHtml = '';
+
+          if (driveList.length > 0) {
+            const driveCards = driveList.map((u, idx) => {
+              const info = extractDriveInfo(u);
+              const safeUrl = esc(u).replace(/'/g, "\\'");
+              const safeThumb = info && info.thumbUrl ? esc(info.thumbUrl).replace(/'/g, "\\'") : '';
+              return `
+                <div style="margin-top: 8px;">
+                  ${info && info.thumbUrl ? `<img src="${esc(info.thumbUrl)}" alt="${esc(cap)}" class="diary-img" style="margin-top: 0;" onclick="openPhotoViewer('${safeThumb}', '${safeCap}', '${safeTag}', '${safeUrl}')" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />` : ''}
+                  <div class="drive-card" style="${info && info.thumbUrl ? 'display:none;' : 'display:flex;'} margin-top: 0;">
+                    <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+                      <div class="drive-card-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                        </svg>
+                      </div>
+                      <div style="min-width: 0;">
+                        <div style="font-size: 12.5px; font-weight: 800; color: var(--blue-700);">Google Drive Link #${idx + 1}</div>
+                        <div style="font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;">${esc(u)}</div>
+                      </div>
+                    </div>
+                    <a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="btn btn-blue" style="padding: 7px 11px; font-size: 11px; flex-shrink: 0;">Open in Drive ↗</a>
+                  </div>
+                </div>`;
+            }).join('');
+            mediaHtml += driveCards;
+          }
+
+          if (photoList.length === 1) {
+            mediaHtml += `<img src="${photoList[0]}" alt="${esc(cap)}" class="diary-img" onclick="openPhotoViewer('${photoList[0]}', '${safeCap}', '${safeTag}', '${esc(driveList[0] || '').replace(/'/g, "\\'")}')" />`;
+          } else if (photoList.length > 1) {
+            mediaHtml += `
+              <div class="multi-thumb-grid">
+                ${photoList.map((src, idx) => `
+                  <div class="thumb-tile">
+                    <img src="${src}" alt="${esc(cap)} #${idx + 1}" onclick="openPhotoViewer('${src}', '${safeCap} (${idx + 1}/${photoList.length})', '${safeTag}', '${esc(driveList[0] || '').replace(/'/g, "\\'")}')" />
+                  </div>`).join('')}
+              </div>`;
+          }
+
+          return `
+            <div class="diary-card">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span class="badge badge-pending">${formatDateHI(d.date)}</span>
+                  ${tag ? `<span class="badge badge-running">${esc(tag)}</span>` : ''}
+                  ${driveList.length > 0 ? `<span class="badge badge-drive">${driveList.length} Drive HD</span>` : ''}
+                  ${photoList.length > 0 ? `<span class="badge badge-done">${photoList.length} फोटो</span>` : ''}
+                </div>
+                <button type="button" class="btn-del" onclick="deleteDiary('${d.id}')" title="हटाएं">×</button>
+              </div>
+              ${d.caption ? `<div style="font-size: 14px; font-weight: 800; color: var(--navy-900); margin-top: 8px;">${esc(d.caption)}</div>` : ''}
+              <p style="font-size: 13.5px; color: var(--text-sub); margin-top: 6px; white-space: pre-line;">${esc(d.work)}</p>
+              ${mediaHtml}
+              <div class="diary-footer-bar">
+                <span style="font-size: 11.5px; font-weight: 700; color: var(--text-muted);">मिस्त्री: ${d.mistri || 0} • हेल्पर: ${d.helper || 0}</span>
+                ${driveList.length > 0 ? `<a href="${esc(driveList[0])}" target="_blank" rel="noopener noreferrer" style="font-size: 11.5px; font-weight: 700; color: var(--blue-700); text-decoration: none;">Google Drive में देखें ↗</a>` : ''}
+              </div>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    // ==================== EXPORT CSV & JSON BACKUP / RESTORE ====================
+    window.exportCSV = function() {
+      const rows = [['Date', 'Category', 'Contractor_Party', 'Amount_INR', 'Payment_Mode', 'Note']];
+      state.expenses.forEach(x => {
+        rows.push([
+          x.date,
+          `"${(x.category || '').replace(/"/g, '""')}"`,
+          `"${(x.party || '').replace(/"/g, '""')}"`,
+          x.amount,
+          x.mode,
+          `"${(x.note || '').replace(/"/g, '""')}"`
+        ]);
+      });
+      const blob = new Blob(['\uFEFF' + rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `KS_New_Project_Kharch_${todayISO()}.csv`;
+      a.click();
+      toast('CSV रिपोर्ट डाउनलोड हो गई!');
+    };
+
+    window.backupJSON = function() {
+      const blob = new Blob([JSON.stringify(serializeState(), null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `KS_New_Project_Backup_${todayISO()}.json`;
+      a.click();
+      toast('JSON बैकअप फ़ाइल डाउनलोड हो गई!');
+    };
+
+    window.handleRestoreJSON = function(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
+          applyLoadedData(parsed);
+          persistData();
+          renderAll();
+          toast('बैकअप डेटा सफलतापूर्वक रीस्टोर हो गया!');
+        } catch (err) {
+          toast('अमान्य बैकअप फ़ाइल! कृपया सही JSON फ़ाइल चुनें।', true);
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    };
 
     function renderAll() {
-      const matTotal = state.materials.reduce((s, x) => s + Number(x.amount || 0), 0);
-      const conPaid = state.contractors
-        .filter((x) => x.type === "Advance / Paid")
-        .reduce((s, x) => s + Number(x.amount || 0), 0);
-      const expTotal = state.expenses.reduce((s, x) => s + Number(x.amount || 0), 0);
-      const totalSpent = matTotal + conPaid + expTotal;
-      const remaining = Number(state.plannedBudget || 0) - totalSpent;
-      const doneCount = state.phases.filter((p) => p.status === "Completed").length;
-
-      document.getElementById("kpiPlanned").textContent = fmtINR(state.plannedBudget);
-      document.getElementById("kpiSpent").textContent = fmtINR(totalSpent);
-      document.getElementById("kpiBalance").textContent = fmtINR(remaining);
-      document.getElementById("kpiPhases").textContent = `${doneCount} / ${state.phases.length}`;
-      if (!document.getElementById("plannedBudgetInput").value && state.plannedBudget) {
-        document.getElementById("plannedBudgetInput").value = state.plannedBudget;
-      }
-
-      // Phases
-      document.getElementById("phaseList").innerHTML = state.phases.map((p) => `
-        <div class="item">
-          <div>
-            <strong>${p.name}</strong> — <span>${p.status}</span>
-            <div class="item-meta">Zone: ${p.zone} • Date: ${p.date}</div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn-secondary" onclick="cyclePhaseStatus(${p.id})">Status</button>
-            <button class="btn-del" onclick="deleteItem('phases', ${p.id})">Del</button>
-          </div>
-        </div>
-      `).join("") || `<div class="note">No phases added yet.</div>`;
-
-      // Materials
-      document.getElementById("materialList").innerHTML = state.materials.map((m) => `
-        <div class="item">
-          <div>
-            <strong>${m.name}</strong> (${m.qty} ${m.unit})
-            <div class="item-meta">Cost: ${fmtINR(m.amount)}</div>
-          </div>
-          <button class="btn-del" onclick="deleteItem('materials', ${m.id})">Del</button>
-        </div>
-      `).join("") || `<div class="note">No material entries yet.</div>`;
-
-      // Contractors
-      document.getElementById("contractorList").innerHTML = state.contractors.map((c) => `
-        <div class="item">
-          <div>
-            <strong>${c.name}</strong> — ${c.type} (${fmtINR(c.amount)})
-            <div class="item-meta">Work: ${c.work}</div>
-          </div>
-          <button class="btn-del" onclick="deleteItem('contractors', ${c.id})">Del</button>
-        </div>
-      `).join("") || `<div class="note">No contractor ledger entries yet.</div>`;
-
-      // Expenses
-      document.getElementById("expenseList").innerHTML = state.expenses.map((e) => `
-        <div class="item">
-          <div>
-            <strong>${e.title}</strong> (${fmtINR(e.amount)})
-            <div class="item-meta">Date: ${e.date}</div>
-          </div>
-          <button class="btn-del" onclick="deleteItem('expenses', ${e.id})">Del</button>
-        </div>
-      `).join("") || `<div class="note">No extra expenses added yet.</div>`;
-
-      // Photos
-      document.getElementById("photoList").innerHTML = state.photos.map((ph) => `
-        <div class="photo-card">
-          <img src="${ph.dataUrl}" alt="${ph.caption}" />
-          <div class="photo-cap">
-            <div><strong>${ph.caption}</strong></div>
-            <div class="item-meta">${ph.date}</div>
-            <button class="btn-del" style="margin-top:6px;" onclick="deleteItem('photos', ${ph.id})">Delete</button>
-          </div>
-        </div>
-      `).join("") || `<div class="note">No site photos uploaded yet.</div>`;
+      renderKPIs();
+      renderDashboard();
+      renderPhases();
+      renderExpenses();
+      renderMaterials();
+      renderDiary();
     }
+  </script>
 
-    loadLocalFallback();
-    initFirebase();
+  <!-- ==================== OPTIONAL FIREBASE REALTIME CLOUD SYNC (NON-BLOCKING) ==================== -->
+  <script type="module">
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_AUTH_DOMAIN",
+      databaseURL: "YOUR_DATABASE_URL",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_STORAGE_BUCKET",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const hasRealFirebase =
+      firebaseConfig.apiKey &&
+      !firebaseConfig.apiKey.includes('YOUR_') &&
+      firebaseConfig.databaseURL &&
+      !firebaseConfig.databaseURL.includes('YOUR_');
+
+    if (hasRealFirebase) {
+      try {
+        const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+        const { getDatabase, ref, set, onValue } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js');
+        const fbApp = initializeApp(firebaseConfig);
+        const db = getDatabase(fbApp);
+        const dbRef = ref(db, 'ks_new_project');
+
+        window.setCloudSyncHooks((payload) => {
+          set(dbRef, payload).catch(err => console.warn('Cloud push error:', err));
+        }, true, 'Cloud Synced');
+
+        onValue(dbRef, (snap) => {
+          const val = snap.val();
+          if (val) window.applyRemoteState(val);
+        });
+      } catch (err) {
+        console.warn('Firebase module skipped, running local:', err);
+        window.setCloudSyncHooks(null, false, 'Local Ready');
+      }
+    }
   </script>
 </body>
 </html>
+```
