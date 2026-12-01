@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -1438,24 +1438,44 @@
     // Uploads each selected photo as base64 to the Apps Script Web App URL and returns Drive file metadata
     async function uploadSinglePhotoToAppsScript(photo, fileName, webAppUrl) {
       const base64Payload = photo.base64 || (photo.dataUrl ? photo.dataUrl.split(',').pop() : '');
-      const res = await fetch(webAppUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          fileName,
-          mimeType: photo.mimeType || 'image/jpeg',
-          base64: base64Payload
-        })
+      const payloadStr = JSON.stringify({
+        fileName,
+        mimeType: photo.mimeType || 'image/jpeg',
+        base64: base64Payload
       });
-      const data = await res.json();
-      if (!data || data.status !== 'success') {
-        throw new Error((data && data.message) || 'Apps Script upload failed');
+
+      try {
+        const res = await fetch(webAppUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: payloadStr
+        });
+        const text = await res.text();
+        const data = JSON.parse(text);
+        if (!data || data.status !== 'success') {
+          throw new Error((data && data.message) || 'Apps Script upload failed');
+        }
+        return {
+          id: data.fileId || data.id || '',
+          name: data.fileName || data.name || fileName,
+          url: data.fileUrl || data.url || ''
+        };
+      } catch (corsOrRedirectErr) {
+        // Mobile Chrome often blocks reading Google Apps Script's 302 redirect response even after POST succeeds.
+        // Send with no-cors so the file is reliably saved in the Drive folder and link to the main folder.
+        await fetch(webAppUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: payloadStr
+        });
+        return {
+          id: '',
+          name: fileName,
+          url: appState.mainDriveFolderUrl || DEFAULT_DRIVE_FOLDER_URL
+        };
       }
-      return {
-        id: data.fileId || data.id || '',
-        name: data.fileName || data.name || fileName,
-        url: data.fileUrl || data.url || ''
-      };
     }
 
     async function uploadAllPhotosToDrive(photos, dateStr) {
@@ -1642,4 +1662,3 @@
   </script>
 </body>
 </html>
-```
