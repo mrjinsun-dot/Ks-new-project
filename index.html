@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KS New Project v3.0 — 30' × 300' Mega Showroom Tracker</title>
+  <title>KS New Project v4.1 — 30' × 300' Mega Showroom Tracker</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -94,9 +93,9 @@
 
       <div class="inline-flex items-center justify-center gap-2">
         <h1 class="text-2xl font-extrabold text-white tracking-tight">KS New Project</h1>
-        <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold">v3.0</span>
+        <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold">v4.1</span>
       </div>
-      <p class="text-xs font-semibold text-amber-300 mt-1">30' × 300' Mega Showroom • Ground to Finish Tracker</p>
+      <p class="text-xs font-semibold text-amber-300 mt-1">30' × 300' Mega Showroom • Smart ERP &amp; Site Tracker</p>
 
       <div id="pinDotsContainer" class="flex justify-center gap-4 my-6">
         <span id="pinDot0" class="w-4 h-4 rounded-full border-2 border-amber-400/60 bg-slate-800 transition-all"></span>
@@ -133,7 +132,7 @@
   </div>
 
   <!-- ==================== MAIN APP SHELL ==================== -->
-  <div id="appShell" class="hidden min-h-screen pb-10">
+  <div id="appShell" class="hidden min-h-screen pb-14">
 
     <!-- Sticky Dark Navy & Gold Top Header -->
     <header class="sticky top-0 z-40 royal-gradient text-white border-b-2 border-amber-500/50 shadow-lg">
@@ -143,9 +142,9 @@
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-sm sm:text-base font-extrabold tracking-tight truncate">KS New Project</span>
-              <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[10px] font-extrabold shrink-0">v3.0</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[10px] font-extrabold shrink-0">v4.1</span>
             </div>
-            <p class="text-[11px] font-semibold text-amber-300/95 truncate">30' × 300' Mega Showroom Tracker</p>
+            <p class="text-[11px] font-semibold text-amber-300/95 truncate">30' × 300' Mega Showroom • Drill-Down &amp; Vendor ERP</p>
           </div>
         </div>
 
@@ -165,14 +164,16 @@
         </div>
       </div>
 
-      <!-- 5 Horizontal Navigation Tabs -->
+      <!-- 7 Interlinked Navigation Tabs -->
       <div class="max-w-5xl mx-auto px-3 pb-2.5 pt-1 border-t border-slate-800/80">
         <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="Main Tabs">
-          <button type="button" data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-tab active px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition shrink-0">डैशबोर्ड</button>
-          <button type="button" data-tab="phases" onclick="switchTab('phases')" class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition shrink-0">चरण / माइलस्टोन</button>
-          <button type="button" data-tab="expenses" onclick="switchTab('expenses')" class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition shrink-0">खर्च और ठेकेदार</button>
-          <button type="button" data-tab="materials" onclick="switchTab('materials')" class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition shrink-0">मटेरियल स्टॉक</button>
-          <button type="button" data-tab="diary" onclick="switchTab('diary')" class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition shrink-0">साइट डायरी</button>
+          <button type="button" data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-tab active px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition shrink-0 gold-gradient text-white shadow">डैशबोर्ड</button>
+          <button type="button" data-tab="vendors" onclick="switchTab('vendors')" class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition shrink-0 bg-slate-800/90 text-slate-300 border border-slate-700 hover:text-white">🏪 वेंडर व बिल</button>
+          <button type="button" data-tab="attendance" onclick="switchTab('attendance')" class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition shrink-0 bg-slate-800/90 text-slate-300 border border-slate-700 hover:text-white">👷 हाज़िरी / लेबर</button>
+          <button type="button" data-tab="expenses" onclick="switchTab('expenses')" class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition shrink-0 bg-slate-800/90 text-slate-300 border border-slate-700 hover:text-white">💳 खर्च और ठेकेदार</button>
+          <button type="button" data-tab="materials" onclick="switchTab('materials')" class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition shrink-0 bg-slate-800/90 text-slate-300 border border-slate-700 hover:text-white">🧱 मटेरियल स्टॉक</button>
+          <button type="button" data-tab="phases" onclick="switchTab('phases')" class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition shrink-0 bg-slate-800/90 text-slate-300 border border-slate-700 hover:text-white">📊 चरण / प्रगति</button>
+          <button type="button" data-tab="diary" onclick="switchTab('diary')" class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition shrink-0 bg-slate-800/90 text-slate-300 border border-slate-700 hover:text-white">📒 साइट डायरी</button>
         </nav>
       </div>
     </header>
@@ -180,32 +181,45 @@
     <!-- Main Content Container -->
     <main class="max-w-5xl mx-auto px-3 pt-3.5">
 
-      <!-- 4 KPI Summary Cards Banner -->
+      <!-- 4 Interactive Clickable KPI Summary Cards Banner -->
       <section class="royal-gradient rounded-2xl p-3.5 mb-4 border border-amber-400/25 shadow-md text-white">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
-          <div class="bg-slate-800/80 border border-slate-700/70 rounded-xl p-3 flex flex-col justify-between">
+          <!-- KPI 1: Budget (Clickable) -->
+          <div onclick="openBudgetModal()" role="button" tabindex="0" class="cursor-pointer bg-slate-800/80 hover:bg-slate-800 border border-slate-700/70 hover:border-amber-400/60 rounded-xl p-3 flex flex-col justify-between transition">
             <div class="flex items-center justify-between gap-1">
               <span class="text-[11px] font-semibold text-slate-300">कुल बजट (Budget)</span>
-              <button type="button" onclick="openBudgetModal()" class="px-2 py-0.5 rounded-md bg-amber-500/25 border border-amber-400/45 text-amber-300 text-[10px] font-bold hover:bg-amber-500 hover:text-white transition">Edit</button>
+              <span class="px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-400/45 text-amber-300 text-[10px] font-bold">Edit ↗</span>
             </div>
             <div id="kpiBudget" class="text-base sm:text-lg font-extrabold text-amber-300 mt-1.5 truncate">₹1,50,00,000</div>
-            <div class="text-[10.5px] text-slate-400 mt-0.5">अनुमानित शोरूम बजट</div>
+            <div class="text-[10.5px] text-slate-400 mt-0.5">क्लिक कर बजट बदलें</div>
           </div>
 
-          <div class="bg-slate-800/80 border border-slate-700/70 rounded-xl p-3 flex flex-col justify-between">
-            <span class="text-[11px] font-semibold text-slate-300">कुल खर्च (Spent)</span>
+          <!-- KPI 2: Total Paid (Drill-Down Link to Expense List) -->
+          <div onclick="drillDownToExpenses('', '', 'कुल भुगतान सूची (All Paid Expenses)')" role="button" tabindex="0" class="cursor-pointer bg-slate-800/80 hover:bg-slate-800 border border-slate-700/70 hover:border-amber-400/60 rounded-xl p-3 flex flex-col justify-between transition">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-semibold text-slate-300">कुल भुगतान (Paid)</span>
+              <span class="text-[10px] font-bold text-amber-300">लिस्ट देखें ↗</span>
+            </div>
             <div id="kpiSpent" class="text-base sm:text-lg font-extrabold text-white mt-1.5 truncate">₹0</div>
             <div id="kpiSpentPct" class="text-[10.5px] text-slate-400 mt-0.5">0% बजट उपयोग</div>
           </div>
 
-          <div class="bg-slate-800/80 border border-slate-700/70 rounded-xl p-3 flex flex-col justify-between">
-            <span class="text-[11px] font-semibold text-slate-300">शेष बजट (Remaining)</span>
+          <!-- KPI 3: Remaining & Total Dues (Drill-Down Link to Dues Breakdown) -->
+          <div onclick="openDuesBreakdownModal()" role="button" tabindex="0" class="cursor-pointer bg-slate-800/80 hover:bg-slate-800 border border-slate-700/70 hover:border-amber-400/60 rounded-xl p-3 flex flex-col justify-between transition">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-semibold text-slate-300">शेष बजट / कुल बकाया</span>
+              <span class="text-[10px] font-bold text-amber-300">बकाया ↗</span>
+            </div>
             <div id="kpiRemaining" class="text-base sm:text-lg font-extrabold text-emerald-400 mt-1.5 truncate">₹1,50,00,000</div>
-            <div id="kpiRemainingNote" class="text-[10.5px] text-slate-400 mt-0.5">उपलब्ध शेष राशि</div>
+            <div id="kpiDuesSub" class="text-[10.5px] text-amber-300 mt-0.5 truncate">कुल बकाया: ₹0</div>
           </div>
 
-          <div class="bg-slate-800/80 border border-slate-700/70 rounded-xl p-3 flex flex-col justify-between">
-            <span class="text-[11px] font-semibold text-slate-300">कुल प्रगति (Progress)</span>
+          <!-- KPI 4: Weighted Overall Progress (Drill-Down Link to Progress Formula Breakdown) -->
+          <div onclick="openProgressBreakdownModal()" role="button" tabindex="0" class="cursor-pointer bg-slate-800/80 hover:bg-slate-800 border border-slate-700/70 hover:border-amber-400/60 rounded-xl p-3 flex flex-col justify-between transition">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-semibold text-slate-300">कुल प्रगति (Weighted)</span>
+              <span class="text-[10px] font-bold text-amber-300">आधार देखें ↗</span>
+            </div>
             <div id="kpiProgress" class="text-base sm:text-lg font-extrabold text-amber-300 mt-1.5">53%</div>
             <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mt-1.5">
               <div id="kpiProgressBar" class="h-full gold-gradient rounded-full transition-all duration-300" style="width: 53%;"></div>
@@ -214,13 +228,57 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 1: डैशबोर्ड (DASHBOARD) ==================== -->
+      <!-- ==================== TAB 1: डैशबोर्ड (INTERACTIVE DRILL-DOWN DASHBOARD) ==================== -->
       <section id="tab-dashboard" class="tab-section space-y-3.5">
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+
+        <!-- Quick Action & WhatsApp Report Bar -->
+        <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="openQuickPaymentModal()" class="px-3 py-2 rounded-xl gold-gradient text-white text-xs font-extrabold shadow-sm active:scale-95 transition">+ वन-क्लिक पेमेंट</button>
+            <button type="button" onclick="switchTab('vendors')" class="px-3 py-2 rounded-xl bg-slate-900 text-amber-300 text-xs font-extrabold active:scale-95 transition">+ वेंडर सामान बिल</button>
+            <button type="button" onclick="switchTab('diary')" class="px-3 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold active:scale-95 transition">+ साइट डायरी</button>
+          </div>
+          <button type="button" onclick="shareWhatsAppReport()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm active:scale-95 transition">
+            📲 WhatsApp रिपोर्ट
+          </button>
+        </div>
+
+        <!-- 3 Clickable Dues Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div onclick="switchTab('vendors')" role="button" class="cursor-pointer bg-white hover:border-amber-400 rounded-2xl p-3.5 border border-slate-200 shadow-sm transition">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-slate-500">🏪 वेंडर बकाया (Vendor Dues)</span>
+              <span class="text-[10px] font-extrabold text-amber-700">देखें ↗</span>
+            </div>
+            <div id="dashVendorDue" class="text-lg font-extrabold text-rose-700 mt-1">₹0</div>
+            <div id="dashVendorStats" class="text-[11px] text-slate-500 mt-0.5">0 वेंडर खाते</div>
+          </div>
+
+          <div onclick="switchTab('attendance')" role="button" class="cursor-pointer bg-white hover:border-amber-400 rounded-2xl p-3.5 border border-slate-200 shadow-sm transition">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-slate-500">👷 डायरेक्ट लेबर बकाया</span>
+              <span class="text-[10px] font-extrabold text-amber-700">देखें ↗</span>
+            </div>
+            <div id="dashLabourDue" class="text-lg font-extrabold text-amber-700 mt-1">₹0</div>
+            <div id="dashLabourStats" class="text-[11px] text-slate-500 mt-0.5">0 सक्रिय श्रमिक</div>
+          </div>
+
+          <div onclick="switchTab('expenses')" role="button" class="cursor-pointer bg-white hover:border-amber-400 rounded-2xl p-3.5 border border-slate-200 shadow-sm transition">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-slate-500">🏗️ ठेकेदार बकाया (Contracts)</span>
+              <span class="text-[10px] font-extrabold text-amber-700">देखें ↗</span>
+            </div>
+            <div id="dashContractorDue" class="text-lg font-extrabold text-blue-700 mt-1">₹0</div>
+            <div id="dashContractorStats" class="text-[11px] text-slate-500 mt-0.5">0 सक्रिय ठेके</div>
+          </div>
+        </div>
+
+        <!-- Budget Utilization Card (Clickable) -->
+        <div onclick="drillDownToExpenses('', '', 'कुल बजट उपयोग — सभी भुगतान')" role="button" class="cursor-pointer bg-white hover:border-amber-400 rounded-2xl p-4 border border-slate-200 shadow-sm transition">
           <div class="flex items-center justify-between gap-2 mb-2">
             <div>
               <h2 class="text-sm sm:text-base font-extrabold text-slate-900">बजट उपयोग स्थिति (Budget Utilization)</h2>
-              <p class="text-xs text-slate-500">कुल बजट बनाम अब तक का कुल खर्च</p>
+              <p class="text-xs text-slate-500">किसी भी श्रेणी या चरण पर क्लिक करके उसकी पूरी खर्च सूची देखें</p>
             </div>
             <span id="dashUtilPct" class="text-base font-extrabold text-amber-600">0%</span>
           </div>
@@ -228,23 +286,47 @@
             <div id="dashUtilBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
           </div>
           <div class="flex justify-between text-xs text-slate-500 mt-1.5">
-            <span>खर्च: <strong id="dashUtilSpent" class="text-slate-900">₹0</strong></span>
+            <span>कुल भुगतान: <strong id="dashUtilSpent" class="text-slate-900">₹0</strong></span>
             <span>कुल बजट: <strong id="dashUtilBudget" class="text-slate-900">₹1,50,00,000</strong></span>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-          <div class="mb-3">
-            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">श्रेणीवार खर्च (Category-Wise Kharch)</h2>
-            <p class="text-xs text-slate-500">किस कार्य श्रेणी में कितना भुगतान हुआ है</p>
+        <!-- Category-wise & Phase-wise Interactive Drill-Down Lists -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="mb-3">
+              <h2 class="text-sm font-extrabold text-slate-900">श्रेणीवार खर्च (क्लिक कर लिस्ट खोलें)</h2>
+              <p class="text-xs text-slate-500">श्रेणी चुनते ही उसकी सभी एंट्री खुल जाएंगी</p>
+            </div>
+            <div id="categoryBreakdownList" class="space-y-2.5"></div>
           </div>
-          <div id="categoryBreakdownList" class="space-y-3"></div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="mb-3">
+              <h2 class="text-sm font-extrabold text-slate-900">चरणवार खर्च (क्लिक कर लिस्ट खोलें)</h2>
+              <p class="text-xs text-slate-500">किस निर्माण चरण पर कितना खर्च हुआ</p>
+            </div>
+            <div id="phaseCostBreakdownList" class="space-y-2.5"></div>
+          </div>
         </div>
 
+        <!-- Recent Transactions Preview (Click any entry to view/edit full details) -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-900">हाल के भुगतान (क्लिक कर पूरी एंट्री देखें)</h2>
+              <p class="text-xs text-slate-500">कब, कैसे, किसको और किस बिल पर पेमेंट हुआ</p>
+            </div>
+            <button type="button" onclick="drillDownToExpenses('', '', 'सभी भुगतान एंट्रीज़')" class="text-xs font-extrabold text-amber-700 hover:underline">सभी देखें ↗</button>
+          </div>
+          <div id="dashRecentExpensesList" class="space-y-2"></div>
+        </div>
+
+        <!-- Backup, Restore & Security -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
           <div class="mb-3">
             <h2 class="text-sm sm:text-base font-extrabold text-slate-900">बैकअप, रीस्टोर और PIN सुरक्षा</h2>
-            <p class="text-xs text-slate-500">JSON बैकअप एक्सपोर्ट/इम्पोर्ट करें या 4-डिजिट सुरक्षा PIN बदलें</p>
+            <p class="text-xs text-slate-500">पूरा डेटा JSON में सुरक्षित करें या 4-डिजिट सुरक्षा PIN बदलें</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <button type="button" onclick="openPinChangeModal()" class="py-2.5 px-3.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-extrabold transition flex items-center justify-center gap-1.5">
@@ -261,30 +343,294 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 2: चरण / माइलस्टोन (PHASES) ==================== -->
-      <section id="tab-phases" class="tab-section hidden space-y-3.5">
-        <div id="phasesContainer" class="space-y-3"></div>
+      <!-- ==================== TAB 2: वेंडर व सामान बिल (VENDORS & ITEM CATALOG) ==================== -->
+      <section id="tab-vendors" class="tab-section hidden space-y-3.5">
 
+        <!-- Vendor Directory Header & Add Vendor -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-          <h3 class="text-sm font-extrabold text-slate-900 mb-1">+ नया निर्माण चरण जोड़ें (Add Milestone)</h3>
-          <p class="text-xs text-slate-500 mb-3">30' × 300' शोरूम के किसी अतिरिक्त चरण को ट्रैक करें</p>
-          <form onsubmit="addNewPhase(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <input type="text" id="phaseTitleInput" required placeholder="चरण का नाम (जैसे: पार्किंग और मेन गेट)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
-            <input type="text" id="phaseNoteInput" placeholder="संक्षिप्त विवरण (Optional)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
-            <button type="submit" class="py-2.5 px-4 rounded-xl gold-gradient text-white text-xs font-extrabold shadow-sm active:scale-95 transition">चरण जोड़ें</button>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-slate-900">वेंडर डायरेक्टरी और रेट लिस्ट (Suppliers &amp; Catalog)</h2>
+              <p class="text-xs text-slate-500">किसी वेंडर पर क्लिक करें—उसके सामानों की सूची, रेट, कुल बिल, पेमेंट और बकाया दिखेगा</p>
+            </div>
+            <button type="button" onclick="toggleAddVendorForm()" class="px-3.5 py-2 rounded-xl gold-gradient text-white text-xs font-extrabold shadow-sm">+ नया वेंडर जोड़ें</button>
+          </div>
+
+          <!-- Add New Vendor Collapsible Form -->
+          <form id="addVendorForm" onsubmit="addNewVendor(event)" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 mb-3">
+            <div class="text-xs font-extrabold text-slate-900">नया वेंडर (Supplier) जोड़ें</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input type="text" id="newVendorNameInput" required placeholder="वेंडर / दुकान का नाम *" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              <input type="tel" id="newVendorPhoneInput" placeholder="मोबाइल नंबर (Optional)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              <input type="text" id="newVendorNoteInput" placeholder="मुख्य सामान / पता (जैसे: सीमेंट व सरिया)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+            </div>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="toggleAddVendorForm()" class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">रद्द</button>
+              <button type="submit" class="px-4 py-1.5 rounded-lg bg-slate-900 text-amber-300 text-xs font-extrabold">वेंडर सेव करें</button>
+            </div>
           </form>
+
+          <!-- Vendor Cards Grid -->
+          <div id="vendorsGridContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Smart Vendor Purchase / Supply Entry Form -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">+ वेंडर से सामान आवक / बिल एंट्री करें</h3>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Auto-Rate &amp; Stock Sync</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">वेंडर चुनते ही उसके सामानों की ड्रॉपडाउन सूची और प्रति-यूनिट रेट अपने आप खुल जाएंगे</p>
+
+          <form onsubmit="saveVendorSupplyEntry(event)" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">1. वेंडर चुनें या नया नाम लिखें *</label>
+                <select id="vpVendorSelect" onchange="onVendorSelectChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white focus:outline-none focus:border-amber-500"></select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">तारीख (Date) *</label>
+                <input type="date" id="vpDateInput" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">निर्माण चरण (Phase)</label>
+                <select id="vpPhaseInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-amber-500"></select>
+              </div>
+            </div>
+
+            <!-- Item Dropdown + Auto Rate + Qty + Auto Total -->
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="text-xs font-bold text-slate-800">2. सामान चुनें (Vendor Item List) *</label>
+                    <button type="button" onclick="openAddVendorItemModal()" class="text-[11px] font-extrabold text-amber-800 hover:underline">+ सूची में नया सामान जोड़ें</button>
+                  </div>
+                  <select id="vpItemSelect" onchange="onVendorItemSelectChange()" class="w-full px-3 py-2.5 rounded-xl border border-amber-300 text-sm font-bold bg-white focus:outline-none focus:border-amber-500"></select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-800 mb-1">स्टॉक से लिंक करें (Optional)</label>
+                  <select id="vpLinkStockSelect" class="w-full px-3 py-2.5 rounded-xl border border-amber-300 text-sm bg-white focus:outline-none focus:border-amber-500"></select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">मात्रा (Qty) *</label>
+                  <input type="number" id="vpQtyInput" oninput="recalcVendorTotal()" required min="0.01" step="any" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold" />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">यूनिट (Unit)</label>
+                  <input type="text" id="vpUnitInput" placeholder="Bags / Kg / Pcs" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">पर रेट ₹ (Rate) *</label>
+                  <input type="number" id="vpRateInput" oninput="recalcVendorTotal()" required min="0" step="any" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold" />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-emerald-900 mb-1">कुल राशि ₹ (Total)</label>
+                  <input type="number" id="vpTotalInput" required min="0" step="any" placeholder="0" class="w-full px-3 py-2 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 text-sm font-extrabold" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Mode & Bill Photo Upload -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">भुगतान स्थिति (Payment Status) *</label>
+                <select id="vpPayStatusInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white">
+                  <option value="Credit">उधार बाकी (Credit / Pending)</option>
+                  <option value="Cash">Paid - Cash (नकद)</option>
+                  <option value="UPI">Paid - UPI</option>
+                  <option value="RTGS">Paid - RTGS / NEFT</option>
+                  <option value="Cheque">Paid - Cheque</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">बिल / चालान नंबर व नोट</label>
+                <input type="text" id="vpBillNoteInput" placeholder="जैसे: बिल #452 / गाड़ी नं." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">बिल की फोटो अपलोड (Drive)</label>
+                <div class="flex items-center gap-2">
+                  <label class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold text-center cursor-pointer transition">
+                    📷 बिल फोटो चुनें
+                    <input type="file" id="vpBillPhotoInput" accept="image/*" onchange="previewVendorBillPhoto(event)" class="hidden" />
+                  </label>
+                  <button type="button" id="vpClearPhotoBtn" onclick="clearVendorBillPhoto()" class="hidden px-2.5 py-2.5 rounded-xl bg-red-100 text-red-700 text-xs font-extrabold">×</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="vpBillPreviewWrap" class="hidden flex items-center gap-3 p-2.5 rounded-xl bg-blue-50 border border-blue-200">
+              <img id="vpBillPreviewImg" src="" alt="Bill Preview" class="w-16 h-16 object-cover rounded-lg border border-blue-300" />
+              <div class="text-xs text-blue-900 font-semibold">बिल फोटो तैयार है — सेव करते ही Google Drive में अपलोड होकर बिल से जुड़ जाएगी।</div>
+            </div>
+
+            <button type="submit" id="vpSubmitBtn" class="w-full py-3 px-4 rounded-xl gold-gradient text-white text-xs sm:text-sm font-extrabold shadow transition active:scale-[0.99]">वेंडर बिल / सामान आवक सेव करें</button>
+          </form>
+        </div>
+
+        <!-- Recent Vendor Supply Bills List -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <h3 class="text-sm font-extrabold text-slate-900 mb-3">वेंडर सामान आवक इतिहास (क्लिक कर पूरी डिटेल देखें)</h3>
+          <div id="vendorBillsListContainer" class="space-y-2.5"></div>
         </div>
       </section>
 
-      <!-- ==================== TAB 3: खर्च और ठेकेदार (EXPENSES) ==================== -->
-      <section id="tab-expenses" class="tab-section hidden space-y-3.5">
+      <!-- ==================== TAB 3: हाज़िरी / लेबर (HYBRID ATTENDANCE) ==================== -->
+      <section id="tab-attendance" class="tab-section hidden space-y-3.5">
+
+        <!-- Date Selector & Daily Manpower Summary Banner -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 mb-0.5">+ नया खर्च / ठेकेदार भुगतान दर्ज करें</h2>
-          <p class="text-xs text-slate-500 mb-3">हर भुगतान का श्रेणीवार और माध्यमवार रिकॉर्ड रखें</p>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-slate-900">दैनिक हाज़िरी और लेबर प्रबंधन (Hybrid Attendance)</h2>
+              <p class="text-xs text-slate-500">दी गई खर्ची सीधे <strong>खर्च टैब</strong> में और कुल गिनती <strong>साइट डायरी</strong> में जुड़ती है</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-bold text-slate-700 shrink-0">तारीख:</label>
+              <input type="date" id="attDateInput" onchange="renderAttendance()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-slate-50 focus:outline-none focus:border-amber-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-100 text-center">
+            <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="text-[10.5px] font-bold text-emerald-800">डायरेक्ट लेबर (आज)</div>
+              <div id="attTodayDirectCount" class="text-sm sm:text-base font-extrabold text-emerald-900 mt-0.5">0</div>
+            </div>
+            <div class="p-2 rounded-xl bg-blue-50 border border-blue-200">
+              <div class="text-[10.5px] font-bold text-blue-800">ठेकेदार कारीगर (आज)</div>
+              <div id="attTodayContractorCount" class="text-sm sm:text-base font-extrabold text-blue-900 mt-0.5">0</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-900 text-white">
+              <div class="text-[10.5px] font-bold text-amber-300">कुल साइट मैनपावर</div>
+              <div id="attTodayTotalCount" class="text-sm sm:text-base font-extrabold text-white mt-0.5">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode Switcher: Direct Daily Labour vs Contractor Headcount -->
+        <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-200/80 rounded-2xl">
+          <button type="button" id="btnAttModeDirect" onclick="setAttendanceMode('direct')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-slate-900 text-amber-300 shadow transition">
+            1. डायरेक्ट लेबर (नाम + हाज़िरी + खर्ची)
+          </button>
+          <button type="button" id="btnAttModeContractor" onclick="setAttendanceMode('contractor')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold text-slate-700 transition">
+            2. ठेकेदार कारीगर गिनती (Headcount)
+          </button>
+        </div>
+
+        <!-- SECTION A: DIRECT DAILY LABOUR ROSTER -->
+        <div id="attDirectSection" class="space-y-3.5">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <h3 class="text-sm font-extrabold text-slate-900 mb-2">+ नया डायरेक्ट श्रमिक जोड़ें (सफाई / अनलोडिंग / मिस्त्री / हेल्पर)</h3>
+            <form onsubmit="addWorker(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+              <input type="text" id="workerNameInput" required placeholder="श्रमिक का नाम (जैसे: रामू / संतोष)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+              <select id="workerRoleInput" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-amber-500">
+                <option value="हेल्पर / सफाई (Helper)">हेल्पर / सफाई (Helper)</option>
+                <option value="मिस्त्री (Mason)">मिस्त्री (Mason)</option>
+                <option value="कारपेंटर / वेल्डर">कारपेंटर / वेल्डर</option>
+                <option value="इलेक्ट्रीशियन / प्लंबर">इलेक्ट्रीशियन / प्लंबर</option>
+                <option value="अन्य (Other)">अन्य (Other)</option>
+              </select>
+              <input type="number" id="workerRateInput" required min="50" step="any" placeholder="डेली रेट ₹ (जैसे: 500)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+              <button type="submit" class="py-2.5 px-4 rounded-xl gold-gradient text-white text-xs font-extrabold shadow-sm active:scale-95 transition">श्रमिक जोड़ें</button>
+            </form>
+          </div>
+
+          <div id="workersRosterContainer" class="space-y-3"></div>
+        </div>
+
+        <!-- SECTION B: CONTRACTOR / VENDOR HEADCOUNT LOG -->
+        <div id="attContractorSection" class="hidden space-y-3.5">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <h3 class="text-sm font-extrabold text-slate-900 mb-0.5">+ ठेकेदार के कारीगरों की दैनिक गिनती दर्ज करें</h3>
+            <p class="text-xs text-slate-500 mb-3">यह गिनती ऑटोमैटिक उस दिन की साइट डायरी में भी अपडेट हो जाएगी</p>
+
+            <form onsubmit="addContractorHeadcount(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">ठेकेदार / एजेंसी का नाम *</label>
+                <input type="text" id="hcContractorInput" list="partySuggestions" required placeholder="जैसे: शर्मा सिविल ठेकेदार / शटरिंग टीम" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+                <datalist id="partySuggestions"></datalist>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">निर्माण चरण (Phase) *</label>
+                <select id="hcPhaseInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-amber-500"></select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">मिस्त्री / कारीगर संख्या (Skilled)</label>
+                <input type="number" id="hcMistriInput" min="0" value="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">हेल्पर / लेबर संख्या (Unskilled)</label>
+                <input type="number" id="hcHelperInput" min="0" value="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">कार्य विवरण / रिमार्क</label>
+                <input type="text" id="hcNoteInput" placeholder="जैसे: स्लैब सरिया बंधाई व शटरिंग कार्य" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+              </div>
+
+              <div class="sm:col-span-2">
+                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold transition">ठेकेदार गिनती सेव करें</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <h3 class="text-sm font-extrabold text-slate-900 mb-3">ठेकेदार मैनपावर इतिहास (Headcount Logs)</h3>
+            <div id="headcountLogsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: खर्च और ठेकेदार (PROPER PAYMENTS & CONTRACTS) ==================== -->
+      <section id="tab-expenses" class="tab-section hidden space-y-3.5">
+
+        <!-- Contractor Agreement / Contract Balance Tracker -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-slate-900">ठेकेदार अनुबंध खाता (Contract vs Paid)</h2>
+              <p class="text-xs text-slate-500">तय ठेका राशि के विरुद्ध दिए गए पेमेंट और बकाया पर सीधे "Pay" बटन से एंट्री करें</p>
+            </div>
+            <button type="button" onclick="toggleContractForm()" class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-300 text-xs font-extrabold shrink-0">+ नया ठेका</button>
+          </div>
+
+          <form id="newContractForm" onsubmit="addContractorDeal(event)" class="hidden mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input type="text" id="dealContractorInput" required placeholder="ठेकेदार का नाम (जैसे: शर्मा सिविल)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+            <input type="text" id="dealWorkInput" required placeholder="कार्य (जैसे: सिविल स्ट्रक्चर / फ्लोरिंग)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+            <div class="flex gap-2">
+              <input type="number" id="dealAmountInput" required min="1" step="any" placeholder="तय ठेका ₹" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-white text-xs font-extrabold shrink-0">सेव</button>
+            </div>
+          </form>
+
+          <div id="contractorDealsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3"></div>
+        </div>
+
+        <!-- Detailed Payment Entry Form -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">+ प्रॉपर पेमेंट / खर्च एंट्री (Detailed Payment)</h2>
+            <button type="button" onclick="openQuickPaymentModal()" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-extrabold">⚡ 1-Click Quick Pay</button>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">कब किया, कैसे किया (रेफरेंस/चेक नं. सहित), किसको किया और किस चरण/बिल पर किया—पूरी डिटेल दर्ज करें</p>
 
           <form onsubmit="addExpenseEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">तारीख (Date) *</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">कब किया (Payment Date) *</label>
               <input type="date" id="expDateInput" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
             </div>
 
@@ -293,6 +639,7 @@
               <select id="expCategoryInput" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-amber-500">
                 <option value="सिविल कार्य (Civil)">सिविल कार्य (Civil)</option>
                 <option value="मटेरियल खरीद (Material)">मटेरियल खरीद (Material)</option>
+                <option value="डायरेक्ट लेबर (Direct Labour)">डायरेक्ट लेबर (Direct Labour)</option>
                 <option value="इलेक्ट्रिकल / HVAC (MEP)">इलेक्ट्रिकल / HVAC (MEP)</option>
                 <option value="फ्लोरिंग / ओनिक्स-ग्रेनाइट">फ्लोरिंग / ओनिक्स-ग्रेनाइट</option>
                 <option value="एलिवेशन / ग्लास फसाड">एलिवेशन / ग्लास फसाड</option>
@@ -302,17 +649,22 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">ठेकेदार / वेंडर का नाम *</label>
-              <input type="text" id="expVendorInput" required placeholder="जैसे: शर्मा कंस्ट्रक्शन / बालाजी ट्रेडर्स" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">किसको किया (Vendor / Contractor / Labour) *</label>
+              <input type="text" id="expVendorInput" list="partySuggestions" required placeholder="नाम चुनें या टाइप करें" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">निर्माण चरण (Linked Phase)</label>
+              <select id="expPhaseInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-amber-500"></select>
             </div>
 
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">राशि ₹ (Amount) *</label>
-              <input type="number" id="expAmountInput" required min="1" step="any" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+              <input type="number" id="expAmountInput" required min="1" step="any" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-amber-500" />
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">भुगतान माध्यम (Payment Mode)</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">कैसे किया (Payment Mode) *</label>
               <select id="expModeInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-amber-500">
                 <option value="Cash">Cash (नकद)</option>
                 <option value="UPI">UPI</option>
@@ -322,32 +674,47 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">कार्य विवरण / बिल नं.</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">UPI / Cheque / बैंक रेफरेंस नं.</label>
+              <input type="text" id="expRefInput" placeholder="जैसे: UTR #8492 / Cheque #00412" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">कार्य / बिल विवरण (Purpose)</label>
               <input type="text" id="expDescInput" placeholder="जैसे: छत ढलाई एडवांस / बिल #104" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
             </div>
 
             <div class="sm:col-span-2">
-              <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition active:scale-[0.99]">खर्च एंट्री सेव करें</button>
+              <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition active:scale-[0.99]">पेमेंट एंट्री सेव करें</button>
             </div>
           </form>
         </div>
 
+        <!-- Master Expense Ledger List -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
             <div>
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">भुगतान सूची (Expense Ledger)</h3>
-              <p class="text-xs text-slate-500">श्रेणी चुनकर खर्च फ़िल्टर करें</p>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">भुगतान सूची (किसी भी एंट्री पर क्लिक कर पूरी डिटेल देखें)</h3>
+              <p class="text-xs text-slate-500">वेंडर पेमेंट, लेबर खर्ची और ठेकेदार बिल सब यहाँ लिंक्ड हैं</p>
             </div>
-            <select id="expFilterCategory" onchange="renderExpenses()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50 focus:outline-none focus:border-amber-500">
-              <option value="">सभी श्रेणियां (All Categories)</option>
-              <option value="सिविल कार्य (Civil)">सिविल कार्य (Civil)</option>
-              <option value="मटेरियल खरीद (Material)">मटेरियल खरीद (Material)</option>
-              <option value="इलेक्ट्रिकल / HVAC (MEP)">इलेक्ट्रिकल / HVAC (MEP)</option>
-              <option value="फ्लोरिंग / ओनिक्स-ग्रेनाइट">फ्लोरिंग / ओनिक्स-ग्रेनाइट</option>
-              <option value="एलिवेशन / ग्लास फसाड">एलिवेशन / ग्लास फसाड</option>
-              <option value="इंटीरियर / फिक्स्चर">इंटीरियर / फिक्स्चर</option>
-              <option value="अन्य (Other)">अन्य (Other)</option>
-            </select>
+            <div class="flex flex-wrap gap-2">
+              <select id="expFilterVendor" onchange="renderExpenses()" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50 focus:outline-none focus:border-amber-500">
+                <option value="">सभी पार्टी / वेंडर</option>
+              </select>
+              <select id="expFilterPhase" onchange="renderExpenses()" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50 focus:outline-none focus:border-amber-500">
+                <option value="">सभी चरण</option>
+              </select>
+              <select id="expFilterCategory" onchange="renderExpenses()" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50 focus:outline-none focus:border-amber-500">
+                <option value="">सभी श्रेणियां</option>
+                <option value="सिविल कार्य (Civil)">सिविल कार्य (Civil)</option>
+                <option value="मटेरियल खरीद (Material)">मटेरियल खरीद (Material)</option>
+                <option value="डायरेक्ट लेबर (Direct Labour)">डायरेक्ट लेबर (Direct Labour)</option>
+                <option value="इलेक्ट्रिकल / HVAC (MEP)">इलेक्ट्रिकल / HVAC (MEP)</option>
+                <option value="फ्लोरिंग / ओनिक्स-ग्रेनाइट">फ्लोरिंग / ओनिक्स-ग्रेनाइट</option>
+                <option value="एलिवेशन / ग्लास फसाड">एलिवेशन / ग्लास फसाड</option>
+                <option value="इंटीरियर / फिक्स्चर">इंटीरियर / फिक्स्चर</option>
+                <option value="अन्य (Other)">अन्य (Other)</option>
+              </select>
+            </div>
           </div>
 
           <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs mb-3">
@@ -359,20 +726,25 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 4: मटेरियल स्टॉक (MATERIALS) ==================== -->
+      <!-- ==================== TAB 5: मटेरियल स्टॉक (COMPACT + EDITABLE REORDER) ==================== -->
       <section id="tab-materials" class="tab-section hidden space-y-3.5">
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 mb-0.5">लाइव मटेरियल स्टॉक (Available Stock)</h2>
-          <p class="text-xs text-slate-500 mb-3">आवक (+), खपत (-) और रीऑर्डर अलर्ट स्थिति</p>
-          <div id="materialCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-slate-900">लाइव मटेरियल स्टॉक (Editable Reorder Alert)</h2>
+              <p class="text-xs text-slate-500">किसी भी मटेरियल का Reorder लेवल बदलने के लिए ✏️ पर क्लिक करें</p>
+            </div>
+          </div>
+          <div id="materialCardsGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
         </div>
 
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">+ मटेरियल आवक / खपत दर्ज करें</h3>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-0.5">+ मटेरियल खपत / सीधी स्टॉक एंट्री</h3>
+          <p class="text-xs text-slate-500 mb-3">वेंडर बिल से आई आवक अपने आप जुड़ती है; यहाँ से दैनिक खपत (-) या सीधी आवक दर्ज करें</p>
 
           <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl mb-3">
-            <button type="button" id="btnStockInward" onclick="setStockAction('inward')" class="py-2 rounded-lg text-xs font-extrabold bg-emerald-600 text-white transition">+ आवक (Inward)</button>
-            <button type="button" id="btnStockConsumed" onclick="setStockAction('consumed')" class="py-2 rounded-lg text-xs font-extrabold text-slate-600 transition">- खपत (Consumed)</button>
+            <button type="button" id="btnStockConsumed" onclick="setStockAction('consumed')" class="py-2 rounded-lg text-xs font-extrabold bg-amber-600 text-white transition">- खपत (Consumed)</button>
+            <button type="button" id="btnStockInward" onclick="setStockAction('inward')" class="py-2 rounded-lg text-xs font-extrabold text-slate-600 transition">+ सीधी आवक (Inward)</button>
           </div>
 
           <form onsubmit="addStockTransaction(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -392,12 +764,17 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">सप्लायर / कार्य स्थान नोट</label>
-              <input type="text" id="matNoteInput" placeholder="जैसे: श्रीराम ट्रेडर्स / ग्राउंड फ्लोर स्लैब" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">निर्माण चरण (Phase)</label>
+              <select id="matPhaseInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-amber-500"></select>
             </div>
 
             <div class="sm:col-span-2">
-              <button type="submit" id="matSubmitBtn" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">आवक (Inward) सेव करें</button>
+              <label class="block text-xs font-bold text-slate-700 mb-1">कार्य स्थान / नोट</label>
+              <input type="text" id="matNoteInput" placeholder="जैसे: ग्राउंड फ्लोर स्लैब ढलाई / कॉलम चिनाई" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <button type="submit" id="matSubmitBtn" class="w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition">खपत (Consumed) सेव करें</button>
             </div>
           </form>
         </div>
@@ -408,7 +785,37 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 5: साइट डायरी (SITE DIARY) ==================== -->
+      <!-- ==================== TAB 6: चरण / माइलस्टोन (WEIGHTED PROGRESS) ==================== -->
+      <section id="tab-phases" class="tab-section hidden space-y-3.5">
+
+        <!-- Weighted Progress Formula Explainer Banner -->
+        <div class="bg-white rounded-2xl p-4 border border-amber-300 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-slate-900">प्रगति गणना का आधार (Weighted Progress Formula)</h2>
+              <p class="text-xs text-slate-500 mt-0.5">प्रत्येक चरण का अपना <strong>Weight %</strong> है (कुल 100%) — बड़े कार्य का योगदान ज़्यादा और छोटे का अनुपात में जुड़ता है</p>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-300 text-xs font-extrabold">
+              कुल Weight: <span id="totalPhaseWeightBadge">100%</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="phasesContainer" class="space-y-3"></div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <h3 class="text-sm font-extrabold text-slate-900 mb-1">+ नया निर्माण चरण जोड़ें (Add Milestone)</h3>
+          <p class="text-xs text-slate-500 mb-3">चरण का नाम, विवरण और उसका Weight % सेट करें</p>
+          <form onsubmit="addNewPhase(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+            <input type="text" id="phaseTitleInput" required placeholder="चरण का नाम (जैसे: पार्किंग और मेन गेट)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+            <input type="text" id="phaseNoteInput" placeholder="संक्षिप्त विवरण (Optional)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+            <input type="number" id="phaseWeightInput" min="1" max="100" value="10" placeholder="Weight %" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+            <button type="submit" class="py-2.5 px-4 rounded-xl gold-gradient text-white text-xs font-extrabold shadow-sm active:scale-95 transition">चरण जोड़ें</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 7: साइट डायरी (DPR: WORK + LABOUR + LIVE PROGRESS) ==================== -->
       <section id="tab-diary" class="tab-section hidden space-y-3.5">
 
         <!-- Permanent Main Project Google Drive Folder & Apps Script Auto-Sync Card -->
@@ -442,72 +849,93 @@
           </div>
         </div>
 
-        <!-- Daily Site Diary Entry Form -->
+        <!-- Daily Progress Report (DPR) Form: Work + Labour Breakdown + Phase Progress Update -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-0.5">+ नई साइट डायरी एंट्री (Daily Site Log)</h3>
-          <p class="text-xs text-slate-500 mb-3">आज का कार्य, लेबर संख्या और ऑटोमैटिक Google Drive फोटो अपलोड</p>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-0.5">+ दैनिक कार्य व प्रगति रिपोर्ट (Daily Site Diary &amp; DPR)</h3>
+          <p class="text-xs text-slate-500 mb-3">आज साइट पर क्या काम हुआ, कितने मिस्त्री/हेल्पर आए और किस चरण की कितनी प्रगति बढ़ी—सब एक साथ दर्ज करें</p>
 
           <form onsubmit="addDiaryEntry(event)" class="space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Row 1: Date & Manpower Breakdown -->
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">तारीख (Date) *</label>
-                <input type="date" id="diaryDateInput" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+                <input type="date" id="diaryDateInput" onchange="syncDiaryLabourFromAttendance()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-amber-500" />
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">कुल लेबर / मिस्त्री संख्या</label>
-                <input type="number" id="diaryLabourInput" min="0" value="0" placeholder="जैसे: 12" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+                <label class="block text-xs font-bold text-slate-700 mb-1">मिस्त्री / कारीगर</label>
+                <input type="number" id="diaryMistriInput" min="0" value="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-amber-500" />
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">मौसम / स्थिति (Weather / Status)</label>
+                <label class="block text-xs font-bold text-slate-700 mb-1">हेल्पर / डायरेक्ट लेबर</label>
+                <input type="number" id="diaryHelperInput" min="0" value="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-amber-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">मौसम / स्थिति</label>
                 <select id="diaryWeatherInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-amber-500">
-                  <option value="सामान्य / साफ़ मौसम (Clear)">सामान्य / साफ़ मौसम (Clear)</option>
+                  <option value="सामान्य / साफ़ मौसम">सामान्य / साफ़ मौसम</option>
                   <option value="तेज़ धूप (Sunny)">तेज़ धूप (Sunny)</option>
-                  <option value="बादल / हल्की बारिश (Cloudy)">बादल / हल्की बारिश (Cloudy)</option>
+                  <option value="बादल / हल्की बारिश">बादल / हल्की बारिश</option>
                   <option value="तेज़ बारिश - कार्य प्रभावित">तेज़ बारिश - कार्य प्रभावित</option>
                 </select>
               </div>
             </div>
 
+            <div id="diaryAttendanceSyncHint" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200"></div>
+
+            <!-- Row 2: Work Summary -->
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">आज का कार्य विवरण (Work Summary) *</label>
-              <textarea id="diarySummaryInput" rows="3" required placeholder="जैसे: 30' × 300' शोरूम के फ्रंट कॉलम की शटरिंग और ग्राउंड फ्लोरिंग लेवलिंग कार्य पूरा..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500"></textarea>
+              <label class="block text-xs font-bold text-slate-700 mb-1">आज साइट पर क्या काम हुआ (Today's Work Done) *</label>
+              <textarea id="diarySummaryInput" rows="3" required placeholder="जैसे: 30' × 300' शोरूम के फ्रंट कॉलम की शटरिंग पूरी हुई, 45 बोरी सीमेंट से स्लैब ढलाई और ग्राउंड लेवलिंग का काम हुआ..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500"></textarea>
             </div>
 
-            <!-- Google Drive Link with 1-Tap Main Folder Auto-Fill -->
-            <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                <label class="text-xs font-bold text-blue-900">Google Drive Photo / Folder Link (वैकल्पिक)</label>
-                <button type="button" onclick="fillMainFolderLink()" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-extrabold transition shadow-sm">
-                  📁 Main Folder Link भरें
-                </button>
-              </div>
-              <input type="url" id="diaryDriveLinkInput" placeholder="https://drive.google.com/..." class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-white text-sm focus:outline-none focus:border-blue-500" />
-            </div>
-
-            <!-- Multi-Photo Auto Drive Upload & Preview -->
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="flex flex-wrap items-center justify-between gap-2">
+            <!-- Row 3: Direct Phase Progress Updater inside Diary -->
+            <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 space-y-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
                 <div>
-                  <label class="block text-xs font-bold text-slate-800">📷 साइट फोटो चुनें (एक या एक से ज़्यादा)</label>
-                  <span id="photoUploadModeHint" class="text-[11px] text-emerald-700 font-semibold">⚡ Auto-Drive Upload Active — सेव करते ही फोटो Google Drive में अपलोड होंगी</span>
+                  <label class="block text-xs font-bold text-amber-950 mb-1">संबंधित चरण (Phase) चुनें</label>
+                  <select id="diaryPhaseInput" onchange="onDiaryPhaseChange()" class="w-full px-3 py-2 rounded-xl border border-amber-300 text-sm font-bold bg-white"></select>
                 </div>
+                <div id="diaryPhaseSliderBox" class="hidden">
+                  <div class="flex items-center justify-between text-xs font-extrabold text-amber-950 mb-1">
+                    <span>इस चरण की नई प्रगति (New Progress):</span>
+                    <span id="diaryPhaseNewPctLabel" class="px-2 py-0.5 rounded bg-slate-900 text-amber-300">0%</span>
+                  </div>
+                  <input type="range" id="diaryPhaseProgressSlider" min="0" max="100" step="5" value="0" oninput="document.getElementById('diaryPhaseNewPctLabel').textContent = this.value + '%'" class="gold-slider" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 4: Drive Link & Photos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-xs font-bold text-blue-900">Google Drive Link (वैकल्पिक)</label>
+                  <button type="button" onclick="fillMainFolderLink()" class="px-2 py-0.5 rounded bg-blue-600 text-white text-[10px] font-bold">📁 Main Folder</button>
+                </div>
+                <input type="url" id="diaryDriveLinkInput" placeholder="https://drive.google.com/..." class="w-full px-3 py-2.5 rounded-xl border border-blue-200 bg-blue-50/40 text-sm focus:outline-none focus:border-blue-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-800 mb-1">📷 साइट फोटो अपलोड (Auto Drive)</label>
                 <div class="flex items-center gap-2">
-                  <label class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold cursor-pointer">
+                  <label class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold text-center cursor-pointer">
                     🖼️ गैलरी (Multiple)
                     <input type="file" id="diaryLocalImgInput" accept="image/*" multiple onchange="previewLocalDiaryImage(event)" class="hidden" />
                   </label>
-                  <label class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold cursor-pointer">
+                  <label class="flex-1 py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold text-center cursor-pointer">
                     📸 कैमरा
                     <input type="file" id="diaryCameraImgInput" accept="image/*" capture="environment" onchange="previewLocalDiaryImage(event)" class="hidden" />
                   </label>
                 </div>
               </div>
-              <div id="diaryImgPreviewBox" class="hidden mt-3 grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
             </div>
 
-            <button type="submit" id="diarySubmitBtn" class="w-full py-3 px-4 rounded-xl gold-gradient text-white text-xs sm:text-sm font-extrabold shadow transition active:scale-[0.99]">साइट डायरी एंट्री सेव करें</button>
+            <div id="diaryImgPreviewBox" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+
+            <button type="submit" id="diarySubmitBtn" class="w-full py-3 px-4 rounded-xl gold-gradient text-white text-xs sm:text-sm font-extrabold shadow transition active:scale-[0.99]">साइट डायरी व प्रगति सेव करें</button>
           </form>
         </div>
 
@@ -516,6 +944,159 @@
       </section>
 
     </main>
+  </div>
+
+  <!-- ==================== MODAL 1: DRILL-DOWN EXPENSE LIST MODAL ==================== -->
+  <div id="drillDownListModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-4" onclick="closeDrillDownModal()">
+    <div class="bg-white w-full max-w-2xl max-h-[88vh] rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="royal-gradient text-white p-4 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 id="drillDownTitle" class="text-sm sm:text-base font-extrabold truncate">खर्च विवरण सूची</h3>
+          <p id="drillDownSub" class="text-xs text-amber-300 mt-0.5">किसी भी एंट्री पर क्लिक कर उसका पूरा विवरण या एडिट खोलें</p>
+        </div>
+        <button type="button" onclick="closeDrillDownModal()" class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold shrink-0">×</button>
+      </div>
+      <div id="drillDownBody" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: ENTRY FULL DETAIL & EDIT MODAL ==================== -->
+  <div id="entryDetailModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-3 sm:p-4" onclick="closeEntryDetailModal()">
+    <div class="bg-white w-full max-w-md max-h-[90vh] rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="royal-gradient text-white p-4 flex items-center justify-between">
+        <h3 id="entryDetailHeader" class="text-sm sm:text-base font-extrabold">एंट्री की पूरी डिटेल</h3>
+        <button type="button" onclick="closeEntryDetailModal()" class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold">×</button>
+      </div>
+      <div id="entryDetailBody" class="p-4 overflow-y-auto space-y-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: VENDOR LEDGER & ONE-CLICK PAY MODAL ==================== -->
+  <div id="vendorLedgerModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-4" onclick="closeVendorLedgerModal()">
+    <div class="bg-white w-full max-w-2xl max-h-[90vh] rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="royal-gradient text-white p-4 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 id="vlModalTitle" class="text-base font-extrabold truncate">वेंडर खाता</h3>
+          <p id="vlModalSub" class="text-xs text-amber-300 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeVendorLedgerModal()" class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold shrink-0">×</button>
+      </div>
+      <div id="vlModalBody" class="p-4 overflow-y-auto space-y-3.5 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: ADD ITEM TO VENDOR CATALOG MODAL ==================== -->
+  <div id="addVendorItemModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4" onclick="closeAddVendorItemModal()">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-extrabold text-slate-900">वेंडर की सामान सूची में जोड़ें</h3>
+        <button type="button" onclick="closeAddVendorItemModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">×</button>
+      </div>
+      <form onsubmit="saveNewVendorItem(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">वेंडर का नाम</label>
+          <input type="text" id="viVendorNameDisplay" readonly class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 text-xs font-bold text-slate-700" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">सामान का नाम (Item Name) *</label>
+          <input type="text" id="viItemNameInput" required placeholder="जैसे: UltraTech Cement / 12mm TMT / रेत" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">यूनिट (Unit) *</label>
+            <input type="text" id="viItemUnitInput" required placeholder="Bags / Kg / Pcs" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">डिफ़ॉल्ट रेट ₹ *</label>
+            <input type="number" id="viItemRateInput" required min="0" step="any" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeAddVendorItemModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">रद्द</button>
+          <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-white text-xs font-extrabold">सूची में जोड़ें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: ONE-CLICK QUICK PAYMENT MODAL ==================== -->
+  <div id="quickPaymentModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4" onclick="closeQuickPaymentModal()">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-base font-extrabold text-slate-900">⚡ वन-क्लिक पेमेंट एंट्री</h3>
+        <button type="button" onclick="closeQuickPaymentModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">×</button>
+      </div>
+      <p id="qpSubtitle" class="text-xs text-slate-500 mb-3">कब, कैसे और किसको पेमेंट किया—तुरंत दर्ज करें</p>
+      <form onsubmit="saveQuickPayment(event)" class="space-y-3">
+        <input type="hidden" id="qpLinkedWorkerId" />
+        <input type="hidden" id="qpCategoryHidden" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">किसको पेमेंट किया (Party Name) *</label>
+          <input type="text" id="qpVendorInput" list="partySuggestions" required placeholder="वेंडर / ठेकेदार / श्रमिक का नाम" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">कब किया (Date) *</label>
+            <input type="date" id="qpDateInput" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">राशि ₹ (Amount) *</label>
+            <input type="number" id="qpAmountInput" required min="1" step="any" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-extrabold" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">कैसे किया (Mode) *</label>
+            <select id="qpModeInput" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-bold">
+              <option value="UPI">UPI</option>
+              <option value="Cash">Cash (नकद)</option>
+              <option value="RTGS">RTGS / NEFT</option>
+              <option value="Cheque">Cheque (चेक)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">रेफरेंस / UTR नं.</label>
+            <input type="text" id="qpRefInput" placeholder="UTR / Cheque #" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">विवरण / नोट</label>
+          <input type="text" id="qpNoteInput" placeholder="जैसे: बकाया बिल भुगतान / एडवांस" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeQuickPaymentModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">रद्द</button>
+          <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-white text-xs font-extrabold">पेमेंट सेव करें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: WEIGHTED PROGRESS BREAKDOWN MODAL ==================== -->
+  <div id="progressBreakdownModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4" onclick="closeProgressBreakdownModal()">
+    <div class="bg-white w-full max-w-lg max-h-[85vh] rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="royal-gradient text-white p-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold">कुल प्रगति की गणना (Weighted Progress)</h3>
+          <p class="text-xs text-amber-300">प्रत्येक चरण के Weight % के आधार पर योगदान</p>
+        </div>
+        <button type="button" onclick="closeProgressBreakdownModal()" class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold">×</button>
+      </div>
+      <div id="progressBreakdownBody" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 7: DUES BREAKDOWN MODAL ==================== -->
+  <div id="duesBreakdownModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4" onclick="closeDuesBreakdownModal()">
+    <div class="bg-white w-full max-w-lg max-h-[85vh] rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="royal-gradient text-white p-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold">कुल बकाया देनदारी विवरण (All Pending Dues)</h3>
+          <p class="text-xs text-amber-300">वेंडर + डायरेक्ट लेबर + ठेकेदार बकाया</p>
+        </div>
+        <button type="button" onclick="closeDuesBreakdownModal()" class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold">×</button>
+      </div>
+      <div id="duesBreakdownBody" class="p-4 overflow-y-auto space-y-3 flex-1"></div>
+    </div>
   </div>
 
   <!-- ==================== DRIVE & APPS SCRIPT SETTINGS MODAL ==================== -->
@@ -528,12 +1109,11 @@
       <form onsubmit="saveDriveSettings(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Main Google Drive Folder URL</label>
-          <input type="url" id="modalMainDriveUrlInput" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-amber-500" placeholder="https://drive.google.com/drive/folders/..." />
+          <input type="url" id="modalMainDriveUrlInput" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-amber-500" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Google Apps Script Web App URL (Auto-Upload)</label>
-          <input type="url" id="modalWebAppUrlInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-emerald-500" placeholder="https://script.google.com/macros/s/.../exec" />
-          <p class="text-[11px] text-slate-500 mt-1">फ़ोटो सेव करते समय यह URL हर चुनी गई फ़ोटो को base64 रूप में Google Drive में अपलोड करता है।</p>
+          <input type="url" id="modalWebAppUrlInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-emerald-500" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeDriveSettingsModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">रद्द करें</button>
@@ -595,7 +1175,7 @@
   <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
   <div id="toastContainer" class="fixed top-4 left-4 right-4 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
 
-  <!-- ==================== CORE OFFLINE-FIRST APPLICATION SCRIPT ==================== -->
+  <!-- ==================== CORE v4.1 APPLICATION SCRIPT ==================== -->
   <script>
     const STORAGE_KEY = 'ks_new_project_v3_data';
     const DEFAULT_DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1iuqIn6mdnHd7EWtAJLn4_s7phFwZ-ORE';
@@ -603,18 +1183,18 @@
     const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzyUaGx_sLVII8dSbr7qtV0f66RkmNgLjIF5B4CH1ohMaReqcTaG-e6R-74cFCw5erDxg/exec';
 
     const INITIAL_PHASES = [
-      { id: 'ph-1', title: '1. नींव और प्लिंथ (Foundation / Plinth)', progress: 100, note: '30×300 ft प्लॉट लेआउट, खुदाई और प्लिंथ बीम पूर्ण' },
-      { id: 'ph-2', title: '2. कॉलम और बीम (Columns & Beams)', progress: 100, note: 'हेवी आरसीसी कॉलम और 30-ft क्लियर-स्पैन बीम स्ट्रक्चर' },
-      { id: 'ph-3', title: '3. स्लैब और छत (Slab / Roofing)', progress: 85, note: 'मुख्य शोरूम छत ढलाई व वाटरप्रूफिंग कार्य' },
-      { id: 'ph-4', title: '4. चिनाई और प्लास्टर (Brickwork & Plaster)', progress: 65, note: 'बाहरी सुरक्षा दीवारें व आंतरिक प्लास्टर' },
-      { id: 'ph-5', title: '5. फ्लोरिंग और ओनिक्स / ग्रेनाइट (Flooring & Onyx/Granite)', progress: 35, note: 'प्रीमियम इटैलियन/ग्रेनाइट व ओनिक्स फ्लोरिंग लेइंग' },
-      { id: 'ph-6', title: '6. इलेक्ट्रिकल और HVAC (Electrical & HVAC)', progress: 25, note: 'अंडरग्राउंड वायरिंग, पैनल व सेंट्रल AC डक्टिंग' },
-      { id: 'ph-7', title: '7. एलिवेशन और ग्लास फसाड (Elevation & Glass Facade)', progress: 10, note: '30 ft फ्रंट टफन्ड ग्लास और एसीपी एलिवेशन' },
-      { id: 'ph-8', title: '8. इंटीरियर और फिक्स्चर (Interior & Fixtures)', progress: 5, note: 'डिस्प्ले रैक, लाइटिंग और फाइनल शोरूम हैंडओवर' }
+      { id: 'ph-1', title: '1. नींव और प्लिंथ (Foundation / Plinth)', progress: 100, weight: 10, note: '30×300 ft प्लॉट लेआउट, खुदाई और प्लिंथ बीम पूर्ण' },
+      { id: 'ph-2', title: '2. कॉलम और बीम (Columns & Beams)', progress: 100, weight: 15, note: 'हेवी आरसीसी कॉलम और 30-ft क्लियर-स्पैन बीम स्ट्रक्चर' },
+      { id: 'ph-3', title: '3. स्लैब और छत (Slab / Roofing)', progress: 85, weight: 15, note: 'मुख्य शोरूम छत ढलाई व वाटरप्रूफिंग कार्य' },
+      { id: 'ph-4', title: '4. चिनाई और प्लास्टर (Brickwork & Plaster)', progress: 65, weight: 12, note: 'बाहरी सुरक्षा दीवारें व आंतरिक प्लास्टर' },
+      { id: 'ph-5', title: '5. फ्लोरिंग और ओनिक्स / ग्रेनाइट (Flooring & Onyx/Granite)', progress: 35, weight: 13, note: 'प्रीमियम इटैलियन/ग्रेनाइट व ओनिक्स फ्लोरिंग लेइंग' },
+      { id: 'ph-6', title: '6. इलेक्ट्रिकल और HVAC (Electrical & HVAC)', progress: 25, weight: 10, note: 'अंडरग्राउंड वायरिंग, पैनल व सेंट्रल AC डक्टिंग' },
+      { id: 'ph-7', title: '7. एलिवेशन और ग्लास फसाड (Elevation & Glass Facade)', progress: 10, weight: 10, note: '30 ft फ्रंट टफन्ड ग्लास और एसीपी एलिवेशन' },
+      { id: 'ph-8', title: '8. इंटीरियर और फिक्स्चर (Interior & Fixtures)', progress: 5, weight: 15, note: 'डिस्प्ले रैक, लाइटिंग और फाइनल शोरूम हैंडओवर' }
     ];
 
     const INITIAL_MATERIALS = [
-      { id: 'mat-cement', name: 'सीमेंट (Cement)', unit: 'Bags', reorderLevel: 50 },
+      { id: 'mat-cement', name: 'सीमेंट (Cement)', unit: 'Bags', reorderLevel: 20 },
       { id: 'mat-steel', name: 'सरिया (TMT Steel)', unit: 'Kg', reorderLevel: 500 },
       { id: 'mat-sand', name: 'रेत (Sand)', unit: 'CFT / Tractor', reorderLevel: 5 },
       { id: 'mat-aggregate', name: 'गिट्टी (Aggregate)', unit: 'CFT / Tractor', reorderLevel: 5 },
@@ -624,7 +1204,7 @@
     ];
 
     const appState = {
-      appVersion: 'v3.0',
+      appVersion: 'v4.1',
       securityPin: '1234',
       unlocked: false,
       pinBuffer: '',
@@ -638,8 +1218,19 @@
       materials: JSON.parse(JSON.stringify(INITIAL_MATERIALS)),
       materialLogs: [],
       diaryEntries: [],
-      stockAction: 'inward',
+      workers: [],
+      attendanceLogs: [],
+      contractorHeadcounts: [],
+      contractorDeals: [],
+      // New v4.1 Vendor Directory & Supply Bills
+      vendors: [],            // { id, name, phone, note, items: [{ id, name, unit, rate, linkedMatId }] }
+      vendorSupplies: [],     // { id, vendorId, vendorName, itemName, qty, unit, rate, totalAmount, date, phaseId, payStatus, billNote, billPhotoUrl, billLocalPreview, linkedExpenseId, linkedStockLogId }
+      // UI Transient States
+      attMode: 'direct',
+      stockAction: 'consumed',
       draftLocalPhotos: [],
+      draftVendorBillPhoto: null,
+      activeVendorLedgerId: '',
       updatedAt: 0,
       pushToCloud: null
     };
@@ -669,6 +1260,12 @@
       return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : iso;
     }
 
+    function getPhaseTitle(phaseId) {
+      if (!phaseId) return '';
+      const ph = appState.phases.find(p => p.id === phaseId);
+      return ph ? ph.title : '';
+    }
+
     function showToast(message, isError = false) {
       const container = document.getElementById('toastContainer');
       const el = document.createElement('div');
@@ -686,7 +1283,7 @@
     // ==================== PERSISTENCE & CLOUD BRIDGE ====================
     function getSerializableState() {
       return {
-        appVersion: 'v3.0',
+        appVersion: 'v4.1',
         securityPin: String(appState.securityPin || '1234'),
         budget: Number(appState.budget) || 15000000,
         mainDriveFolderUrl: appState.mainDriveFolderUrl || DEFAULT_DRIVE_FOLDER_URL,
@@ -697,6 +1294,12 @@
         materials: appState.materials,
         materialLogs: appState.materialLogs,
         diaryEntries: appState.diaryEntries,
+        workers: appState.workers,
+        attendanceLogs: appState.attendanceLogs,
+        contractorHeadcounts: appState.contractorHeadcounts,
+        contractorDeals: appState.contractorDeals,
+        vendors: appState.vendors,
+        vendorSupplies: appState.vendorSupplies,
         updatedAt: appState.updatedAt || Date.now()
       };
     }
@@ -720,33 +1323,54 @@
         appState.driveWebAppUrl = DEFAULT_WEB_APP_URL;
       }
       if (Array.isArray(data.phases) && data.phases.length > 0) {
-        appState.phases = data.phases;
+        appState.phases = data.phases.map((p, idx) => ({
+          ...p,
+          weight: p.weight !== undefined ? Number(p.weight) : (INITIAL_PHASES[idx] ? INITIAL_PHASES[idx].weight : 10)
+        }));
       }
-      if (Array.isArray(data.expenses)) {
-        appState.expenses = data.expenses;
+      if (Array.isArray(data.expenses)) appState.expenses = data.expenses;
+      if (Array.isArray(data.materials) && data.materials.length > 0) appState.materials = data.materials;
+      if (Array.isArray(data.materialLogs)) appState.materialLogs = data.materialLogs;
+      if (Array.isArray(data.diaryEntries)) appState.diaryEntries = data.diaryEntries;
+      else if (Array.isArray(data.diary)) appState.diaryEntries = data.diary;
+
+      if (Array.isArray(data.workers)) appState.workers = data.workers;
+      if (Array.isArray(data.attendanceLogs)) appState.attendanceLogs = data.attendanceLogs;
+      if (Array.isArray(data.contractorHeadcounts)) appState.contractorHeadcounts = data.contractorHeadcounts;
+      if (Array.isArray(data.contractorDeals)) appState.contractorDeals = data.contractorDeals;
+      if (Array.isArray(data.vendors)) appState.vendors = data.vendors;
+      if (Array.isArray(data.vendorSupplies)) appState.vendorSupplies = data.vendorSupplies;
+
+      // Auto-migrate existing supplier names from expenses/materialLogs into vendors if vendors list is empty
+      if (appState.vendors.length === 0) {
+        const seen = new Set();
+        appState.materialLogs.forEach(ml => {
+          if (ml.supplier && !seen.has(ml.supplier.trim().toLowerCase())) {
+            seen.add(ml.supplier.trim().toLowerCase());
+            appState.vendors.push({
+              id: 'vnd-' + Date.now() + '-' + appState.vendors.length,
+              name: ml.supplier.trim(),
+              phone: '',
+              note: ml.materialName || '',
+              items: [{
+                id: 'vi-' + Date.now() + '-' + appState.vendors.length,
+                name: ml.materialName || 'सामान',
+                unit: ml.unit || 'Units',
+                rate: ml.qty > 0 && ml.billAmount > 0 ? Math.round(ml.billAmount / ml.qty) : 0,
+                linkedMatId: ml.materialId || ''
+              }]
+            });
+          }
+        });
       }
-      if (Array.isArray(data.materials) && data.materials.length > 0) {
-        appState.materials = data.materials;
-      }
-      if (Array.isArray(data.materialLogs)) {
-        appState.materialLogs = data.materialLogs;
-      }
-      if (Array.isArray(data.diaryEntries)) {
-        appState.diaryEntries = data.diaryEntries;
-      } else if (Array.isArray(data.diary)) {
-        appState.diaryEntries = data.diary;
-      }
-      if (data.updatedAt) {
-        appState.updatedAt = Number(data.updatedAt);
-      }
+
+      if (data.updatedAt) appState.updatedAt = Number(data.updatedAt);
     }
 
     function loadFromLocal() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ks_new_project_v2_data');
-        if (raw) {
-          hydrateState(JSON.parse(raw));
-        }
+        if (raw) hydrateState(JSON.parse(raw));
       } catch (err) {
         console.warn('Local storage read warning:', err);
       }
@@ -774,25 +1398,21 @@
           ? 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]'
           : 'w-2 h-2 rounded-full bg-amber-400';
       }
-      if (txt && statusText) {
-        txt.textContent = statusText;
-      }
+      if (txt && statusText) txt.textContent = statusText;
     };
 
     window.receiveCloudData = function(remotePayload) {
       if (!remotePayload || typeof remotePayload !== 'object') return;
       const remoteTs = Number(remotePayload.updatedAt) || 0;
       const localTs = Number(appState.updatedAt) || 0;
-      const localEmpty = appState.expenses.length === 0 && appState.materialLogs.length === 0 && appState.diaryEntries.length === 0;
+      const localEmpty = appState.expenses.length === 0 && appState.materialLogs.length === 0 && appState.diaryEntries.length === 0 && appState.workers.length === 0 && appState.vendors.length === 0;
 
       if (localEmpty || remoteTs >= localTs) {
         hydrateState(remotePayload);
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(getSerializableState()));
         } catch (_) {}
-        if (appState.unlocked) {
-          renderAll();
-        }
+        if (appState.unlocked) renderAll();
       }
     };
 
@@ -869,7 +1489,7 @@
       else if (e.key === 'Escape') clearPinInput();
     });
 
-    // ==================== NAVIGATION TABS ====================
+    // ==================== NAVIGATION & SHARED DROPDOWNS ====================
     window.switchTab = function(tabName) {
       appState.activeTab = tabName;
       document.querySelectorAll('.nav-tab').forEach(btn => {
@@ -881,25 +1501,180 @@
       document.querySelectorAll('.tab-section').forEach(sec => {
         sec.classList.toggle('hidden', sec.id !== 'tab-' + tabName);
       });
+      if (tabName === 'diary') syncDiaryLabourFromAttendance();
     };
 
     function initDefaultDates() {
       const today = todayISO();
-      ['expDateInput', 'matDateInput', 'diaryDateInput'].forEach(id => {
+      ['vpDateInput', 'attDateInput', 'expDateInput', 'matDateInput', 'diaryDateInput'].forEach(id => {
         const el = document.getElementById(id);
         if (el && !el.value) el.value = today;
       });
     }
 
-    // ==================== KPI & DASHBOARD ====================
+    function syncSharedDropdowns() {
+      const phaseOpts = appState.phases.map(p => `<option value="${p.id}">${escapeHTML(p.title)}</option>`).join('');
+      const optionalPhaseOpts = `<option value="">-- सामान्य / कोई विशेष चरण नहीं --</option>` + phaseOpts;
+
+      ['vpPhaseInput', 'hcPhaseInput', 'expPhaseInput', 'matPhaseInput', 'diaryPhaseInput'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prev = el.value;
+        el.innerHTML = optionalPhaseOpts;
+        if (prev) el.value = prev;
+      });
+
+      const filterPhaseEl = document.getElementById('expFilterPhase');
+      if (filterPhaseEl) {
+        const prevF = filterPhaseEl.value;
+        filterPhaseEl.innerHTML = `<option value="">सभी चरण</option>` + phaseOpts;
+        if (prevF) filterPhaseEl.value = prevF;
+      }
+
+      // Party suggestions & Vendor Filter
+      const partyNames = new Set();
+      appState.vendors.forEach(v => partyNames.add(v.name));
+      appState.contractorDeals.forEach(d => partyNames.add(d.contractor));
+      appState.contractorHeadcounts.forEach(h => partyNames.add(h.contractor));
+      appState.workers.forEach(w => partyNames.add(w.name));
+      appState.expenses.forEach(e => partyNames.add(e.vendor));
+
+      const sortedParties = Array.from(partyNames).filter(Boolean).sort();
+      const dl = document.getElementById('partySuggestions');
+      if (dl) {
+        dl.innerHTML = sortedParties.map(n => `<option value="${escapeHTML(n)}">`).join('');
+      }
+
+      const filterVendorEl = document.getElementById('expFilterVendor');
+      if (filterVendorEl) {
+        const prevV = filterVendorEl.value;
+        filterVendorEl.innerHTML = `<option value="">सभी पार्टी / वेंडर</option>` + sortedParties.map(n => `<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join('');
+        if (prevV) filterVendorEl.value = prevV;
+      }
+    }
+
+    // ==================== WEIGHTED PROGRESS & AGGREGATIONS ====================
+    function calculateWeightedProgress() {
+      if (!appState.phases || appState.phases.length === 0) {
+        return { overallPct: 0, totalWeight: 0, breakdown: [] };
+      }
+      const totalWeight = appState.phases.reduce((s, p) => s + (Number(p.weight) || 0), 0);
+      if (totalWeight <= 0) {
+        const avg = Math.round(appState.phases.reduce((s, p) => s + (Number(p.progress) || 0), 0) / appState.phases.length);
+        return { overallPct: avg, totalWeight: 0, breakdown: [] };
+      }
+      let weightedSum = 0;
+      const breakdown = appState.phases.map(p => {
+        const w = Number(p.weight) || 0;
+        const prog = Number(p.progress) || 0;
+        const contribution = (prog * w) / totalWeight;
+        weightedSum += contribution;
+        return {
+          id: p.id,
+          title: p.title,
+          progress: prog,
+          weight: w,
+          contribution: Number(contribution.toFixed(1))
+        };
+      });
+      return {
+        overallPct: Math.round(weightedSum),
+        totalWeight,
+        breakdown
+      };
+    }
+
+    function getVendorFinancials(vendor) {
+      const vNameLower = vendor.name.trim().toLowerCase();
+      const supplies = appState.vendorSupplies.filter(s => s.vendorId === vendor.id || (s.vendorName && s.vendorName.trim().toLowerCase() === vNameLower));
+      const totalSupplied = supplies.reduce((s, x) => s + (Number(x.totalAmount) || 0), 0);
+
+      // Total paid includes paid supplies + direct payments to this vendor in expenses
+      const totalPaid = appState.expenses
+        .filter(e => e.vendor && e.vendor.trim().toLowerCase() === vNameLower)
+        .reduce((s, e) => s + (Number(e.amount) || 0), 0);
+
+      // Also account for old credit materialLogs if any
+      const legacyCredit = appState.materialLogs
+        .filter(ml => ml.action === 'inward' && ml.payMode === 'Credit' && ml.supplier && ml.supplier.trim().toLowerCase() === vNameLower)
+        .reduce((s, ml) => s + (Number(ml.billAmount) || 0), 0);
+
+      const pending = Math.max(0, (totalSupplied + legacyCredit) - totalPaid);
+      return {
+        supplies,
+        totalSupplied: totalSupplied + legacyCredit,
+        totalPaid,
+        pending
+      };
+    }
+
+    function getWorkerFinancials(worker) {
+      const logs = appState.attendanceLogs.filter(l => l.workerId === worker.id);
+      let days = 0;
+      logs.forEach(l => {
+        if (l.status === 'P') days += 1;
+        else if (l.status === 'H') days += 0.5;
+      });
+      const earned = Math.round(days * (Number(worker.dailyRate) || 0));
+      const paid = appState.expenses
+        .filter(e => e.linkedWorkerId === worker.id || (e.vendor && e.vendor.trim().toLowerCase() === worker.name.trim().toLowerCase() && e.category === 'डायरेक्ट लेबर (Direct Labour)'))
+        .reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      return { days, earned, paid, balance: earned - paid };
+    }
+
+    function getDayManpowerSummary(dateStr) {
+      const directLogs = appState.attendanceLogs.filter(l => l.date === dateStr && (l.status === 'P' || l.status === 'H'));
+      const directCount = directLogs.length;
+
+      const hcLogs = appState.contractorHeadcounts.filter(h => h.date === dateStr);
+      const mistriCount = hcLogs.reduce((s, h) => s + (Number(h.mistri) || 0), 0);
+      const contractorHelperCount = hcLogs.reduce((s, h) => s + (Number(h.helper) || 0), 0);
+
+      return {
+        directCount,
+        mistriCount,
+        helperCount: directCount + contractorHelperCount,
+        contractorCount: mistriCount + contractorHelperCount,
+        totalCount: directCount + mistriCount + contractorHelperCount
+      };
+    }
+
+    function getTotalDuesSummary() {
+      let vendorDue = 0;
+      appState.vendors.forEach(v => {
+        vendorDue += getVendorFinancials(v).pending;
+      });
+
+      let labourDue = 0;
+      appState.workers.forEach(w => {
+        const fin = getWorkerFinancials(w);
+        if (fin.balance > 0) labourDue += fin.balance;
+      });
+
+      let contractorDue = 0;
+      appState.contractorDeals.forEach(deal => {
+        const paid = appState.expenses
+          .filter(e => e.vendor && e.vendor.trim().toLowerCase() === deal.contractor.trim().toLowerCase())
+          .reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        const bal = (Number(deal.agreedAmount) || 0) - paid;
+        if (bal > 0) contractorDue += bal;
+      });
+
+      return {
+        vendorDue,
+        labourDue,
+        contractorDue,
+        totalDues: vendorDue + labourDue + contractorDue
+      };
+    }
+
+    // ==================== KPI & INTERACTIVE DASHBOARD ====================
     function renderKPIAndDashboard() {
       const totalSpent = appState.expenses.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
       const remaining = appState.budget - totalSpent;
       const utilPct = appState.budget > 0 ? Math.round((totalSpent / appState.budget) * 100) : 0;
-
-      const avgProgress = appState.phases.length > 0
-        ? Math.round(appState.phases.reduce((sum, p) => sum + (Number(p.progress) || 0), 0) / appState.phases.length)
-        : 0;
+      const dues = getTotalDuesSummary();
+      const progData = calculateWeightedProgress();
 
       document.getElementById('kpiBudget').textContent = formatINR(appState.budget);
       document.getElementById('kpiSpent').textContent = formatINR(totalSpent);
@@ -908,11 +1683,22 @@
       const remEl = document.getElementById('kpiRemaining');
       remEl.textContent = formatINR(remaining);
       remEl.className = `text-base sm:text-lg font-extrabold mt-1.5 truncate ${remaining < 0 ? 'text-rose-400' : 'text-emerald-400'}`;
-      document.getElementById('kpiRemainingNote').textContent = remaining < 0 ? 'बजट सीमा पार!' : 'उपलब्ध शेष राशि';
+      document.getElementById('kpiDuesSub').textContent = `कुल बकाया: ${formatINR(dues.totalDues)}`;
 
-      document.getElementById('kpiProgress').textContent = `${avgProgress}%`;
-      document.getElementById('kpiProgressBar').style.width = `${Math.min(100, avgProgress)}%`;
+      document.getElementById('kpiProgress').textContent = `${progData.overallPct}%`;
+      document.getElementById('kpiProgressBar').style.width = `${Math.min(100, progData.overallPct)}%`;
 
+      // Dashboard 3 Dues Cards
+      document.getElementById('dashVendorDue').textContent = formatINR(dues.vendorDue);
+      document.getElementById('dashVendorStats').textContent = `${appState.vendors.length} रजिस्टर्ड वेंडर`;
+
+      document.getElementById('dashLabourDue').textContent = formatINR(dues.labourDue);
+      document.getElementById('dashLabourStats').textContent = `${appState.workers.length} डायरेक्ट श्रमिक`;
+
+      document.getElementById('dashContractorDue').textContent = formatINR(dues.contractorDue);
+      document.getElementById('dashContractorStats').textContent = `${appState.contractorDeals.length} सक्रिय ठेके`;
+
+      // Budget Utilization
       document.getElementById('dashUtilPct').textContent = `${utilPct}%`;
       document.getElementById('dashUtilSpent').textContent = formatINR(totalSpent);
       document.getElementById('dashUtilBudget').textContent = formatINR(appState.budget);
@@ -923,6 +1709,7 @@
         utilPct > 100 ? 'bg-red-600' : utilPct > 80 ? 'bg-amber-500' : 'bg-emerald-600'
       }`;
 
+      // Category Breakdown (Each row clickable -> opens Drill-Down Modal)
       const catBox = document.getElementById('categoryBreakdownList');
       if (appState.expenses.length === 0) {
         catBox.innerHTML = '<div class="text-center py-6 text-xs text-slate-400">अभी तक कोई खर्च दर्ज नहीं है।</div>';
@@ -936,9 +1723,9 @@
           .map(([cat, amt]) => {
             const p = totalSpent > 0 ? Math.round((amt / totalSpent) * 100) : 0;
             return `
-              <div>
+              <div onclick="drillDownToExpenses('${escapeHTML(cat)}', '', '${escapeHTML(cat)} — खर्च सूची')" role="button" class="cursor-pointer p-2 rounded-xl hover:bg-amber-50/70 border border-transparent hover:border-amber-200 transition">
                 <div class="flex justify-between text-xs mb-1">
-                  <span class="font-bold text-slate-700">${escapeHTML(cat)}</span>
+                  <span class="font-bold text-slate-800 underline decoration-amber-400/70">${escapeHTML(cat)} ↗</span>
                   <span class="font-extrabold text-slate-900">${formatINR(amt)} <span class="text-slate-400 font-semibold">(${p}%)</span></span>
                 </div>
                 <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -947,181 +1734,1030 @@
               </div>`;
           }).join('');
       }
+
+      // Phase-wise Cost Breakdown (Each row clickable -> opens Drill-Down Modal)
+      const phaseBox = document.getElementById('phaseCostBreakdownList');
+      const phaseTotals = appState.phases.map(ph => {
+        const amt = appState.expenses
+          .filter(e => e.phaseId === ph.id)
+          .reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        return { id: ph.id, title: ph.title, amt };
+      }).filter(x => x.amt > 0);
+
+      if (phaseTotals.length === 0) {
+        phaseBox.innerHTML = '<div class="text-center py-6 text-xs text-slate-400">खर्च या वेंडर बिल में चरण (Phase) चुनें—यहाँ चरणवार लागत दिखेगी।</div>';
+      } else {
+        phaseBox.innerHTML = phaseTotals
+          .sort((a, b) => b.amt - a.amt)
+          .map(item => {
+            const p = totalSpent > 0 ? Math.round((item.amt / totalSpent) * 100) : 0;
+            return `
+              <div onclick="drillDownToExpenses('', '${item.id}', '${escapeHTML(item.title)} — खर्च सूची')" role="button" class="cursor-pointer p-2 rounded-xl hover:bg-blue-50/70 border border-transparent hover:border-blue-200 transition">
+                <div class="flex justify-between text-xs mb-1 gap-2">
+                  <span class="font-bold text-slate-800 truncate underline decoration-blue-400/70">${escapeHTML(item.title)} ↗</span>
+                  <span class="font-extrabold text-slate-900 shrink-0">${formatINR(item.amt)}</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-slate-800 rounded-full" style="width: ${p}%;"></div>
+                </div>
+              </div>`;
+          }).join('');
+      }
+
+      // Recent Expenses List (Click any row -> opens Entry Full Detail Modal)
+      const recentBox = document.getElementById('dashRecentExpensesList');
+      if (appState.expenses.length === 0) {
+        recentBox.innerHTML = '<div class="text-center py-4 text-xs text-slate-400">कोई हालिया भुगतान नहीं है।</div>';
+      } else {
+        recentBox.innerHTML = appState.expenses.slice(0, 6).map(exp => `
+          <div onclick="openExpenseDetailModal('${exp.id}')" role="button" class="cursor-pointer p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50/60 border border-slate-200 hover:border-amber-300 flex items-center justify-between gap-2 transition">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <strong class="text-xs font-extrabold text-slate-900">${escapeHTML(exp.vendor)}</strong>
+                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">${escapeHTML(exp.mode)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">${escapeHTML(exp.category)}</span>
+              </div>
+              <p class="text-[11px] text-slate-500 truncate mt-0.5">${formatDisplayDate(exp.date)}${exp.refNo ? ' • Ref: ' + escapeHTML(exp.refNo) : ''}${exp.description ? ' • ' + escapeHTML(exp.description) : ''}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <strong class="text-xs sm:text-sm font-extrabold text-slate-900">${formatINR(exp.amount)}</strong>
+              <span class="text-xs text-amber-700 font-bold">›</span>
+            </div>
+          </div>`).join('');
+      }
     }
 
-    // Budget Modal
-    window.openBudgetModal = function() {
-      document.getElementById('budgetModalInput').value = appState.budget;
-      document.getElementById('budgetModal').classList.remove('hidden');
+    // ==================== DRILL-DOWN & ENTRY DETAIL MODALS ====================
+    window.drillDownToExpenses = function(filterCat, filterPhaseId, modalTitle) {
+      const list = appState.expenses.filter(x => {
+        if (filterCat && x.category !== filterCat) return false;
+        if (filterPhaseId && x.phaseId !== filterPhaseId) return false;
+        return true;
+      });
+
+      const total = list.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      document.getElementById('drillDownTitle').textContent = modalTitle || 'खर्च सूची';
+      document.getElementById('drillDownSub').textContent = `${list.length} एंट्री • कुल योग: ${formatINR(total)} (किसी भी एंट्री पर क्लिक करें)`;
+
+      const body = document.getElementById('drillDownBody');
+      if (list.length === 0) {
+        body.innerHTML = '<div class="text-center py-8 text-xs text-slate-400">इस फ़िल्टर में कोई खर्च एंट्री नहीं मिली।</div>';
+      } else {
+        body.innerHTML = list.map(exp => {
+          const phTitle = getPhaseTitle(exp.phaseId);
+          return `
+            <div onclick="openExpenseDetailModal('${exp.id}')" role="button" class="cursor-pointer p-3 rounded-xl bg-slate-50 hover:bg-amber-50/70 border border-slate-200 hover:border-amber-300 flex items-center justify-between gap-2 transition">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <strong class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHTML(exp.vendor)}</strong>
+                  <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[10px] font-bold">${escapeHTML(exp.mode)}</span>
+                  ${phTitle ? `<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">${escapeHTML(phTitle)}</span>` : ''}
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">${formatDisplayDate(exp.date)}${exp.refNo ? ' • Ref: ' + escapeHTML(exp.refNo) : ''}${exp.description ? ' • ' + escapeHTML(exp.description) : ''}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <strong class="text-sm font-extrabold text-slate-900">${formatINR(exp.amount)}</strong>
+                <span class="text-sm font-extrabold text-amber-700">›</span>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      document.getElementById('drillDownListModal').classList.remove('hidden');
     };
-    window.closeBudgetModal = function() {
-      document.getElementById('budgetModal').classList.add('hidden');
+
+    window.closeDrillDownModal = function() {
+      document.getElementById('drillDownListModal').classList.add('hidden');
     };
-    window.saveBudgetUpdate = function(e) {
+
+    window.openExpenseDetailModal = function(expId) {
+      const exp = appState.expenses.find(x => x.id === expId);
+      if (!exp) return;
+
+      document.getElementById('entryDetailHeader').textContent = 'भुगतान / खर्च की पूरी एंट्री';
+      const phaseOpts = `<option value="">-- सामान्य --</option>` + appState.phases.map(p => `<option value="${p.id}" ${p.id === exp.phaseId ? 'selected' : ''}>${escapeHTML(p.title)}</option>`).join('');
+
+      document.getElementById('entryDetailBody').innerHTML = `
+        <form onsubmit="updateExpenseEntry(event, '${exp.id}')" class="space-y-3">
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-900">भुगतान राशि:</span>
+            <strong class="text-lg font-extrabold text-slate-900">${formatINR(exp.amount)}</strong>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">कब किया (Date)</label>
+              <input type="date" id="editExpDate" value="${exp.date || ''}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">राशि ₹ (Amount)</label>
+              <input type="number" id="editExpAmount" value="${exp.amount}" required min="1" step="any" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-extrabold" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">किसको किया (Party / Vendor)</label>
+            <input type="text" id="editExpVendor" value="${escapeHTML(exp.vendor)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">कैसे किया (Mode)</label>
+              <select id="editExpMode" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-bold">
+                ${['Cash', 'UPI', 'RTGS', 'Cheque'].map(m => `<option value="${m}" ${exp.mode === m ? 'selected' : ''}>${m}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">रेफरेंस / UTR / चेक नं.</label>
+              <input type="text" id="editExpRef" value="${escapeHTML(exp.refNo || '')}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">निर्माण चरण (Phase)</label>
+            <select id="editExpPhase" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">${phaseOpts}</select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">विवरण / नोट (Description)</label>
+            <input type="text" id="editExpDesc" value="${escapeHTML(exp.description || '')}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          </div>
+
+          ${exp.billPhotoUrl ? `
+            <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-between">
+              <span class="text-xs font-bold text-blue-900">बिल / चालान फोटो संलग्न है</span>
+              <a href="${escapeHTML(exp.billPhotoUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-extrabold">Drive में देखें ↗</a>
+            </div>` : ''}
+
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <button type="button" onclick="deleteExpenseFromDetail('${exp.id}')" class="px-3 py-2 rounded-xl bg-red-50 text-red-600 border border-red-200 text-xs font-extrabold">डिलीट करें</button>
+            <div class="flex gap-2">
+              <button type="button" onclick="closeEntryDetailModal()" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">बंद करें</button>
+              <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-white text-xs font-extrabold">अपडेट सेव करें</button>
+            </div>
+          </div>
+        </form>`;
+
+      document.getElementById('entryDetailModal').classList.remove('hidden');
+    };
+
+    window.updateExpenseEntry = function(e, expId) {
       e.preventDefault();
-      const val = Number(document.getElementById('budgetModalInput').value);
-      if (val >= 1000) {
-        appState.budget = val;
-        saveAllData();
-        renderAll();
-        closeBudgetModal();
-        showToast('कुल बजट अपडेट हो गया!');
-      }
-    };
+      const exp = appState.expenses.find(x => x.id === expId);
+      if (!exp) return;
 
-    // Change PIN Modal
-    window.openPinChangeModal = function() {
-      document.getElementById('oldPinInput').value = '';
-      document.getElementById('newPinInput').value = '';
-      document.getElementById('confirmPinInput').value = '';
-      document.getElementById('pinChangeError').classList.add('hidden');
-      document.getElementById('pinChangeModal').classList.remove('hidden');
-    };
-    window.closePinChangeModal = function() {
-      document.getElementById('pinChangeModal').classList.add('hidden');
-    };
-    window.saveNewPin = function(e) {
-      e.preventDefault();
-      const oldP = document.getElementById('oldPinInput').value.trim();
-      const newP = document.getElementById('newPinInput').value.trim();
-      const confP = document.getElementById('confirmPinInput').value.trim();
-      const errEl = document.getElementById('pinChangeError');
+      exp.date = document.getElementById('editExpDate').value || exp.date;
+      exp.amount = Number(document.getElementById('editExpAmount').value) || exp.amount;
+      exp.vendor = document.getElementById('editExpVendor').value.trim() || exp.vendor;
+      exp.mode = document.getElementById('editExpMode').value;
+      exp.refNo = document.getElementById('editExpRef').value.trim();
+      exp.phaseId = document.getElementById('editExpPhase').value;
+      exp.description = document.getElementById('editExpDesc').value.trim();
 
-      if (oldP !== String(appState.securityPin || '1234')) {
-        errEl.textContent = 'वर्तमान PIN गलत है!';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      if (!/^\d{4}$/.test(newP)) {
-        errEl.textContent = 'नया PIN ठीक 4 अंकों का होना चाहिए!';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      if (newP !== confP) {
-        errEl.textContent = 'नया PIN और पुष्टि PIN मेल नहीं खा रहे हैं!';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      appState.securityPin = newP;
       saveAllData();
-      closePinChangeModal();
-      showToast('नया सुरक्षा PIN सेव हो गया!');
+      renderAll();
+      closeEntryDetailModal();
+      closeDrillDownModal();
+      showToast('पेमेंट एंट्री अपडेट हो गई!');
     };
 
-    // JSON Backup & Restore
-    window.exportBackupJSON = function() {
-      const blob = new Blob([JSON.stringify(getSerializableState(), null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `KS_New_Project_v3.0_Backup_${todayISO()}.json`;
-      a.click();
-      showToast('JSON बैकअप फ़ाइल डाउनलोड हो गई!');
+    window.deleteExpenseFromDetail = function(expId) {
+      appState.expenses = appState.expenses.filter(x => x.id !== expId);
+      saveAllData();
+      renderAll();
+      closeEntryDetailModal();
+      closeDrillDownModal();
+      showToast('एंट्री डिलीट कर दी गई');
     };
 
-    window.importBackupJSON = function(e) {
-      const file = e.target.files && e.target.files[0];
+    window.closeEntryDetailModal = function() {
+      document.getElementById('entryDetailModal').classList.add('hidden');
+    };
+
+    window.openProgressBreakdownModal = function() {
+      const progData = calculateWeightedProgress();
+      const body = document.getElementById('progressBreakdownBody');
+      body.innerHTML = `
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-800">
+          <strong>सूत्र (Formula):</strong> कुल प्रगति = Σ (चरण की प्रगति % × चरण का Weight %) ÷ कुल Weight (${progData.totalWeight}%) = <strong class="text-amber-800 text-sm">${progData.overallPct}%</strong>
+        </div>
+        ${progData.breakdown.map(b => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex justify-between text-xs font-extrabold text-slate-900 mb-1">
+              <span class="truncate pr-2">${escapeHTML(b.title)}</span>
+              <span class="shrink-0 text-amber-700">+${b.contribution}% योगदान</span>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-500">
+              <span>चरण प्रगति: <strong>${b.progress}%</strong></span>
+              <span>चरण Weight: <strong>${b.weight}%</strong></span>
+            </div>
+          </div>`).join('')}`;
+      document.getElementById('progressBreakdownModal').classList.remove('hidden');
+    };
+
+    window.closeProgressBreakdownModal = function() {
+      document.getElementById('progressBreakdownModal').classList.add('hidden');
+    };
+
+    window.openDuesBreakdownModal = function() {
+      const body = document.getElementById('duesBreakdownBody');
+      const vDues = appState.vendors.map(v => ({ name: v.name, due: getVendorFinancials(v).pending, id: v.id })).filter(x => x.due > 0);
+      const wDues = appState.workers.map(w => ({ name: w.name, due: getWorkerFinancials(w).balance, id: w.id })).filter(x => x.due > 0);
+      const cDues = appState.contractorDeals.map(d => {
+        const paid = appState.expenses.filter(e => e.vendor && e.vendor.trim().toLowerCase() === d.contractor.trim().toLowerCase()).reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        return { name: d.contractor, due: (Number(d.agreedAmount) || 0) - paid };
+      }).filter(x => x.due > 0);
+
+      body.innerHTML = `
+        <div>
+          <h4 class="text-xs font-extrabold text-slate-900 mb-1.5">🏪 वेंडर बकाया (Vendors Pending)</h4>
+          ${vDues.length === 0 ? '<p class="text-xs text-slate-400">कोई वेंडर बकाया नहीं</p>' : vDues.map(x => `
+            <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200 flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-slate-900">${escapeHTML(x.name)}</span>
+              <div class="flex items-center gap-2">
+                <strong class="text-xs font-extrabold text-rose-700">${formatINR(x.due)}</strong>
+                <button type="button" onclick="closeDuesBreakdownModal(); openQuickPaymentModal('${escapeHTML(x.name)}', ${x.due}, 'मटेरियल खरीद (Material)')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 text-[10px] font-extrabold">Pay Now</button>
+              </div>
+            </div>`).join('')}
+        </div>
+        <div>
+          <h4 class="text-xs font-extrabold text-slate-900 mb-1.5">👷 डायरेक्ट लेबर बकाया (Labour Net Payable)</h4>
+          ${wDues.length === 0 ? '<p class="text-xs text-slate-400">कोई लेबर बकाया नहीं</p>' : wDues.map(x => `
+            <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-slate-900">${escapeHTML(x.name)}</span>
+              <div class="flex items-center gap-2">
+                <strong class="text-xs font-extrabold text-amber-800">${formatINR(x.due)}</strong>
+                <button type="button" onclick="closeDuesBreakdownModal(); openQuickPaymentModal('${escapeHTML(x.name)}', ${x.due}, 'डायरेक्ट लेबर (Direct Labour)', '${x.id}')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 text-[10px] font-extrabold">Pay Now</button>
+              </div>
+            </div>`).join('')}
+        </div>
+        <div>
+          <h4 class="text-xs font-extrabold text-slate-900 mb-1.5">🏗️ ठेकेदार बकाया (Contractor Balance)</h4>
+          ${cDues.length === 0 ? '<p class="text-xs text-slate-400">कोई ठेकेदार बकाया नहीं</p>' : cDues.map(x => `
+            <div class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200 flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-slate-900">${escapeHTML(x.name)}</span>
+              <div class="flex items-center gap-2">
+                <strong class="text-xs font-extrabold text-blue-800">${formatINR(x.due)}</strong>
+                <button type="button" onclick="closeDuesBreakdownModal(); openQuickPaymentModal('${escapeHTML(x.name)}', ${x.due}, 'सिविल कार्य (Civil)')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 text-[10px] font-extrabold">Pay Now</button>
+              </div>
+            </div>`).join('')}
+        </div>`;
+
+      document.getElementById('duesBreakdownModal').classList.remove('hidden');
+    };
+
+    window.closeDuesBreakdownModal = function() {
+      document.getElementById('duesBreakdownModal').classList.add('hidden');
+    };
+
+    // ==================== ONE-CLICK QUICK PAYMENT ====================
+    window.openQuickPaymentModal = function(partyName = '', defaultAmt = '', category = 'सिविल कार्य (Civil)', linkedWorkerId = '') {
+      document.getElementById('qpVendorInput').value = partyName;
+      document.getElementById('qpDateInput').value = todayISO();
+      document.getElementById('qpAmountInput').value = defaultAmt > 0 ? defaultAmt : '';
+      document.getElementById('qpRefInput').value = '';
+      document.getElementById('qpNoteInput').value = '';
+      document.getElementById('qpLinkedWorkerId').value = linkedWorkerId;
+      document.getElementById('qpCategoryHidden').value = category;
+      document.getElementById('qpSubtitle').textContent = partyName ? `पार्टी: ${partyName} को त्वरित भुगतान` : 'कब, कैसे और किसको पेमेंट किया—तुरंत दर्ज करें';
+      document.getElementById('quickPaymentModal').classList.remove('hidden');
+    };
+
+    window.closeQuickPaymentModal = function() {
+      document.getElementById('quickPaymentModal').classList.add('hidden');
+    };
+
+    window.saveQuickPayment = function(e) {
+      e.preventDefault();
+      const vendor = document.getElementById('qpVendorInput').value.trim();
+      const date = document.getElementById('qpDateInput').value || todayISO();
+      const amount = Number(document.getElementById('qpAmountInput').value);
+      const mode = document.getElementById('qpModeInput').value;
+      const refNo = document.getElementById('qpRefInput').value.trim();
+      const note = document.getElementById('qpNoteInput').value.trim();
+      const linkedWorkerId = document.getElementById('qpLinkedWorkerId').value;
+      const category = document.getElementById('qpCategoryHidden').value || 'सिविल कार्य (Civil)';
+
+      if (!vendor || amount <= 0) return;
+
+      appState.expenses.unshift({
+        id: 'exp-qp-' + Date.now(),
+        date,
+        category,
+        vendor,
+        phaseId: '',
+        amount,
+        mode,
+        refNo,
+        linkedWorkerId,
+        description: note || 'वन-क्लिक पेमेंट भुगतान',
+        createdAt: Date.now()
+      });
+
+      saveAllData();
+      renderAll();
+      closeQuickPaymentModal();
+      if (appState.activeVendorLedgerId) {
+        openVendorLedgerModal(appState.activeVendorLedgerId);
+      }
+      showToast(`✅ ${vendor} को ${formatINR(amount)} (${mode}) पेमेंट सेव हो गया!`);
+    };
+
+    // ==================== VENDOR DIRECTORY, ITEM CATALOG & BILL UPLOAD ====================
+    window.toggleAddVendorForm = function() {
+      document.getElementById('addVendorForm').classList.toggle('hidden');
+    };
+
+    window.addNewVendor = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('newVendorNameInput').value.trim();
+      const phone = document.getElementById('newVendorPhoneInput').value.trim();
+      const note = document.getElementById('newVendorNoteInput').value.trim();
+      if (!name) return;
+
+      const newVnd = {
+        id: 'vnd-' + Date.now(),
+        name,
+        phone,
+        note,
+        items: []
+      };
+      appState.vendors.push(newVnd);
+
+      document.getElementById('newVendorNameInput').value = '';
+      document.getElementById('newVendorPhoneInput').value = '';
+      document.getElementById('newVendorNoteInput').value = '';
+      document.getElementById('addVendorForm').classList.add('hidden');
+
+      saveAllData();
+      renderAll();
+      document.getElementById('vpVendorSelect').value = newVnd.id;
+      onVendorSelectChange();
+      showToast(`वेंडर "${name}" जुड़ गया! अब इसके सामान जोड़ें।`);
+    };
+
+    window.onVendorSelectChange = function() {
+      const vndId = document.getElementById('vpVendorSelect').value;
+      const vnd = appState.vendors.find(v => v.id === vndId);
+      const itemSel = document.getElementById('vpItemSelect');
+
+      if (!vnd || !Array.isArray(vnd.items) || vnd.items.length === 0) {
+        itemSel.innerHTML = `<option value="">-- इस वेंडर के सामान जोड़ने के लिए ऊपर "+ सूची में नया सामान जोड़ें" दबाएं --</option>`;
+        document.getElementById('vpUnitInput').value = '';
+        document.getElementById('vpRateInput').value = '';
+        recalcVendorTotal();
+        return;
+      }
+
+      itemSel.innerHTML = vnd.items.map(it => `<option value="${it.id}">${escapeHTML(it.name)} (${escapeHTML(it.unit)} • ${formatINR(it.rate)})</option>`).join('');
+      onVendorItemSelectChange();
+    };
+
+    window.onVendorItemSelectChange = function() {
+      const vndId = document.getElementById('vpVendorSelect').value;
+      const itemId = document.getElementById('vpItemSelect').value;
+      const vnd = appState.vendors.find(v => v.id === vndId);
+      if (!vnd) return;
+      const item = (vnd.items || []).find(it => it.id === itemId);
+      if (!item) return;
+
+      document.getElementById('vpUnitInput').value = item.unit || '';
+      document.getElementById('vpRateInput').value = Number(item.rate) || 0;
+      if (item.linkedMatId) {
+        document.getElementById('vpLinkStockSelect').value = item.linkedMatId;
+      }
+      recalcVendorTotal();
+    };
+
+    window.recalcVendorTotal = function() {
+      const qty = Number(document.getElementById('vpQtyInput').value) || 0;
+      const rate = Number(document.getElementById('vpRateInput').value) || 0;
+      document.getElementById('vpTotalInput').value = qty > 0 && rate > 0 ? Math.round(qty * rate) : '';
+    };
+
+    window.openAddVendorItemModal = function(specificVendorId = '') {
+      const vndId = specificVendorId || document.getElementById('vpVendorSelect').value;
+      const vnd = appState.vendors.find(v => v.id === vndId);
+      if (!vnd) {
+        showToast('पहले "+ नया वेंडर जोड़ें" से वेंडर बनाएं!', true);
+        return;
+      }
+      document.getElementById('viVendorNameDisplay').value = vnd.name;
+      document.getElementById('viVendorNameDisplay').dataset.vendorId = vnd.id;
+      document.getElementById('viItemNameInput').value = '';
+      document.getElementById('viItemUnitInput').value = 'Bags';
+      document.getElementById('viItemRateInput').value = '';
+      document.getElementById('addVendorItemModal').classList.remove('hidden');
+    };
+
+    window.closeAddVendorItemModal = function() {
+      document.getElementById('addVendorItemModal').classList.add('hidden');
+    };
+
+    window.saveNewVendorItem = function(e) {
+      e.preventDefault();
+      const vndId = document.getElementById('viVendorNameDisplay').dataset.vendorId;
+      const vnd = appState.vendors.find(v => v.id === vndId);
+      if (!vnd) return;
+
+      const name = document.getElementById('viItemNameInput').value.trim();
+      const unit = document.getElementById('viItemUnitInput').value.trim() || 'Units';
+      const rate = Number(document.getElementById('viItemRateInput').value) || 0;
+      if (!name) return;
+
+      if (!Array.isArray(vnd.items)) vnd.items = [];
+      const newItem = {
+        id: 'vi-' + Date.now(),
+        name,
+        unit,
+        rate,
+        linkedMatId: ''
+      };
+      vnd.items.push(newItem);
+
+      saveAllData();
+      renderAll();
+      document.getElementById('vpVendorSelect').value = vnd.id;
+      onVendorSelectChange();
+      document.getElementById('vpItemSelect').value = newItem.id;
+      onVendorItemSelectChange();
+      closeAddVendorItemModal();
+      if (appState.activeVendorLedgerId === vnd.id) {
+        openVendorLedgerModal(vnd.id);
+      }
+      showToast(`"${name}" (${formatINR(rate)}/${unit}) वेंडर सूची में जुड़ गया!`);
+    };
+
+    window.previewVendorBillPhoto = function(e) {
+      const file = e.target && e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          hydrateState(parsed);
-          saveAllData();
-          renderAll();
-          showToast('बैकअप डेटा सफलतापूर्वक रीस्टोर हो गया!');
-        } catch (err) {
-          showToast('अमान्य JSON बैकअप फ़ाइल!', true);
-        }
-        e.target.value = '';
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 1280;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxW) {
+            h = Math.round((h * maxW) / w);
+            w = maxW;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          appState.draftVendorBillPhoto = {
+            name: file.name || `Bill_${Date.now()}.jpg`,
+            mimeType: 'image/jpeg',
+            dataUrl,
+            base64: dataUrl.split(',')[1] || ''
+          };
+          document.getElementById('vpBillPreviewImg').src = dataUrl;
+          document.getElementById('vpBillPreviewWrap').classList.remove('hidden');
+          document.getElementById('vpClearPhotoBtn').classList.remove('hidden');
+        };
+        img.src = ev.target.result;
       };
-      reader.readAsText(file);
+      reader.readAsDataURL(file);
     };
 
-    // ==================== PHASES / MILESTONES ====================
-    function renderPhases() {
-      const container = document.getElementById('phasesContainer');
-      container.innerHTML = appState.phases.map((ph, idx) => {
-        const prog = Number(ph.progress) || 0;
-        const isDone = prog >= 100;
-        return `
-          <div class="bg-white rounded-2xl p-4 border ${isDone ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} shadow-sm">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-start gap-2.5 min-w-0">
-                <button type="button" onclick="togglePhaseComplete('${ph.id}')" title="पूर्ण टॉगल करें" class="w-7 h-7 rounded-lg ${isDone ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-amber-300'} text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
-                  ${isDone ? '✓' : idx + 1}
-                </button>
+    window.clearVendorBillPhoto = function() {
+      appState.draftVendorBillPhoto = null;
+      const inp = document.getElementById('vpBillPhotoInput');
+      if (inp) inp.value = '';
+      document.getElementById('vpBillPreviewWrap').classList.add('hidden');
+      document.getElementById('vpClearPhotoBtn').classList.add('hidden');
+    };
+
+    window.saveVendorSupplyEntry = async function(e) {
+      e.preventDefault();
+      const vndId = document.getElementById('vpVendorSelect').value;
+      const vnd = appState.vendors.find(v => v.id === vndId);
+      if (!vnd) {
+        showToast('कृपया पहले वेंडर चुनें!', true);
+        return;
+      }
+
+      const itemId = document.getElementById('vpItemSelect').value;
+      const catalogItem = (vnd.items || []).find(it => it.id === itemId);
+      const itemName = catalogItem ? catalogItem.name : (vnd.note || 'मटेरियल सामान');
+      const qty = Number(document.getElementById('vpQtyInput').value);
+      const unit = document.getElementById('vpUnitInput').value.trim() || (catalogItem ? catalogItem.unit : 'Units');
+      const rate = Number(document.getElementById('vpRateInput').value) || 0;
+      const totalAmount = Number(document.getElementById('vpTotalInput').value) || Math.round(qty * rate);
+      const date = document.getElementById('vpDateInput').value || todayISO();
+      const phaseId = document.getElementById('vpPhaseInput').value;
+      const linkedStockMatId = document.getElementById('vpLinkStockSelect').value;
+      const payStatus = document.getElementById('vpPayStatusInput').value;
+      const billNote = document.getElementById('vpBillNoteInput').value.trim();
+
+      if (qty <= 0 || totalAmount < 0) return;
+
+      // Update saved default rate in vendor catalog if changed
+      if (catalogItem && rate > 0) {
+        catalogItem.rate = rate;
+        if (linkedStockMatId) catalogItem.linkedMatId = linkedStockMatId;
+      }
+
+      let billPhotoUrl = '';
+      let billLocalPreview = '';
+      const subBtn = document.getElementById('vpSubmitBtn');
+      const origTxt = subBtn.textContent;
+
+      if (appState.draftVendorBillPhoto) {
+        if (appState.driveWebAppUrl) {
+          try {
+            subBtn.disabled = true;
+            subBtn.textContent = '⏳ बिल फोटो Google Drive में अपलोड हो रही है...';
+            const uploaded = await uploadSinglePhotoToAppsScript(
+              appState.draftVendorBillPhoto,
+              `Bill_${vnd.name.replace(/\s+/g, '_')}_${date}_${Date.now()}.jpg`,
+              appState.driveWebAppUrl
+            );
+            billPhotoUrl = uploaded.url || '';
+          } catch (err) {
+            billLocalPreview = appState.draftVendorBillPhoto.dataUrl;
+          } finally {
+            subBtn.disabled = false;
+            subBtn.textContent = origTxt;
+          }
+        } else {
+          billLocalPreview = appState.draftVendorBillPhoto.dataUrl;
+        }
+      }
+
+      const supplyId = 'vs-' + Date.now();
+      let linkedExpenseId = '';
+      let linkedStockLogId = '';
+
+      // 1. If Paid immediately (not Credit), create Expense Entry
+      if (payStatus !== 'Credit' && totalAmount > 0) {
+        linkedExpenseId = 'exp-vs-' + Date.now();
+        appState.expenses.unshift({
+          id: linkedExpenseId,
+          date,
+          category: 'मटेरियल खरीद (Material)',
+          vendor: vnd.name,
+          phaseId,
+          amount: totalAmount,
+          mode: payStatus,
+          refNo: billNote,
+          billPhotoUrl,
+          linkedSupplyId: supplyId,
+          description: `${itemName} (${qty} ${unit} @ ${formatINR(rate)})`,
+          createdAt: Date.now()
+        });
+      }
+
+      // 2. If Linked to Stock Material, auto-increase stock
+      if (linkedStockMatId) {
+        const stockMat = appState.materials.find(m => m.id === linkedStockMatId);
+        if (stockMat) {
+          linkedStockLogId = 'ml-vs-' + Date.now();
+          appState.materialLogs.unshift({
+            id: linkedStockLogId,
+            materialId: stockMat.id,
+            materialName: stockMat.name,
+            unit: stockMat.unit,
+            action: 'inward',
+            date,
+            qty,
+            phaseId,
+            supplier: vnd.name,
+            billAmount: totalAmount,
+            payMode: payStatus,
+            note: `${itemName}${billNote ? ' • ' + billNote : ''}`,
+            createdAt: Date.now()
+          });
+        }
+      }
+
+      // 3. Save Supply Bill Record
+      appState.vendorSupplies.unshift({
+        id: supplyId,
+        vendorId: vnd.id,
+        vendorName: vnd.name,
+        itemName,
+        qty,
+        unit,
+        rate,
+        totalAmount,
+        date,
+        phaseId,
+        payStatus,
+        billNote,
+        billPhotoUrl,
+        billLocalPreview,
+        linkedExpenseId,
+        linkedStockLogId,
+        createdAt: Date.now()
+      });
+
+      document.getElementById('vpQtyInput').value = '';
+      document.getElementById('vpTotalInput').value = '';
+      document.getElementById('vpBillNoteInput').value = '';
+      clearVendorBillPhoto();
+
+      saveAllData();
+      renderAll();
+      showToast(`✅ ${vnd.name} का ${itemName} (${formatINR(totalAmount)}) बिल सेव हो गया!`);
+    };
+
+    window.openVendorLedgerModal = function(vendorId) {
+      const vnd = appState.vendors.find(v => v.id === vendorId);
+      if (!vnd) return;
+      appState.activeVendorLedgerId = vendorId;
+
+      const fin = getVendorFinancials(vnd);
+      const payments = appState.expenses.filter(e => e.vendor && e.vendor.trim().toLowerCase() === vnd.name.trim().toLowerCase());
+
+      document.getElementById('vlModalTitle').textContent = `🏪 ${vnd.name}`;
+      document.getElementById('vlModalSub').textContent = `${vnd.phone ? '📞 ' + vnd.phone + ' • ' : ''}${vnd.note || 'वेंडर खाता व सामान सूची'}`;
+
+      document.getElementById('vlModalBody').innerHTML = `
+        <!-- 3 Financial Summary Boxes -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="p-2.5 rounded-xl bg-slate-100 border border-slate-200">
+            <div class="text-[10.5px] font-bold text-slate-500">कुल सामान आया</div>
+            <strong class="text-sm font-extrabold text-slate-900">${formatINR(fin.totalSupplied)}</strong>
+          </div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-[10.5px] font-bold text-emerald-700">कुल पेमेंट किया</div>
+            <strong class="text-sm font-extrabold text-emerald-800">${formatINR(fin.totalPaid)}</strong>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-900 text-white">
+            <div class="text-[10.5px] font-bold text-amber-300">बाकी पेमेंट (Due)</div>
+            <strong class="text-sm font-extrabold ${fin.pending > 0 ? 'text-rose-400' : 'text-emerald-400'}">${formatINR(fin.pending)}</strong>
+          </div>
+        </div>
+
+        <!-- Quick Action Buttons inside Vendor Ledger -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="openQuickPaymentModal('${escapeHTML(vnd.name)}', ${fin.pending}, 'मटेरियल खरीद (Material)')" class="flex-1 py-2.5 px-3 rounded-xl gold-gradient text-white text-xs font-extrabold shadow-sm">
+            💳 वन-क्लिक पेमेंट दें (${formatINR(fin.pending)})
+          </button>
+          <button type="button" onclick="openAddVendorItemModal('${vnd.id}')" class="py-2.5 px-3 rounded-xl bg-slate-900 text-amber-300 text-xs font-extrabold">
+            + नया सामान जोड़ें
+          </button>
+        </div>
+
+        <!-- Vendor's Item Rate Catalog -->
+        <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200">
+          <div class="text-xs font-extrabold text-amber-950 mb-1.5">📋 इस वेंडर के सामान व रेट सूची (${(vnd.items || []).length}):</div>
+          ${(!vnd.items || vnd.items.length === 0)
+            ? '<p class="text-[11px] text-slate-500">अभी कोई सामान नहीं जुड़ा है।</p>'
+            : `<div class="flex flex-wrap gap-1.5">${vnd.items.map(it => `<span class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-[11px] font-bold text-slate-800">${escapeHTML(it.name)}: <strong>${formatINR(it.rate)}/${escapeHTML(it.unit)}</strong></span>`).join('')}</div>`}
+        </div>
+
+        <!-- Supply Bills History -->
+        <div>
+          <h4 class="text-xs font-extrabold text-slate-900 mb-2">📦 इस वेंडर से आया सामान / बिल (${fin.supplies.length}):</h4>
+          ${fin.supplies.length === 0
+            ? '<p class="text-xs text-slate-400">अभी कोई बिल एंट्री नहीं है।</p>'
+            : `<div class="space-y-2">${fin.supplies.map(s => `
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
                 <div class="min-w-0">
-                  <h4 class="text-sm font-extrabold text-slate-900">${escapeHTML(ph.title)}</h4>
-                  ${ph.note ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHTML(ph.note)}</p>` : ''}
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <strong class="text-xs font-extrabold text-slate-900">${escapeHTML(s.itemName)}</strong>
+                    <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">${s.qty} ${escapeHTML(s.unit)} × ${formatINR(s.rate)}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.payStatus === 'Credit' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-800'}">${s.payStatus === 'Credit' ? 'उधार' : s.payStatus}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 mt-0.5">${formatDisplayDate(s.date)}${s.billNote ? ' • ' + escapeHTML(s.billNote) : ''}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  ${s.billPhotoUrl ? `<a href="${escapeHTML(s.billPhotoUrl)}" target="_blank" class="px-2 py-1 rounded bg-blue-600 text-white text-[10px] font-bold">बिल फोटो ↗</a>` : ''}
+                  <strong class="text-xs font-extrabold text-slate-900">${formatINR(s.totalAmount)}</strong>
+                </div>
+              </div>`).join('')}</div>`}
+        </div>
+
+        <!-- Payments Made History -->
+        <div>
+          <h4 class="text-xs font-extrabold text-slate-900 mb-2">💳 इस वेंडर को किए गए पेमेंट (${payments.length}):</h4>
+          ${payments.length === 0
+            ? '<p class="text-xs text-slate-400">अभी तक कोई भुगतान नहीं किया गया है।</p>'
+            : `<div class="space-y-2">${payments.map(p => `
+              <div onclick="openExpenseDetailModal('${p.id}')" role="button" class="cursor-pointer p-2.5 rounded-xl bg-emerald-50/50 border border-emerald-200 flex items-center justify-between gap-2">
+                <div>
+                  <strong class="text-xs font-extrabold text-slate-900">${formatDisplayDate(p.date)} • ${escapeHTML(p.mode)}</strong>
+                  <p class="text-[11px] text-slate-500">${p.refNo ? 'Ref: ' + escapeHTML(p.refNo) + ' • ' : ''}${escapeHTML(p.description || '')}</p>
+                </div>
+                <strong class="text-xs font-extrabold text-emerald-700">${formatINR(p.amount)} ›</strong>
+              </div>`).join('')}</div>`}
+        </div>`;
+
+      document.getElementById('vendorLedgerModal').classList.remove('hidden');
+    };
+
+    window.closeVendorLedgerModal = function() {
+      appState.activeVendorLedgerId = '';
+      document.getElementById('vendorLedgerModal').classList.add('hidden');
+    };
+
+    function renderVendors() {
+      // Sync Vendor Dropdown & Stock Link Dropdown
+      const vndSel = document.getElementById('vpVendorSelect');
+      const prevVnd = vndSel.value;
+      if (appState.vendors.length === 0) {
+        vndSel.innerHTML = `<option value="">-- पहले "+ नया वेंडर जोड़ें" दबाएं --</option>`;
+      } else {
+        vndSel.innerHTML = appState.vendors.map(v => `<option value="${v.id}">${escapeHTML(v.name)}</option>`).join('');
+        if (prevVnd && appState.vendors.some(v => v.id === prevVnd)) vndSel.value = prevVnd;
+      }
+
+      const stockSel = document.getElementById('vpLinkStockSelect');
+      const prevStk = stockSel.value;
+      stockSel.innerHTML = `<option value="">-- स्टॉक में न जोड़ें (Direct Expense Only) --</option>` +
+        appState.materials.map(m => `<option value="${m.id}">${escapeHTML(m.name)} (${escapeHTML(m.unit)})</option>`).join('');
+      if (prevStk) stockSel.value = prevStk;
+
+      onVendorSelectChange();
+
+      // Render Vendor Cards Grid
+      const grid = document.getElementById('vendorsGridContainer');
+      if (appState.vendors.length === 0) {
+        grid.innerHTML = '<div class="sm:col-span-2 text-center py-6 text-xs text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-300">अभी कोई वेंडर रजिस्टर्ड नहीं है। ऊपर "+ नया वेंडर जोड़ें" बटन दबाएं।</div>';
+      } else {
+        grid.innerHTML = appState.vendors.map(v => {
+          const fin = getVendorFinancials(v);
+          return `
+            <div onclick="openVendorLedgerModal('${v.id}')" role="button" class="cursor-pointer p-3.5 rounded-2xl bg-slate-50 hover:bg-amber-50/60 border border-slate-200 hover:border-amber-400 transition">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <strong class="text-sm font-extrabold text-slate-900 truncate block">${escapeHTML(v.name)}</strong>
+                  <p class="text-[11px] text-slate-500 truncate">${v.note ? escapeHTML(v.note) : 'सामान सूची: ' + (v.items || []).length + ' आइटम'}</p>
+                </div>
+                <button type="button" onclick="event.stopPropagation(); openQuickPaymentModal('${escapeHTML(v.name)}', ${fin.pending}, 'मटेरियल खरीद (Material)')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 text-[10px] font-extrabold shrink-0">
+                  Pay ↗
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 mt-2.5 text-center">
+                <div class="bg-white p-1.5 rounded-lg border border-slate-200">
+                  <div class="text-[10px] text-slate-400">सामान आया</div>
+                  <strong class="text-[11px] font-extrabold text-slate-900">${formatINR(fin.totalSupplied)}</strong>
+                </div>
+                <div class="bg-white p-1.5 rounded-lg border border-slate-200">
+                  <div class="text-[10px] text-slate-400">पेमेंट हुआ</div>
+                  <strong class="text-[11px] font-extrabold text-emerald-700">${formatINR(fin.totalPaid)}</strong>
+                </div>
+                <div class="bg-slate-900 p-1.5 rounded-lg text-white">
+                  <div class="text-[10px] text-slate-300">बाकी है</div>
+                  <strong class="text-[11px] font-extrabold ${fin.pending > 0 ? 'text-rose-400' : 'text-emerald-400'}">${formatINR(fin.pending)}</strong>
                 </div>
               </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isDone ? 'bg-emerald-100 text-emerald-800' : prog > 0 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}">
-                  ${prog}%
-                </span>
-                ${appState.phases.length > 1 ? `<button type="button" onclick="deletePhase('${ph.id}')" class="w-7 h-7 rounded-lg bg-red-50 text-red-600 border border-red-200 text-sm font-bold">×</button>` : ''}
-              </div>
-            </div>
+            </div>`;
+        }).join('');
+      }
 
-            <div class="mt-3">
-              <input type="range" min="0" max="100" step="5" value="${prog}" class="gold-slider" onchange="updatePhaseProgress('${ph.id}', this.value)" />
-              <div class="grid grid-cols-4 gap-1.5 mt-2">
-                ${[0, 25, 50, 100].map(val => `
-                  <button type="button" onclick="updatePhaseProgress('${ph.id}', ${val})" class="py-1 rounded-lg text-[11px] font-bold border ${prog === val ? 'bg-amber-500 text-white border-amber-500' : 'bg-slate-50 text-slate-600 border-slate-200'}">
-                    ${val}%
-                  </button>`).join('')}
+      // Render Recent Vendor Supply Bills
+      const billsBox = document.getElementById('vendorBillsListContainer');
+      if (appState.vendorSupplies.length === 0) {
+        billsBox.innerHTML = '<div class="text-center py-5 text-xs text-slate-400">अभी तक कोई वेंडर सामान बिल दर्ज नहीं है।</div>';
+      } else {
+        billsBox.innerHTML = appState.vendorSupplies.slice(0, 15).map(s => `
+          <div onclick="openVendorLedgerModal('${s.vendorId}')" role="button" class="cursor-pointer p-3 rounded-xl bg-slate-50 hover:bg-amber-50/50 border border-slate-200 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <strong class="text-xs font-extrabold text-slate-900">${escapeHTML(s.vendorName)}</strong>
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">${escapeHTML(s.itemName)} • ${s.qty} ${escapeHTML(s.unit)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.payStatus === 'Credit' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-800'}">${s.payStatus === 'Credit' ? 'उधार' : s.payStatus}</span>
               </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">${formatDisplayDate(s.date)} • रेट: ${formatINR(s.rate)}/${escapeHTML(s.unit)}${s.billNote ? ' • ' + escapeHTML(s.billNote) : ''}</p>
             </div>
-          </div>`;
-      }).join('');
+            <div class="flex items-center gap-2 shrink-0">
+              ${s.billPhotoUrl ? `<a href="${escapeHTML(s.billPhotoUrl)}" onclick="event.stopPropagation()" target="_blank" class="px-2 py-1 rounded bg-blue-600 text-white text-[10px] font-bold">बिल ↗</a>` : ''}
+              <strong class="text-xs sm:text-sm font-extrabold text-slate-900">${formatINR(s.totalAmount)}</strong>
+            </div>
+          </div>`).join('');
+      }
     }
 
-    window.updatePhaseProgress = function(id, val) {
-      const ph = appState.phases.find(p => p.id === id);
-      if (!ph) return;
-      ph.progress = Math.max(0, Math.min(100, Number(val) || 0));
-      saveAllData();
-      renderAll();
-      showToast('चरण प्रगति अपडेट हो गई!');
+    // ==================== ATTENDANCE & LABOUR ====================
+    window.setAttendanceMode = function(mode) {
+      appState.attMode = mode;
+      const isDirect = mode === 'direct';
+      document.getElementById('btnAttModeDirect').className = isDirect
+        ? 'py-2.5 px-3 rounded-xl text-xs font-extrabold bg-slate-900 text-amber-300 shadow transition'
+        : 'py-2.5 px-3 rounded-xl text-xs font-extrabold text-slate-700 transition';
+      document.getElementById('btnAttModeContractor').className = !isDirect
+        ? 'py-2.5 px-3 rounded-xl text-xs font-extrabold bg-blue-600 text-white shadow transition'
+        : 'py-2.5 px-3 rounded-xl text-xs font-extrabold text-slate-700 transition';
+
+      document.getElementById('attDirectSection').classList.toggle('hidden', !isDirect);
+      document.getElementById('attContractorSection').classList.toggle('hidden', isDirect);
     };
 
-    window.togglePhaseComplete = function(id) {
-      const ph = appState.phases.find(p => p.id === id);
-      if (!ph) return;
-      ph.progress = ph.progress >= 100 ? 0 : 100;
-      saveAllData();
-      renderAll();
-    };
-
-    window.addNewPhase = function(e) {
+    window.addWorker = function(e) {
       e.preventDefault();
-      const title = document.getElementById('phaseTitleInput').value.trim();
-      const note = document.getElementById('phaseNoteInput').value.trim();
-      if (!title) return;
-      appState.phases.push({ id: 'ph-' + Date.now(), title, progress: 0, note });
-      document.getElementById('phaseTitleInput').value = '';
-      document.getElementById('phaseNoteInput').value = '';
+      const name = document.getElementById('workerNameInput').value.trim();
+      const role = document.getElementById('workerRoleInput').value;
+      const dailyRate = Number(document.getElementById('workerRateInput').value);
+      if (!name || dailyRate <= 0) return;
+
+      appState.workers.push({
+        id: 'wk-' + Date.now(),
+        name,
+        role,
+        dailyRate
+      });
+
+      document.getElementById('workerNameInput').value = '';
+      document.getElementById('workerRateInput').value = '';
       saveAllData();
       renderAll();
-      showToast('नया चरण जोड़ा गया!');
+      showToast('नया डायरेक्ट श्रमिक जोड़ दिया गया!');
     };
 
-    window.deletePhase = function(id) {
-      appState.phases = appState.phases.filter(p => p.id !== id);
+    window.deleteWorker = function(workerId) {
+      appState.workers = appState.workers.filter(w => w.id !== workerId);
+      appState.attendanceLogs = appState.attendanceLogs.filter(l => l.workerId !== workerId);
       saveAllData();
       renderAll();
-      showToast('चरण हटा दिया गया');
+      showToast('श्रमिक हटा दिया गया');
     };
 
-    // ==================== EXPENSES & CONTRACTORS ====================
+    window.markWorkerAttendance = function(workerId, status) {
+      const date = document.getElementById('attDateInput').value || todayISO();
+      const existingIdx = appState.attendanceLogs.findIndex(l => l.workerId === workerId && l.date === date);
+
+      if (existingIdx > -1 && appState.attendanceLogs[existingIdx].status === status) {
+        appState.attendanceLogs.splice(existingIdx, 1);
+      } else if (existingIdx > -1) {
+        appState.attendanceLogs[existingIdx].status = status;
+      } else {
+        appState.attendanceLogs.push({
+          id: 'al-' + Date.now(),
+          workerId,
+          date,
+          status
+        });
+      }
+
+      saveAllData();
+      renderAll();
+    };
+
+    window.addContractorHeadcount = function(e) {
+      e.preventDefault();
+      const date = document.getElementById('attDateInput').value || todayISO();
+      const contractor = document.getElementById('hcContractorInput').value.trim();
+      const phaseId = document.getElementById('hcPhaseInput').value;
+      const mistri = Number(document.getElementById('hcMistriInput').value) || 0;
+      const helper = Number(document.getElementById('hcHelperInput').value) || 0;
+      const note = document.getElementById('hcNoteInput').value.trim();
+
+      if (!contractor || (mistri + helper) <= 0) {
+        showToast('कृपया ठेकेदार का नाम और कम से कम 1 कारीगर/हेल्पर संख्या दर्ज करें!', true);
+        return;
+      }
+
+      appState.contractorHeadcounts.unshift({
+        id: 'hc-' + Date.now(),
+        date,
+        contractor,
+        phaseId,
+        mistri,
+        helper,
+        note,
+        createdAt: Date.now()
+      });
+
+      document.getElementById('hcMistriInput').value = '0';
+      document.getElementById('hcHelperInput').value = '0';
+      document.getElementById('hcNoteInput').value = '';
+      saveAllData();
+      renderAll();
+      showToast('ठेकेदार कारीगर गिनती सेव हो गई!');
+    };
+
+    window.deleteContractorHeadcount = function(id) {
+      appState.contractorHeadcounts = appState.contractorHeadcounts.filter(h => h.id !== id);
+      saveAllData();
+      renderAll();
+      showToast('गिनती एंट्री हटा दी गई');
+    };
+
+    function renderAttendance() {
+      const selDate = document.getElementById('attDateInput').value || todayISO();
+      const summary = getDayManpowerSummary(selDate);
+
+      document.getElementById('attTodayDirectCount').textContent = summary.directCount;
+      document.getElementById('attTodayContractorCount').textContent = summary.contractorCount;
+      document.getElementById('attTodayTotalCount').textContent = summary.totalCount;
+
+      const rosterBox = document.getElementById('workersRosterContainer');
+      if (appState.workers.length === 0) {
+        rosterBox.innerHTML = '<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center text-xs text-slate-400">अभी कोई डायरेक्ट श्रमिक नहीं जुड़ा है। ऊपर फॉर्म से नाम और डेली रेट जोड़ें।</div>';
+      } else {
+        rosterBox.innerHTML = appState.workers.map(w => {
+          const dayLog = appState.attendanceLogs.find(l => l.workerId === w.id && l.date === selDate);
+          const status = dayLog ? dayLog.status : '';
+          const fin = getWorkerFinancials(w);
+
+          return `
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <strong class="text-sm font-extrabold text-slate-900">${escapeHTML(w.name)}</strong>
+                    <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">${escapeHTML(w.role)}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">${formatINR(w.dailyRate)}/दिन</span>
+                  </div>
+                  <div class="flex flex-wrap gap-3 text-[11px] text-slate-500 mt-1.5">
+                    <span>कुल हाज़िरी: <strong class="text-slate-800">${fin.days} दिन</strong></span>
+                    <span>कमाई: <strong class="text-slate-800">${formatINR(fin.earned)}</strong></span>
+                    <span>दी गई खर्ची: <strong class="text-emerald-700">${formatINR(fin.paid)}</strong></span>
+                    <span>बकाया: <strong class="${fin.balance > 0 ? 'text-rose-600' : 'text-emerald-700'}">${formatINR(fin.balance)}</strong></span>
+                  </div>
+                </div>
+                <button type="button" onclick="deleteWorker('${w.id}')" class="w-7 h-7 rounded-lg bg-red-50 text-red-600 border border-red-200 text-sm font-bold shrink-0">×</button>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2.5 border-t border-slate-100">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="markWorkerAttendance('${w.id}', 'P')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold border transition ${status === 'P' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-300'}">P (Full)</button>
+                  <button type="button" onclick="markWorkerAttendance('${w.id}', 'H')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold border transition ${status === 'H' ? 'bg-amber-500 text-white border-amber-500 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-300'}">H (Half)</button>
+                  <button type="button" onclick="markWorkerAttendance('${w.id}', 'A')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold border transition ${status === 'A' ? 'bg-rose-600 text-white border-rose-600 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-300'}">A (Absent)</button>
+                </div>
+
+                <button type="button" onclick="openQuickPaymentModal('${escapeHTML(w.name)}', ${fin.balance}, 'डायरेक्ट लेबर (Direct Labour)', '${w.id}')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold transition">
+                  + खर्ची / भुगतान दें
+                </button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      const hcBox = document.getElementById('headcountLogsList');
+      if (appState.contractorHeadcounts.length === 0) {
+        hcBox.innerHTML = '<div class="text-center py-5 text-xs text-slate-400">अभी तक ठेकेदार कारीगरों की कोई गिनती दर्ज नहीं है।</div>';
+      } else {
+        hcBox.innerHTML = appState.contractorHeadcounts.map(hc => {
+          const phTitle = getPhaseTitle(hc.phaseId);
+          return `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <strong class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHTML(hc.contractor)}</strong>
+                  <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-extrabold">मिस्त्री: ${hc.mistri} | हेल्पर: ${hc.helper}</span>
+                  ${phTitle ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">${escapeHTML(phTitle)}</span>` : ''}
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">${formatDisplayDate(hc.date)}${hc.note ? ' • ' + escapeHTML(hc.note) : ''}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 text-xs font-extrabold">कुल: ${(Number(hc.mistri) || 0) + (Number(hc.helper) || 0)}</span>
+                <button type="button" onclick="deleteContractorHeadcount('${hc.id}')" class="w-7 h-7 rounded-lg bg-red-50 text-red-600 border border-red-200 text-sm font-bold">×</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    // ==================== EXPENSES & CONTRACTOR AGREEMENTS ====================
+    window.toggleContractForm = function() {
+      document.getElementById('newContractForm').classList.toggle('hidden');
+    };
+
+    window.addContractorDeal = function(e) {
+      e.preventDefault();
+      const contractor = document.getElementById('dealContractorInput').value.trim();
+      const work = document.getElementById('dealWorkInput').value.trim();
+      const agreedAmount = Number(document.getElementById('dealAmountInput').value);
+      if (!contractor || agreedAmount <= 0) return;
+
+      appState.contractorDeals.push({
+        id: 'cd-' + Date.now(),
+        contractor,
+        work,
+        agreedAmount
+      });
+
+      document.getElementById('dealContractorInput').value = '';
+      document.getElementById('dealWorkInput').value = '';
+      document.getElementById('dealAmountInput').value = '';
+      document.getElementById('newContractForm').classList.add('hidden');
+      saveAllData();
+      renderAll();
+      showToast('नया ठेका अनुबंध जुड़ गया!');
+    };
+
+    window.deleteContractorDeal = function(id) {
+      appState.contractorDeals = appState.contractorDeals.filter(d => d.id !== id);
+      saveAllData();
+      renderAll();
+      showToast('ठेका हटा दिया गया');
+    };
+
     window.addExpenseEntry = function(e) {
       e.preventDefault();
       const date = document.getElementById('expDateInput').value || todayISO();
       const category = document.getElementById('expCategoryInput').value;
       const vendor = document.getElementById('expVendorInput').value.trim();
+      const phaseId = document.getElementById('expPhaseInput').value;
       const amount = Number(document.getElementById('expAmountInput').value);
       const mode = document.getElementById('expModeInput').value;
+      const refNo = document.getElementById('expRefInput').value.trim();
       const description = document.getElementById('expDescInput').value.trim();
 
       if (!vendor || amount <= 0) return;
@@ -1131,31 +2767,72 @@
         date,
         category,
         vendor,
+        phaseId,
         amount,
         mode,
+        refNo,
         description,
         createdAt: Date.now()
       });
 
       document.getElementById('expAmountInput').value = '';
+      document.getElementById('expRefInput').value = '';
       document.getElementById('expDescInput').value = '';
       saveAllData();
       renderAll();
-      showToast('खर्च / भुगतान एंट्री सेव हो गई!');
-    };
-
-    window.deleteExpenseEntry = function(id) {
-      appState.expenses = appState.expenses.filter(x => x.id !== id);
-      saveAllData();
-      renderAll();
-      showToast('खर्च एंट्री हटा दी गई');
+      showToast('प्रॉपर पेमेंट एंट्री सेव हो गई!');
     };
 
     function renderExpenses() {
+      const dealsGrid = document.getElementById('contractorDealsGrid');
+      if (appState.contractorDeals.length === 0) {
+        dealsGrid.innerHTML = '<div class="sm:col-span-2 text-center py-4 text-xs text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-300">ऊपर "+ नया ठेका" दबाकर ठेकेदार की तय राशि जोड़ें।</div>';
+      } else {
+        dealsGrid.innerHTML = appState.contractorDeals.map(deal => {
+          const paid = appState.expenses
+            .filter(e => e.vendor && e.vendor.trim().toLowerCase() === deal.contractor.trim().toLowerCase())
+            .reduce((s, e) => s + (Number(e.amount) || 0), 0);
+          const balance = (Number(deal.agreedAmount) || 0) - paid;
+          return `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <strong class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHTML(deal.contractor)}</strong>
+                  <p class="text-[11px] text-slate-500">${escapeHTML(deal.work)}</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="openQuickPaymentModal('${escapeHTML(deal.contractor)}', ${balance}, 'सिविल कार्य (Civil)')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 text-[10px] font-extrabold">Pay ↗</button>
+                  <button type="button" onclick="deleteContractorDeal('${deal.id}')" class="w-6 h-6 rounded bg-red-50 text-red-600 border border-red-200 text-xs font-bold">×</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 mt-2.5 text-center">
+                <div class="bg-white p-1.5 rounded-lg border border-slate-200">
+                  <div class="text-[10px] text-slate-400">तय ठेका</div>
+                  <strong class="text-[11px] font-extrabold text-slate-900">${formatINR(deal.agreedAmount)}</strong>
+                </div>
+                <div class="bg-white p-1.5 rounded-lg border border-slate-200">
+                  <div class="text-[10px] text-slate-400">भुगतान</div>
+                  <strong class="text-[11px] font-extrabold text-emerald-700">${formatINR(paid)}</strong>
+                </div>
+                <div class="bg-slate-900 p-1.5 rounded-lg text-white">
+                  <div class="text-[10px] text-slate-300">बकाया</div>
+                  <strong class="text-[11px] font-extrabold ${balance > 0 ? 'text-amber-300' : 'text-emerald-400'}">${formatINR(balance)}</strong>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      const filterVendor = document.getElementById('expFilterVendor').value;
       const filterCat = document.getElementById('expFilterCategory').value;
-      const list = filterCat
-        ? appState.expenses.filter(x => x.category === filterCat)
-        : appState.expenses;
+      const filterPhase = document.getElementById('expFilterPhase').value;
+
+      const list = appState.expenses.filter(x => {
+        if (filterVendor && x.vendor !== filterVendor) return false;
+        if (filterCat && x.category !== filterCat) return false;
+        if (filterPhase && x.phaseId !== filterPhase) return false;
+        return true;
+      });
 
       const sum = list.reduce((s, x) => s + (Number(x.amount) || 0), 0);
       document.getElementById('expFilteredCount').textContent = `${list.length} एंट्री`;
@@ -1167,39 +2844,57 @@
         return;
       }
 
-      box.innerHTML = list.map(exp => `
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+      box.innerHTML = list.map(exp => {
+        const phTitle = getPhaseTitle(exp.phaseId);
+        return `
+        <div onclick="openExpenseDetailModal('${exp.id}')" role="button" class="cursor-pointer p-3 rounded-xl bg-slate-50 hover:bg-amber-50/60 border border-slate-200 hover:border-amber-300 flex items-center justify-between gap-2 transition">
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
               <strong class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHTML(exp.vendor)}</strong>
               <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">${escapeHTML(exp.category)}</span>
               <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">${escapeHTML(exp.mode)}</span>
+              ${phTitle ? `<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">${escapeHTML(phTitle)}</span>` : ''}
             </div>
-            <p class="text-[11.5px] text-slate-500 mt-1">${formatDisplayDate(exp.date)}${exp.description ? ' • ' + escapeHTML(exp.description) : ''}</p>
+            <p class="text-[11.5px] text-slate-500 mt-1">${formatDisplayDate(exp.date)}${exp.refNo ? ' • Ref: ' + escapeHTML(exp.refNo) : ''}${exp.description ? ' • ' + escapeHTML(exp.description) : ''}</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <strong class="text-sm font-extrabold text-slate-900">${formatINR(exp.amount)}</strong>
-            <button type="button" onclick="deleteExpenseEntry('${exp.id}')" class="w-7 h-7 rounded-lg bg-red-50 text-red-600 border border-red-200 text-sm font-bold">×</button>
+            <span class="text-sm font-bold text-amber-700">›</span>
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
 
-    // ==================== MATERIAL STOCK ====================
+    // ==================== MATERIAL STOCK (COMPACT + EDITABLE REORDER) ====================
     window.setStockAction = function(action) {
       appState.stockAction = action;
-      const isIn = action === 'inward';
-      document.getElementById('btnStockInward').className = isIn
-        ? 'py-2 rounded-lg text-xs font-extrabold bg-emerald-600 text-white transition'
-        : 'py-2 rounded-lg text-xs font-extrabold text-slate-600 transition';
-      document.getElementById('btnStockConsumed').className = !isIn
+      const isConsumed = action === 'consumed';
+      document.getElementById('btnStockConsumed').className = isConsumed
         ? 'py-2 rounded-lg text-xs font-extrabold bg-amber-600 text-white transition'
+        : 'py-2 rounded-lg text-xs font-extrabold text-slate-600 transition';
+      document.getElementById('btnStockInward').className = !isConsumed
+        ? 'py-2 rounded-lg text-xs font-extrabold bg-emerald-600 text-white transition'
         : 'py-2 rounded-lg text-xs font-extrabold text-slate-600 transition';
 
       const subBtn = document.getElementById('matSubmitBtn');
-      subBtn.textContent = isIn ? 'आवक (Inward) सेव करें' : 'खपत (Consumed) सेव करें';
-      subBtn.className = isIn
-        ? 'w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition'
-        : 'w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition';
+      subBtn.textContent = isConsumed ? 'खपत (Consumed) सेव करें' : 'सीधी आवक (Inward) सेव करें';
+      subBtn.className = isConsumed
+        ? 'w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition'
+        : 'w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition';
+    };
+
+    window.editMaterialReorderLevel = function(matId) {
+      const mat = appState.materials.find(m => m.id === matId);
+      if (!mat) return;
+      const input = prompt(`${mat.name} का नया Reorder Alert लेवल (${mat.unit} में) दर्ज करें:`, mat.reorderLevel);
+      if (input === null) return;
+      const val = Number(input);
+      if (!isNaN(val) && val >= 0) {
+        mat.reorderLevel = val;
+        saveAllData();
+        renderAll();
+        showToast(`${mat.name} का Reorder लेवल ${val} ${mat.unit} सेट हो गया!`);
+      }
     };
 
     window.addStockTransaction = function(e) {
@@ -1208,6 +2903,7 @@
       const mat = appState.materials.find(m => m.id === matId);
       const date = document.getElementById('matDateInput').value || todayISO();
       const qty = Number(document.getElementById('matQtyInput').value);
+      const phaseId = document.getElementById('matPhaseInput').value;
       const note = document.getElementById('matNoteInput').value.trim();
 
       if (!mat || qty <= 0) return;
@@ -1220,6 +2916,7 @@
         action: appState.stockAction,
         date,
         qty,
+        phaseId,
         note,
         createdAt: Date.now()
       });
@@ -1228,7 +2925,7 @@
       document.getElementById('matNoteInput').value = '';
       saveAllData();
       renderAll();
-      showToast(appState.stockAction === 'inward' ? 'मटेरियल आवक जुड़ गई!' : 'मटेरियल खपत दर्ज हो गई!');
+      showToast(appState.stockAction === 'inward' ? 'स्टॉक आवक जुड़ गई!' : 'मटेरियल खपत दर्ज हो गई!');
     };
 
     window.deleteStockLog = function(id) {
@@ -1256,25 +2953,26 @@
         const lowStock = inward > 0 && available <= m.reorderLevel;
 
         return `
-          <div class="p-3 rounded-xl border ${lowStock ? 'border-red-300 bg-red-50/50' : 'border-slate-200 bg-slate-50'}">
-            <div class="flex items-center justify-between gap-1 mb-2">
-              <strong class="text-xs font-extrabold text-slate-900 truncate">${escapeHTML(m.name)}</strong>
-              ${lowStock
-                ? '<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-extrabold shrink-0">Reorder Alert</span>'
-                : `<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold shrink-0">${escapeHTML(m.unit)}</span>`}
+          <div class="p-2.5 rounded-xl border ${lowStock ? 'border-red-300 bg-red-50/60' : 'border-slate-200 bg-slate-50'}">
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <strong class="text-[11.5px] font-extrabold text-slate-900 truncate">${escapeHTML(m.name)}</strong>
+              <button type="button" onclick="editMaterialReorderLevel('${m.id}')" title="Reorder Level बदलें" class="px-1.5 py-0.5 rounded bg-white border border-slate-300 text-[9.5px] font-bold text-slate-600 shrink-0">
+                ✏️ Min:${m.reorderLevel}
+              </button>
             </div>
-            <div class="grid grid-cols-3 gap-1.5 text-center">
-              <div class="bg-white p-1.5 rounded-lg border border-slate-200">
-                <div class="text-[10px] text-slate-400">आवक (+)</div>
-                <strong class="text-xs font-extrabold text-emerald-700">${inward}</strong>
+            ${lowStock ? '<div class="mb-1.5 text-[10px] font-extrabold text-red-700">⚠️ Reorder Alert!</div>' : ''}
+            <div class="grid grid-cols-3 gap-1 text-center">
+              <div class="bg-white p-1 rounded border border-slate-200">
+                <div class="text-[9px] text-slate-400">आवक</div>
+                <strong class="text-[11px] font-extrabold text-emerald-700">${inward}</strong>
               </div>
-              <div class="bg-white p-1.5 rounded-lg border border-slate-200">
-                <div class="text-[10px] text-slate-400">खपत (-)</div>
-                <strong class="text-xs font-extrabold text-amber-700">${consumed}</strong>
+              <div class="bg-white p-1 rounded border border-slate-200">
+                <div class="text-[9px] text-slate-400">खपत</div>
+                <strong class="text-[11px] font-extrabold text-amber-700">${consumed}</strong>
               </div>
-              <div class="bg-slate-900 p-1.5 rounded-lg text-white">
-                <div class="text-[10px] text-slate-300">शेष स्टॉक</div>
-                <strong class="text-xs font-extrabold text-amber-300">${available}</strong>
+              <div class="bg-slate-900 p-1 rounded text-white">
+                <div class="text-[9px] text-slate-300">शेष</div>
+                <strong class="text-[11px] font-extrabold text-amber-300">${available}</strong>
               </div>
             </div>
           </div>`;
@@ -1288,6 +2986,7 @@
 
       logsBox.innerHTML = appState.materialLogs.map(log => {
         const isIn = log.action === 'inward';
+        const phTitle = getPhaseTitle(log.phaseId);
         return `
           <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
             <div class="min-w-0">
@@ -1296,8 +2995,9 @@
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isIn ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
                   ${isIn ? '+ आवक' : '- खपत'}
                 </span>
+                ${phTitle ? `<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">${escapeHTML(phTitle)}</span>` : ''}
               </div>
-              <p class="text-[11px] text-slate-500 mt-0.5">${formatDisplayDate(log.date)}${log.note ? ' • ' + escapeHTML(log.note) : ''}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">${formatDisplayDate(log.date)}${log.supplier ? ' • ' + escapeHTML(log.supplier) : ''}${log.note ? ' • ' + escapeHTML(log.note) : ''}</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <strong class="text-xs font-extrabold ${isIn ? 'text-emerald-700' : 'text-amber-700'}">${isIn ? '+' : '-'}${log.qty} ${escapeHTML(log.unit)}</strong>
@@ -1307,7 +3007,149 @@
       }).join('');
     }
 
-    // ==================== SITE DIARY & AUTO DRIVE UPLOAD ====================
+    // ==================== PHASES / MILESTONES (WITH WEIGHTAGE) ====================
+    function renderPhases() {
+      const progData = calculateWeightedProgress();
+      const badge = document.getElementById('totalPhaseWeightBadge');
+      if (badge) {
+        badge.textContent = `${progData.totalWeight}%`;
+        badge.className = progData.totalWeight === 100 ? 'text-emerald-400' : 'text-amber-300';
+      }
+
+      const container = document.getElementById('phasesContainer');
+      container.innerHTML = appState.phases.map((ph, idx) => {
+        const prog = Number(ph.progress) || 0;
+        const weight = Number(ph.weight) || 0;
+        const isDone = prog >= 100;
+        const phaseSpent = appState.expenses
+          .filter(e => e.phaseId === ph.id)
+          .reduce((s, e) => s + (Number(e.amount) || 0), 0);
+
+        return `
+          <div class="bg-white rounded-2xl p-4 border ${isDone ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} shadow-sm">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <button type="button" onclick="togglePhaseComplete('${ph.id}')" title="पूर्ण टॉगल करें" class="w-7 h-7 rounded-lg ${isDone ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-amber-300'} text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                  ${isDone ? '✓' : idx + 1}
+                </button>
+                <div class="min-w-0">
+                  <h4 class="text-sm font-extrabold text-slate-900">${escapeHTML(ph.title)}</h4>
+                  ${ph.note ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHTML(ph.note)}</p>` : ''}
+                  <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="drillDownToExpenses('', '${ph.id}', '${escapeHTML(ph.title)} — खर्च सूची')" class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-amber-300 text-[11px] font-extrabold">
+                      खर्च: ${formatINR(phaseSpent)} ↗
+                    </button>
+                    <button type="button" onclick="editPhaseWeight('${ph.id}')" class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-bold">
+                      Weight: ${weight}% ✏️
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isDone ? 'bg-emerald-100 text-emerald-800' : prog > 0 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}">
+                  ${prog}%
+                </span>
+                ${appState.phases.length > 1 ? `<button type="button" onclick="deletePhase('${ph.id}')" class="w-7 h-7 rounded-lg bg-red-50 text-red-600 border border-red-200 text-sm font-bold">×</button>` : ''}
+              </div>
+            </div>
+
+            <div class="mt-3">
+              <input type="range" min="0" max="100" step="5" value="${prog}" class="gold-slider" onchange="updatePhaseProgress('${ph.id}', this.value)" />
+              <div class="grid grid-cols-4 gap-1.5 mt-2">
+                ${[0, 25, 50, 100].map(val => `
+                  <button type="button" onclick="updatePhaseProgress('${ph.id}', ${val})" class="py-1 rounded-lg text-[11px] font-bold border ${prog === val ? 'bg-amber-500 text-white border-amber-500' : 'bg-slate-50 text-slate-600 border-slate-200'}">
+                    ${val}%
+                  </button>`).join('')}
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    window.editPhaseWeight = function(id) {
+      const ph = appState.phases.find(p => p.id === id);
+      if (!ph) return;
+      const valStr = prompt(`${ph.title} का Weight % (1 से 100) दर्ज करें:`, ph.weight || 10);
+      if (valStr === null) return;
+      const val = Number(valStr);
+      if (!isNaN(val) && val > 0 && val <= 100) {
+        ph.weight = val;
+        saveAllData();
+        renderAll();
+        showToast('चरण का Weight अपडेट हो गया!');
+      }
+    };
+
+    window.updatePhaseProgress = function(id, val) {
+      const ph = appState.phases.find(p => p.id === id);
+      if (!ph) return;
+      ph.progress = Math.max(0, Math.min(100, Number(val) || 0));
+      saveAllData();
+      renderAll();
+      showToast('चरण प्रगति अपडेट हो गई!');
+    };
+
+    window.togglePhaseComplete = function(id) {
+      const ph = appState.phases.find(p => p.id === id);
+      if (!ph) return;
+      ph.progress = ph.progress >= 100 ? 0 : 100;
+      saveAllData();
+      renderAll();
+    };
+
+    window.addNewPhase = function(e) {
+      e.preventDefault();
+      const title = document.getElementById('phaseTitleInput').value.trim();
+      const note = document.getElementById('phaseNoteInput').value.trim();
+      const weight = Number(document.getElementById('phaseWeightInput').value) || 10;
+      if (!title) return;
+      appState.phases.push({ id: 'ph-' + Date.now(), title, progress: 0, weight, note });
+      document.getElementById('phaseTitleInput').value = '';
+      document.getElementById('phaseNoteInput').value = '';
+      saveAllData();
+      renderAll();
+      showToast('नया चरण जोड़ा गया!');
+    };
+
+    window.deletePhase = function(id) {
+      appState.phases = appState.phases.filter(p => p.id !== id);
+      saveAllData();
+      renderAll();
+      showToast('चरण हटा दिया गया');
+    };
+
+    // ==================== SITE DIARY (DPR: WORK + LABOUR + LIVE PROGRESS) ====================
+    window.syncDiaryLabourFromAttendance = function() {
+      const dateStr = document.getElementById('diaryDateInput').value || todayISO();
+      const summary = getDayManpowerSummary(dateStr);
+      const mistriInp = document.getElementById('diaryMistriInput');
+      const helperInp = document.getElementById('diaryHelperInput');
+      const hint = document.getElementById('diaryAttendanceSyncHint');
+
+      if (summary.totalCount > 0) {
+        mistriInp.value = summary.mistriCount;
+        helperInp.value = summary.helperCount;
+        hint.textContent = `⚡ हाज़िरी टैब से ऑटो-सिंक: ${summary.mistriCount} मिस्त्री + ${summary.helperCount} हेल्पर/डायरेक्ट लेबर (कुल ${summary.totalCount})`;
+      } else {
+        hint.textContent = 'ℹ️ इस तारीख को हाज़िरी टैब में कोई एंट्री नहीं है—आप नीचे सीधे मिस्त्री व हेल्पर संख्या भर सकते हैं।';
+      }
+    };
+
+    window.onDiaryPhaseChange = function() {
+      const phId = document.getElementById('diaryPhaseInput').value;
+      const box = document.getElementById('diaryPhaseSliderBox');
+      if (!phId) {
+        box.classList.add('hidden');
+        return;
+      }
+      const ph = appState.phases.find(p => p.id === phId);
+      if (!ph) return;
+      box.classList.remove('hidden');
+      const prog = Number(ph.progress) || 0;
+      document.getElementById('diaryPhaseProgressSlider').value = prog;
+      document.getElementById('diaryPhaseNewPctLabel').textContent = `${prog}%`;
+    };
+
     function renderMainDriveBanner() {
       const folderUrl = appState.mainDriveFolderUrl || DEFAULT_DRIVE_FOLDER_URL;
       const webAppUrl = (appState.driveWebAppUrl || '').trim();
@@ -1315,19 +3157,8 @@
       document.getElementById('openMainDriveBtn').href = folderUrl;
 
       const webAppDisplay = document.getElementById('webAppUrlDisplay');
-      const hintEl = document.getElementById('photoUploadModeHint');
-      if (webAppUrl) {
-        webAppDisplay.textContent = 'Web App: ' + webAppUrl;
-        if (hintEl) {
-          hintEl.textContent = '⚡ Auto-Drive Upload Active — सेव करते ही फोटो Google Drive में अपलोड होंगी';
-          hintEl.className = 'text-[11px] text-emerald-700 font-semibold';
-        }
-      } else {
-        webAppDisplay.textContent = 'Web App URL सेट नहीं है';
-        if (hintEl) {
-          hintEl.textContent = 'Edit Links में Web App URL सेट करें या मैनुअल Drive लिंक भरें';
-          hintEl.className = 'text-[11px] text-slate-500';
-        }
+      if (webAppDisplay) {
+        webAppDisplay.textContent = webAppUrl ? ('Web App: ' + webAppUrl) : 'Web App URL सेट नहीं है';
       }
     }
 
@@ -1435,7 +3266,6 @@
       renderDraftDiaryPreviews();
     };
 
-    // Uploads each selected photo as base64 to the Apps Script Web App URL and returns Drive file metadata
     async function uploadSinglePhotoToAppsScript(photo, fileName, webAppUrl) {
       const base64Payload = photo.base64 || (photo.dataUrl ? photo.dataUrl.split(',').pop() : '');
       const payloadStr = JSON.stringify({
@@ -1462,8 +3292,6 @@
           url: data.fileUrl || data.url || ''
         };
       } catch (corsOrRedirectErr) {
-        // Mobile Chrome often blocks reading Google Apps Script's 302 redirect response even after POST succeeds.
-        // Send with no-cors so the file is reliably saved in the Drive folder and link to the main folder.
         await fetch(webAppUrl, {
           method: 'POST',
           mode: 'no-cors',
@@ -1486,9 +3314,7 @@
       for (let i = 0; i < photos.length; i++) {
         const fileName = `KS_${dateStr}_${Date.now()}_${i + 1}.jpg`;
         const info = await uploadSinglePhotoToAppsScript(photos[i], fileName, webAppUrl);
-        if (info.url) {
-          uploaded.push(info);
-        }
+        if (info.url) uploaded.push(info);
       }
       return uploaded;
     }
@@ -1496,12 +3322,26 @@
     window.addDiaryEntry = async function(e) {
       e.preventDefault();
       const date = document.getElementById('diaryDateInput').value || todayISO();
-      const labourCount = Number(document.getElementById('diaryLabourInput').value) || 0;
+      const mistriCount = Number(document.getElementById('diaryMistriInput').value) || 0;
+      const helperCount = Number(document.getElementById('diaryHelperInput').value) || 0;
+      const labourCount = mistriCount + helperCount;
+      const phaseId = document.getElementById('diaryPhaseInput').value;
       const weather = document.getElementById('diaryWeatherInput').value;
       const summary = document.getElementById('diarySummaryInput').value.trim();
       const driveLink = document.getElementById('diaryDriveLinkInput').value.trim();
 
       if (!summary) return;
+
+      let prevPhasePct = null;
+      let newPhasePct = null;
+      if (phaseId) {
+        const ph = appState.phases.find(p => p.id === phaseId);
+        if (ph) {
+          prevPhasePct = Number(ph.progress) || 0;
+          newPhasePct = Number(document.getElementById('diaryPhaseProgressSlider').value) || prevPhasePct;
+          ph.progress = newPhasePct;
+        }
+      }
 
       const submitBtn = document.getElementById('diarySubmitBtn');
       const origBtnText = submitBtn.textContent;
@@ -1514,7 +3354,6 @@
           uploadedDriveFiles = await uploadAllPhotosToDrive(appState.draftLocalPhotos, date);
           showToast(`✅ ${uploadedDriveFiles.length} फोटो Google Drive में अपलोड हो गईं!`);
         } catch (err) {
-          console.error('Drive auto-upload error:', err);
           showToast('Drive अपलोड विफल रहा — फोटो प्रीव्यू के साथ एंट्री सेव की जा रही है।', true);
         } finally {
           submitBtn.disabled = false;
@@ -1531,7 +3370,12 @@
       appState.diaryEntries.unshift({
         id: 'sd-' + Date.now(),
         date,
+        mistriCount,
+        helperCount,
         labourCount,
+        phaseId,
+        prevPhasePct,
+        newPhasePct,
         weather,
         summary,
         driveLink: resolvedLink,
@@ -1546,7 +3390,7 @@
       clearLocalDiaryImage();
       saveAllData();
       renderAll();
-      showToast('साइट डायरी एंट्री सेव हो गई!');
+      showToast('साइट डायरी और प्रगति अपडेट सेव हो गई!');
     };
 
     window.deleteDiaryEntry = function(id) {
@@ -1558,9 +3402,10 @@
 
     function renderDiaryFeed() {
       renderMainDriveBanner();
+      syncDiaryLabourFromAttendance();
       const box = document.getElementById('diaryFeedContainer');
       if (appState.diaryEntries.length === 0) {
-        box.innerHTML = '<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center text-xs text-slate-400">अभी तक कोई साइट डायरी एंट्री दर्ज नहीं है। ऊपर फॉर्म से आज का कार्य जोड़ें।</div>';
+        box.innerHTML = '<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center text-xs text-slate-400">अभी तक कोई साइट डायरी एंट्री दर्ज नहीं है। ऊपर फॉर्म से आज का कार्य और प्रगति जोड़ें।</div>';
         return;
       }
 
@@ -1569,13 +3414,19 @@
         const localImgs = Array.isArray(entry.localPhotos) && entry.localPhotos.length > 0
           ? entry.localPhotos
           : (entry.localPhoto ? [entry.localPhoto] : []);
+        const phTitle = getPhaseTitle(entry.phaseId);
+        const mCount = Number(entry.mistriCount) || 0;
+        const hCount = Number(entry.helperCount) || 0;
+        const totalL = (mCount + hCount) > 0 ? (mCount + hCount) : (Number(entry.labourCount) || 0);
 
         return `
         <article class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
           <div class="flex items-start justify-between gap-2">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-amber-300 text-[11px] font-extrabold">${formatDisplayDate(entry.date)}</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">👷 लेबर: ${entry.labourCount || 0}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 text-[11px] font-bold">👷 कुल लेबर: ${totalL}${(mCount || hCount) ? ` (${mCount} मिस्त्री + ${hCount} हेल्पर)` : ''}</span>
+              ${phTitle ? `<span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold">${escapeHTML(phTitle)}</span>` : ''}
+              ${entry.newPhasePct !== null && entry.newPhasePct !== undefined ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">📈 प्रगति: ${entry.prevPhasePct}% ➔ ${entry.newPhasePct}%</span>` : ''}
               ${entry.weather ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-semibold">${escapeHTML(entry.weather)}</span>` : ''}
             </div>
             <button type="button" onclick="deleteDiaryEntry('${entry.id}')" class="w-7 h-7 rounded-lg bg-red-50 text-red-600 border border-red-200 text-sm font-bold shrink-0">×</button>
@@ -1585,7 +3436,7 @@
 
           ${driveFiles.length > 0 ? `
             <div class="mt-3 p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
-              <div class="text-[11px] font-extrabold text-emerald-800 mb-1.5">☁️ Google Drive में अपलोड की गईं फोटो (${driveFiles.length}):</div>
+              <div class="text-[11px] font-extrabold text-emerald-800 mb-1.5">☁️ Google Drive फोटो (${driveFiles.length}):</div>
               <div class="flex flex-wrap gap-1.5">
                 ${driveFiles.map((df, i) => `
                   <a href="${escapeHTML(df.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-600 hover:text-white text-[11px] font-bold transition">
@@ -1610,11 +3461,124 @@
       }).join('');
     }
 
+    // ==================== WHATSAPP REPORT SHARE ====================
+    window.shareWhatsAppReport = function() {
+      const totalSpent = appState.expenses.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      const remaining = appState.budget - totalSpent;
+      const dues = getTotalDuesSummary();
+      const prog = calculateWeightedProgress();
+      const todayMp = getDayManpowerSummary(todayISO());
+
+      const text = [
+        `*KS New Project — 30' × 300' Mega Showroom Report (${formatDisplayDate(todayISO())})*`,
+        `📊 कुल प्रगति (Weighted): *${prog.overallPct}%*`,
+        `💰 कुल बजट: ${formatINR(appState.budget)}`,
+        `💳 कुल भुगतान: *${formatINR(totalSpent)}*`,
+        `🏦 शेष बजट: ${formatINR(remaining)}`,
+        `⏳ कुल बकाया देनदारी: *${formatINR(dues.totalDues)}* (वेंडर: ${formatINR(dues.vendorDue)} | लेबर: ${formatINR(dues.labourDue)} | ठेकेदार: ${formatINR(dues.contractorDue)})`,
+        `👷 आज की साइट मैनपावर: *${todayMp.totalCount}* (${todayMp.mistriCount} मिस्त्री + ${todayMp.helperCount} हेल्पर)`
+      ].join('\n');
+
+      const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    };
+
+    // ==================== BUDGET, PIN & JSON BACKUP ====================
+    window.openBudgetModal = function() {
+      document.getElementById('budgetModalInput').value = appState.budget;
+      document.getElementById('budgetModal').classList.remove('hidden');
+    };
+    window.closeBudgetModal = function() {
+      document.getElementById('budgetModal').classList.add('hidden');
+    };
+    window.saveBudgetUpdate = function(e) {
+      e.preventDefault();
+      const val = Number(document.getElementById('budgetModalInput').value);
+      if (val >= 1000) {
+        appState.budget = val;
+        saveAllData();
+        renderAll();
+        closeBudgetModal();
+        showToast('कुल बजट अपडेट हो गया!');
+      }
+    };
+
+    window.openPinChangeModal = function() {
+      document.getElementById('oldPinInput').value = '';
+      document.getElementById('newPinInput').value = '';
+      document.getElementById('confirmPinInput').value = '';
+      document.getElementById('pinChangeError').classList.add('hidden');
+      document.getElementById('pinChangeModal').classList.remove('hidden');
+    };
+    window.closePinChangeModal = function() {
+      document.getElementById('pinChangeModal').classList.add('hidden');
+    };
+    window.saveNewPin = function(e) {
+      e.preventDefault();
+      const oldP = document.getElementById('oldPinInput').value.trim();
+      const newP = document.getElementById('newPinInput').value.trim();
+      const confP = document.getElementById('confirmPinInput').value.trim();
+      const errEl = document.getElementById('pinChangeError');
+
+      if (oldP !== String(appState.securityPin || '1234')) {
+        errEl.textContent = 'वर्तमान PIN गलत है!';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!/^\d{4}$/.test(newP)) {
+        errEl.textContent = 'नया PIN ठीक 4 अंकों का होना चाहिए!';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (newP !== confP) {
+        errEl.textContent = 'नया PIN और पुष्टि PIN मेल नहीं खा रहे हैं!';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      appState.securityPin = newP;
+      saveAllData();
+      closePinChangeModal();
+      showToast('नया सुरक्षा PIN सेव हो गया!');
+    };
+
+    window.exportBackupJSON = function() {
+      const blob = new Blob([JSON.stringify(getSerializableState(), null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `KS_New_Project_v4.1_Backup_${todayISO()}.json`;
+      a.click();
+      showToast('JSON बैकअप फ़ाइल डाउनलोड हो गई!');
+    };
+
+    window.importBackupJSON = function(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          hydrateState(parsed);
+          saveAllData();
+          renderAll();
+          showToast('बैकअप डेटा सफलतापूर्वक रीस्टोर हो गया!');
+        } catch (err) {
+          showToast('अमान्य JSON बैकअप फ़ाइल!', true);
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    };
+
+    // ==================== MASTER REACTIVE RENDERER ====================
     function renderAll() {
+      syncSharedDropdowns();
       renderKPIAndDashboard();
-      renderPhases();
+      renderVendors();
+      renderAttendance();
       renderExpenses();
       renderMaterials();
+      renderPhases();
       renderDiaryFeed();
     }
   </script>
