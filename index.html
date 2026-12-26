@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KS New Project v4.1 — 30' × 300' Mega Showroom Tracker</title>
+  <title>KS Smart Construction ERP v1.0 — 30' × 350' Showroom Tracker</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -92,10 +92,10 @@
       </div>
 
       <div class="inline-flex items-center justify-center gap-2">
-        <h1 class="text-2xl font-extrabold text-white tracking-tight">KS New Project</h1>
-        <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold">v4.1</span>
+        <h1 class="text-2xl font-extrabold text-white tracking-tight">KS Smart Construction ERP</h1>
+        <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold">v1.0</span>
       </div>
-      <p class="text-xs font-semibold text-amber-300 mt-1">30' × 300' Mega Showroom • Smart ERP &amp; Site Tracker</p>
+      <p class="text-xs font-semibold text-amber-300 mt-1">30' × 350' Showroom • Smart ERP &amp; Site Tracker</p>
 
       <div id="pinDotsContainer" class="flex justify-center gap-4 my-6">
         <span id="pinDot0" class="w-4 h-4 rounded-full border-2 border-amber-400/60 bg-slate-800 transition-all"></span>
@@ -141,17 +141,17 @@
           <div class="w-9 h-9 rounded-xl gold-gradient text-white font-black text-sm flex items-center justify-center shrink-0 border border-amber-200/40 shadow">KS</div>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
-              <span class="text-sm sm:text-base font-extrabold tracking-tight truncate">KS New Project</span>
-              <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[10px] font-extrabold shrink-0">v4.1</span>
+              <span class="text-sm sm:text-base font-extrabold tracking-tight truncate">KS Smart Construction ERP</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[10px] font-extrabold shrink-0">v1.0</span>
             </div>
-            <p class="text-[11px] font-semibold text-amber-300/95 truncate">30' × 300' Mega Showroom • Drill-Down &amp; Vendor ERP</p>
+            <p class="text-[11px] font-semibold text-amber-300/95 truncate">30' × 350' Showroom • Drill-Down &amp; Vendor ERP</p>
           </div>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
           <div id="syncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800/95 border border-slate-700 text-[11px] font-semibold text-slate-200">
             <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span id="syncText">Local Ready</span>
+            <span id="syncText">इस डिवाइस पर सेव • Cloud Sync सेटअप बाकी</span>
           </div>
 
           <button type="button" onclick="lockApp()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-600/25 hover:bg-red-600 border border-amber-400/45 text-amber-300 hover:text-white text-xs font-bold transition">
@@ -190,7 +190,7 @@
               <span class="text-[11px] font-semibold text-slate-300">कुल बजट (Budget)</span>
               <span class="px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-400/45 text-amber-300 text-[10px] font-bold">Edit ↗</span>
             </div>
-            <div id="kpiBudget" class="text-base sm:text-lg font-extrabold text-amber-300 mt-1.5 truncate">₹1,50,00,000</div>
+            <div id="kpiBudget" class="text-base sm:text-lg font-extrabold text-amber-300 mt-1.5 truncate">₹2,00,00,000</div>
             <div class="text-[10.5px] text-slate-400 mt-0.5">क्लिक कर बजट बदलें</div>
           </div>
 
@@ -210,14 +210,14 @@
               <span class="text-[11px] font-semibold text-slate-300">शेष बजट / कुल बकाया</span>
               <span class="text-[10px] font-bold text-amber-300">बकाया ↗</span>
             </div>
-            <div id="kpiRemaining" class="text-base sm:text-lg font-extrabold text-emerald-400 mt-1.5 truncate">₹1,50,00,000</div>
+            <div id="kpiRemaining" class="text-base sm:text-lg font-extrabold text-emerald-400 mt-1.5 truncate">₹2,00,00,000</div>
             <div id="kpiDuesSub" class="text-[10.5px] text-amber-300 mt-0.5 truncate">कुल बकाया: ₹0</div>
           </div>
 
           <!-- KPI 4: Weighted Overall Progress (Drill-Down Link to Progress Formula Breakdown) -->
           <div onclick="openProgressBreakdownModal()" role="button" tabindex="0" class="cursor-pointer bg-slate-800/80 hover:bg-slate-800 border border-slate-700/70 hover:border-amber-400/60 rounded-xl p-3 flex flex-col justify-between transition">
             <div class="flex items-center justify-between gap-1">
-              <span class="text-[11px] font-semibold text-slate-300">कुल प्रगति (Weighted)</span>
+              <span class="text-[11px] font-semibold text-slate-300">भौतिक प्रगति (Physical)</span>
               <span class="text-[10px] font-bold text-amber-300">आधार देखें ↗</span>
             </div>
             <div id="kpiProgress" class="text-base sm:text-lg font-extrabold text-amber-300 mt-1.5">53%</div>
@@ -287,7 +287,7 @@
           </div>
           <div class="flex justify-between text-xs text-slate-500 mt-1.5">
             <span>कुल भुगतान: <strong id="dashUtilSpent" class="text-slate-900">₹0</strong></span>
-            <span>कुल बजट: <strong id="dashUtilBudget" class="text-slate-900">₹1,50,00,000</strong></span>
+            <span>कुल बजट: <strong id="dashUtilBudget" class="text-slate-900">₹2,00,00,000</strong></span>
           </div>
         </div>
 
@@ -413,7 +413,7 @@
 
                 <div>
                   <label class="block text-xs font-bold text-slate-800 mb-1">स्टॉक से लिंक करें (Optional)</label>
-                  <select id="vpLinkStockSelect" class="w-full px-3 py-2.5 rounded-xl border border-amber-300 text-sm bg-white focus:outline-none focus:border-amber-500"></select>
+                  <select id="vpLinkStockSelect" onchange="onVendorStockLinkChange()" class="w-full px-3 py-2.5 rounded-xl border border-amber-300 text-sm bg-white focus:outline-none focus:border-amber-500"></select>
                 </div>
               </div>
 
@@ -830,9 +830,9 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
                   <h2 class="text-sm sm:text-base font-extrabold text-white">Main Project Drive Folder</h2>
-                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold">Auto-Upload Ready</span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold">Drive Upload: URL जाँचें</span>
                 </div>
-                <p class="text-xs font-semibold text-amber-300 mt-0.5">KS New Project - Site Photos</p>
+                <p class="text-xs font-semibold text-amber-300 mt-0.5">KS Smart Construction ERP - Site Photos</p>
                 <p id="mainDriveUrlDisplay" class="text-[11px] text-slate-300 truncate mt-1 max-w-md">https://drive.google.com/drive/folders/1iuqIn6mdnHd7EWtAJLn4_s7phFwZ-ORE</p>
                 <p id="webAppUrlDisplay" class="text-[10.5px] text-emerald-300/90 truncate mt-0.5 max-w-md"></p>
               </div>
@@ -1031,6 +1031,10 @@
         <input type="hidden" id="qpLinkedWorkerId" />
         <input type="hidden" id="qpCategoryHidden" />
         <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">किस निर्माण चरण का भुगतान (Construction Stage)</label>
+          <select id="qpPhaseInput" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-bold"><option value="">-- चरण चुनें / सामान्य --</option></select>
+        </div>
+        <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">किसको पेमेंट किया (Party Name) *</label>
           <input type="text" id="qpVendorInput" list="partySuggestions" required placeholder="वेंडर / ठेकेदार / श्रमिक का नाम" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
         </div>
@@ -1175,22 +1179,22 @@
   <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
   <div id="toastContainer" class="fixed top-4 left-4 right-4 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
 
-  <!-- ==================== CORE v4.1 APPLICATION SCRIPT ==================== -->
+  <!-- ==================== CORE v5.0 APPLICATION SCRIPT ==================== -->
   <script>
-    const STORAGE_KEY = 'ks_new_project_v3_data';
+    const STORAGE_KEY = 'ks_smart_construction_erp_v1_data';
     const DEFAULT_DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1iuqIn6mdnHd7EWtAJLn4_s7phFwZ-ORE';
-    const DEFAULT_DRIVE_FOLDER_TITLE = 'KS New Project - Site Photos';
-    const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzyUaGx_sLVII8dSbr7qtV0f66RkmNgLjIF5B4CH1ohMaReqcTaG-e6R-74cFCw5erDxg/exec';
+    const DEFAULT_DRIVE_FOLDER_TITLE = 'KS Smart Construction ERP - Site Photos';
+    const DEFAULT_WEB_APP_URL = ''; // Set only after verifying the owner's own Apps Script deployment.
 
     const INITIAL_PHASES = [
-      { id: 'ph-1', title: '1. नींव और प्लिंथ (Foundation / Plinth)', progress: 100, weight: 10, note: '30×300 ft प्लॉट लेआउट, खुदाई और प्लिंथ बीम पूर्ण' },
-      { id: 'ph-2', title: '2. कॉलम और बीम (Columns & Beams)', progress: 100, weight: 15, note: 'हेवी आरसीसी कॉलम और 30-ft क्लियर-स्पैन बीम स्ट्रक्चर' },
-      { id: 'ph-3', title: '3. स्लैब और छत (Slab / Roofing)', progress: 85, weight: 15, note: 'मुख्य शोरूम छत ढलाई व वाटरप्रूफिंग कार्य' },
-      { id: 'ph-4', title: '4. चिनाई और प्लास्टर (Brickwork & Plaster)', progress: 65, weight: 12, note: 'बाहरी सुरक्षा दीवारें व आंतरिक प्लास्टर' },
-      { id: 'ph-5', title: '5. फ्लोरिंग और ओनिक्स / ग्रेनाइट (Flooring & Onyx/Granite)', progress: 35, weight: 13, note: 'प्रीमियम इटैलियन/ग्रेनाइट व ओनिक्स फ्लोरिंग लेइंग' },
-      { id: 'ph-6', title: '6. इलेक्ट्रिकल और HVAC (Electrical & HVAC)', progress: 25, weight: 10, note: 'अंडरग्राउंड वायरिंग, पैनल व सेंट्रल AC डक्टिंग' },
-      { id: 'ph-7', title: '7. एलिवेशन और ग्लास फसाड (Elevation & Glass Facade)', progress: 10, weight: 10, note: '30 ft फ्रंट टफन्ड ग्लास और एसीपी एलिवेशन' },
-      { id: 'ph-8', title: '8. इंटीरियर और फिक्स्चर (Interior & Fixtures)', progress: 5, weight: 15, note: 'डिस्प्ले रैक, लाइटिंग और फाइनल शोरूम हैंडओवर' }
+      { id: 'ph-1', title: '1. नींव और प्लिंथ (Foundation / Plinth)', progress: 0, weight: 10, note: 'प्रोजेक्ट की वास्तविक साइट प्रगति दर्ज करें' },
+      { id: 'ph-2', title: '2. कॉलम और बीम (Columns & Beams)', progress: 0, weight: 15, note: 'हेवी आरसीसी कॉलम और RCC कॉलम और बीम कार्य' },
+      { id: 'ph-3', title: '3. स्लैब और छत (Slab / Roofing)', progress: 0, weight: 15, note: 'मुख्य शोरूम छत ढलाई व वाटरप्रूफिंग कार्य' },
+      { id: 'ph-4', title: '4. चिनाई और प्लास्टर (Brickwork & Plaster)', progress: 0, weight: 12, note: 'बाहरी सुरक्षा दीवारें व आंतरिक प्लास्टर' },
+      { id: 'ph-5', title: '5. फ्लोरिंग और ओनिक्स / ग्रेनाइट (Flooring & Onyx/Granite)', progress: 0, weight: 13, note: 'प्रीमियम इटैलियन/ग्रेनाइट व ओनिक्स फ्लोरिंग लेइंग' },
+      { id: 'ph-6', title: '6. इलेक्ट्रिकल और HVAC (Electrical & HVAC)', progress: 0, weight: 10, note: 'अंडरग्राउंड वायरिंग, पैनल व सेंट्रल AC डक्टिंग' },
+      { id: 'ph-7', title: '7. एलिवेशन और ग्लास फसाड (Elevation & Glass Facade)', progress: 0, weight: 10, note: '30 ft फ्रंट टफन्ड ग्लास और एसीपी एलिवेशन' },
+      { id: 'ph-8', title: '8. इंटीरियर और फिक्स्चर (Interior & Fixtures)', progress: 0, weight: 15, note: 'डिस्प्ले रैक, लाइटिंग और फाइनल शोरूम हैंडओवर' }
     ];
 
     const INITIAL_MATERIALS = [
@@ -1204,12 +1208,12 @@
     ];
 
     const appState = {
-      appVersion: 'v4.1',
+      appVersion: 'ks-smart-construction-erp-v1.0',
       securityPin: '1234',
       unlocked: false,
       pinBuffer: '',
       activeTab: 'dashboard',
-      budget: 15000000,
+      budget: 20000000,
       mainDriveFolderUrl: DEFAULT_DRIVE_FOLDER_URL,
       mainDriveFolderTitle: DEFAULT_DRIVE_FOLDER_TITLE,
       driveWebAppUrl: DEFAULT_WEB_APP_URL,
@@ -1283,9 +1287,10 @@
     // ==================== PERSISTENCE & CLOUD BRIDGE ====================
     function getSerializableState() {
       return {
-        appVersion: 'v4.1',
+        appVersion: 'ks-smart-construction-erp-v1.0',
+        projectMeta: { plotWidthFt: 30, plotLengthFt: 350, plannedBuildWidthFt: 30, plannedBuildLengthFt: 200, floors: 'G+3' },
         securityPin: String(appState.securityPin || '1234'),
-        budget: Number(appState.budget) || 15000000,
+        budget: Number(appState.budget) || 20000000,
         mainDriveFolderUrl: appState.mainDriveFolderUrl || DEFAULT_DRIVE_FOLDER_URL,
         mainDriveFolderTitle: appState.mainDriveFolderTitle || DEFAULT_DRIVE_FOLDER_TITLE,
         driveWebAppUrl: appState.driveWebAppUrl || DEFAULT_WEB_APP_URL,
@@ -1323,8 +1328,11 @@
         appState.driveWebAppUrl = DEFAULT_WEB_APP_URL;
       }
       if (Array.isArray(data.phases) && data.phases.length > 0) {
+        const seededV41Progress = false && data.phases.length === 8 &&
+          data.phases.map(p => Number(p.progress)).join(',') === '100,100,85,65,35,25,10,5';
         appState.phases = data.phases.map((p, idx) => ({
           ...p,
+          progress: seededV41Progress ? 0 : Math.max(0, Math.min(100, Number(p.progress) || 0)),
           weight: p.weight !== undefined ? Number(p.weight) : (INITIAL_PHASES[idx] ? INITIAL_PHASES[idx].weight : 10)
         }));
       }
@@ -1369,7 +1377,7 @@
 
     function loadFromLocal() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ks_new_project_v2_data');
+        const raw = localStorage.getItem(STORAGE_KEY) || null /* separate app: do not import legacy storage automatically */;
         if (raw) hydrateState(JSON.parse(raw));
       } catch (err) {
         console.warn('Local storage read warning:', err);
@@ -1922,6 +1930,12 @@
     };
 
     window.deleteExpenseFromDetail = function(expId) {
+      const linkedPayment = appState.expenses.find(x => x.id === expId && x.linkedSupplyId);
+      if (linkedPayment) {
+        showToast('यह भुगतान Vendor Bill से जुड़ा है। गलत भुगतान सुधारने से पहले संबंधित बिल का हिसाब जाँचना जरूरी है।', true);
+        return;
+      }
+      if (!confirm('क्या आप यह भुगतान एंट्री हटाना चाहते हैं? इससे पार्टी का बकाया बदल जाएगा।')) return;
       appState.expenses = appState.expenses.filter(x => x.id !== expId);
       saveAllData();
       renderAll();
@@ -2019,6 +2033,9 @@
       document.getElementById('qpNoteInput').value = '';
       document.getElementById('qpLinkedWorkerId').value = linkedWorkerId;
       document.getElementById('qpCategoryHidden').value = category;
+      const qpPhase = document.getElementById('qpPhaseInput');
+      qpPhase.innerHTML = '<option value="">-- चरण चुनें / सामान्य --</option>' + appState.phases.map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.title)}</option>`).join('');
+      qpPhase.value = '';
       document.getElementById('qpSubtitle').textContent = partyName ? `पार्टी: ${partyName} को त्वरित भुगतान` : 'कब, कैसे और किसको पेमेंट किया—तुरंत दर्ज करें';
       document.getElementById('quickPaymentModal').classList.remove('hidden');
     };
@@ -2045,7 +2062,7 @@
         date,
         category,
         vendor,
-        phaseId: '',
+        phaseId: document.getElementById('qpPhaseInput').value || '',
         amount,
         mode,
         refNo,
@@ -2125,7 +2142,20 @@
       document.getElementById('vpRateInput').value = Number(item.rate) || 0;
       if (item.linkedMatId) {
         document.getElementById('vpLinkStockSelect').value = item.linkedMatId;
+        const linkedStock = appState.materials.find(m => m.id === item.linkedMatId);
+        if (linkedStock && linkedStock.unit) document.getElementById('vpUnitInput').value = linkedStock.unit;
       }
+      recalcVendorTotal();
+    };
+
+    // Keep purchase quantity unit aligned with the selected stock ledger unit.
+    // This prevents a bill recorded in Bags from silently increasing stock in Units.
+    window.onVendorStockLinkChange = function() {
+      const stockId = document.getElementById('vpLinkStockSelect').value;
+      const stock = appState.materials.find(m => m.id === stockId);
+      if (!stock) return;
+      const unitInput = document.getElementById('vpUnitInput');
+      unitInput.value = stock.unit || unitInput.value;
       recalcVendorTotal();
     };
 
@@ -2188,38 +2218,49 @@
       showToast(`"${name}" (${formatINR(rate)}/${unit}) वेंडर सूची में जुड़ गया!`);
     };
 
-    window.previewVendorBillPhoto = function(e) {
+
+    async function compressImageFile(file, maxBytes = 1400 * 1024) {
+      if (!file || !file.type || !file.type.startsWith('image/')) throw new Error('कृपया image file चुनें।');
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.onerror = () => reject(new Error('फोटो पढ़ी नहीं जा सकी।'));
+        reader.readAsDataURL(file);
+      });
+      const img = await new Promise((resolve, reject) => {
+        const image = new Image(); image.onload = () => resolve(image); image.onerror = () => reject(new Error('फोटो खुल नहीं सकी।')); image.src = dataUrl;
+      });
+      const maxSide = 1600;
+      const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('फोटो compress नहीं हो सकी।');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      let quality = 0.82, out = canvas.toDataURL('image/jpeg', quality);
+      while (out.length * 0.75 > maxBytes && quality > 0.42) { quality -= 0.08; out = canvas.toDataURL('image/jpeg', quality); }
+      while (out.length * 0.75 > maxBytes && canvas.width > 720) {
+        const next = document.createElement('canvas'); next.width = Math.round(canvas.width * 0.82); next.height = Math.round(canvas.height * 0.82);
+        const nctx = next.getContext('2d'); nctx.drawImage(canvas, 0, 0, next.width, next.height);
+        canvas.width = next.width; canvas.height = next.height; ctx.drawImage(next, 0, 0);
+        out = canvas.toDataURL('image/jpeg', 0.55);
+      }
+      if (out.length * 0.75 > maxBytes) throw new Error('फोटो 1.4 MB से कम नहीं हो पाई। छोटी फोटो चुनें।');
+      return { dataUrl: out, base64: out.split(',')[1] || '', mimeType: 'image/jpeg', sizeBytes: Math.round(out.length * 0.75) };
+    }
+
+    window.previewVendorBillPhoto = async function(e) {
       const file = e.target && e.target.files && e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const maxW = 1280;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxW) {
-            h = Math.round((h * maxW) / w);
-            w = maxW;
-          }
-          canvas.width = w;
-          canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-          appState.draftVendorBillPhoto = {
-            name: file.name || `Bill_${Date.now()}.jpg`,
-            mimeType: 'image/jpeg',
-            dataUrl,
-            base64: dataUrl.split(',')[1] || ''
-          };
-          document.getElementById('vpBillPreviewImg').src = dataUrl;
-          document.getElementById('vpBillPreviewWrap').classList.remove('hidden');
-          document.getElementById('vpClearPhotoBtn').classList.remove('hidden');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+      try {
+        const compressed = await compressImageFile(file);
+        appState.draftVendorBillPhoto = { name: file.name || `Bill_${Date.now()}.jpg`, ...compressed };
+        document.getElementById('vpBillPreviewImg').src = compressed.dataUrl;
+        document.getElementById('vpBillPreviewWrap').classList.remove('hidden');
+        document.getElementById('vpClearPhotoBtn').classList.remove('hidden');
+        showToast(`बिल फोटो compress हुई: ${(compressed.sizeBytes / 1024).toFixed(0)} KB`);
+      } catch (err) { showToast(err.message || 'फोटो प्रोसेस नहीं हुई।', true); e.target.value = ''; }
     };
 
     window.clearVendorBillPhoto = function() {
@@ -2252,12 +2293,28 @@
       const payStatus = document.getElementById('vpPayStatusInput').value;
       const billNote = document.getElementById('vpBillNoteInput').value.trim();
 
-      if (qty <= 0 || totalAmount < 0) return;
+      if (qty <= 0 || totalAmount <= 0 || rate <= 0) {
+        showToast('मात्रा, रेट और कुल राशि शून्य से अधिक दर्ज करें।', true);
+        return;
+      }
 
-      // Update saved default rate in vendor catalog if changed
-      if (catalogItem && rate > 0) {
-        catalogItem.rate = rate;
-        if (linkedStockMatId) catalogItem.linkedMatId = linkedStockMatId;
+      // Validate unit consistency before creating any financial or stock records.
+      const linkedStock = linkedStockMatId ? appState.materials.find(m => m.id === linkedStockMatId) : null;
+      if (linkedStock) {
+        const norm = value => String(value || '').trim().toLowerCase().replace(/\s+/g, '');
+        if (norm(unit) !== norm(linkedStock.unit)) {
+          showToast(`यूनिट मेल नहीं खाती। Vendor Bill: ${unit}, Stock: ${linkedStock.unit}. दोनों की यूनिट समान करें।`, true);
+          return;
+        }
+      }
+
+      // Update saved default rate and stock mapping in vendor catalog.
+      if (catalogItem) {
+        if (rate > 0) catalogItem.rate = rate;
+        if (linkedStockMatId) {
+          catalogItem.linkedMatId = linkedStockMatId;
+          catalogItem.unit = unit;
+        }
       }
 
       let billPhotoUrl = '';
@@ -2570,6 +2627,8 @@
     };
 
     window.deleteWorker = function(workerId) {
+      const worker = appState.workers.find(w => w.id === workerId);
+      if (!worker || !confirm(`क्या आप श्रमिक "${worker.name}" को हटाना चाहते हैं? उसकी उपस्थिति एंट्री भी हट जाएगी।`)) return;
       appState.workers = appState.workers.filter(w => w.id !== workerId);
       appState.attendanceLogs = appState.attendanceLogs.filter(l => l.workerId !== workerId);
       saveAllData();
@@ -2632,6 +2691,8 @@
     };
 
     window.deleteContractorHeadcount = function(id) {
+      const item = appState.contractorHeadcounts.find(h => h.id === id);
+      if (!item || !confirm(`क्या आप ठेकेदार की यह कारीगर गिनती एंट्री (${item.date || 'तारीख उपलब्ध नहीं'}) हटाना चाहते हैं?`)) return;
       appState.contractorHeadcounts = appState.contractorHeadcounts.filter(h => h.id !== id);
       saveAllData();
       renderAll();
@@ -2743,6 +2804,8 @@
     };
 
     window.deleteContractorDeal = function(id) {
+      const deal = appState.contractorDeals.find(d => d.id === id);
+      if (!deal || !confirm(`क्या आप ठेकेदार "${deal.contractor}" का ${deal.work || 'कार्य'} अनुबंध हटाना चाहते हैं?`)) return;
       appState.contractorDeals = appState.contractorDeals.filter(d => d.id !== id);
       saveAllData();
       renderAll();
@@ -2906,7 +2969,25 @@
       const phaseId = document.getElementById('matPhaseInput').value;
       const note = document.getElementById('matNoteInput').value.trim();
 
-      if (!mat || qty <= 0) return;
+      if (!mat || !Number.isFinite(qty) || qty <= 0) {
+        showToast('कृपया सही और शून्य से अधिक मात्रा दर्ज करें।', true);
+        return;
+      }
+
+      // Do not allow consumption to make the stock balance negative.
+      if (appState.stockAction === 'consumed') {
+        const inward = appState.materialLogs
+          .filter(l => l.materialId === mat.id && l.action === 'inward')
+          .reduce((sum, l) => sum + (Number(l.qty) || 0), 0);
+        const consumed = appState.materialLogs
+          .filter(l => l.materialId === mat.id && l.action === 'consumed')
+          .reduce((sum, l) => sum + (Number(l.qty) || 0), 0);
+        const available = inward - consumed;
+        if (qty > available) {
+          showToast(`पर्याप्त स्टॉक नहीं है। उपलब्ध: ${available} ${mat.unit}`, true);
+          return;
+        }
+      }
 
       appState.materialLogs.unshift({
         id: 'ml-' + Date.now(),
@@ -2929,6 +3010,12 @@
     };
 
     window.deleteStockLog = function(id) {
+      const linkedBill = appState.vendorSupplies.find(x => x.linkedStockLogId === id);
+      if (linkedBill) {
+        showToast('यह स्टॉक एंट्री Vendor Bill से जुड़ी है। हिसाब सुरक्षित रखने के लिए इसे यहाँ से अलग डिलीट नहीं किया जा सकता।', true);
+        return;
+      }
+      if (!confirm('क्या आप यह स्टॉक लेनदेन हटाना चाहते हैं? इससे स्टॉक बैलेंस बदल जाएगा।')) return;
       appState.materialLogs = appState.materialLogs.filter(x => x.id !== id);
       saveAllData();
       renderAll();
@@ -3112,6 +3199,10 @@
     };
 
     window.deletePhase = function(id) {
+      const phase = appState.phases.find(p => p.id === id);
+      if (!phase) return;
+      const linked = appState.expenses.filter(x => x.phaseId === id).length + appState.vendorSupplies.filter(x => x.phaseId === id).length + appState.materialLogs.filter(x => x.phaseId === id).length + appState.diaryEntries.filter(x => x.phaseId === id).length;
+      if (!confirm(`क्या आप निर्माण चरण "${phase.title}" हटाना चाहते हैं? इससे जुड़ी ${linked} पुरानी एंट्री में चरण का नाम नहीं दिखेगा।`)) return;
       appState.phases = appState.phases.filter(p => p.id !== id);
       saveAllData();
       renderAll();
@@ -3215,40 +3306,16 @@
         </div>`).join('');
     }
 
-    window.previewLocalDiaryImage = function(e) {
-      const files = Array.from((e.target && e.target.files) || []);
-      if (files.length === 0) return;
-
-      files.slice(0, 10).forEach((file, idx) => {
-        const reader = new FileReader();
-        reader.onload = ev => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const maxW = 1280;
-            let w = img.width;
-            let h = img.height;
-            if (w > maxW) {
-              h = Math.round((h * maxW) / w);
-              w = maxW;
-            }
-            canvas.width = w;
-            canvas.height = h;
-            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-            const pureBase64 = dataUrl.split(',')[1] || '';
-            appState.draftLocalPhotos.push({
-              name: file.name || `Site_Photo_${Date.now()}_${idx + 1}.jpg`,
-              mimeType: 'image/jpeg',
-              dataUrl,
-              base64: pureBase64
-            });
-            renderDraftDiaryPreviews();
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
+    window.previewLocalDiaryImage = async function(e) {
+      const files = Array.from((e.target && e.target.files) || []).slice(0, 5);
+      if (!files.length) return;
+      for (const file of files) {
+        try {
+          const compressed = await compressImageFile(file);
+          appState.draftLocalPhotos.push({ name: file.name || `Site_Photo_${Date.now()}.jpg`, ...compressed });
+        } catch (err) { showToast(`${file.name}: ${err.message || 'फोटो प्रोसेस नहीं हुई।'}`, true); }
+      }
+      renderDraftDiaryPreviews();
       e.target.value = '';
     };
 
@@ -3292,17 +3359,7 @@
           url: data.fileUrl || data.url || ''
         };
       } catch (corsOrRedirectErr) {
-        await fetch(webAppUrl, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: payloadStr
-        });
-        return {
-          id: '',
-          name: fileName,
-          url: appState.mainDriveFolderUrl || DEFAULT_DRIVE_FOLDER_URL
-        };
+        throw new Error('Google Drive upload की पुष्टि नहीं हो सकी। Apps Script URL और permissions जाँचें।');
       }
     }
 
@@ -3314,7 +3371,7 @@
       for (let i = 0; i < photos.length; i++) {
         const fileName = `KS_${dateStr}_${Date.now()}_${i + 1}.jpg`;
         const info = await uploadSinglePhotoToAppsScript(photos[i], fileName, webAppUrl);
-        if (info.url) uploaded.push(info);
+        if (info.url && /^https:\/\//i.test(info.url)) uploaded.push(info); else throw new Error('Drive ने फोटो URL नहीं लौटाया।');
       }
       return uploaded;
     }
@@ -3352,9 +3409,9 @@
           submitBtn.disabled = true;
           submitBtn.textContent = `⏳ ${appState.draftLocalPhotos.length} फोटो Google Drive में अपलोड हो रही हैं...`;
           uploadedDriveFiles = await uploadAllPhotosToDrive(appState.draftLocalPhotos, date);
-          showToast(`✅ ${uploadedDriveFiles.length} फोटो Google Drive में अपलोड हो गईं!`);
+          showToast(`✅ ${uploadedDriveFiles.length} फोटो का Drive upload सत्यापित हुआ।`);
         } catch (err) {
-          showToast('Drive अपलोड विफल रहा — फोटो प्रीव्यू के साथ एंट्री सेव की जा रही है।', true);
+          showToast('Drive अपलोड सत्यापित नहीं हुआ। फोटो लोकल रिकॉर्ड में रखी जाएगी; Backup जरूर लें।', true);
         } finally {
           submitBtn.disabled = false;
           submitBtn.textContent = origBtnText;
@@ -3394,6 +3451,8 @@
     };
 
     window.deleteDiaryEntry = function(id) {
+      const entry = appState.diaryEntries.find(x => x.id === id);
+      if (!entry || !confirm(`क्या आप साइट डायरी की ${entry.date || 'इस तारीख'} वाली एंट्री हटाना चाहते हैं?`)) return;
       appState.diaryEntries = appState.diaryEntries.filter(x => x.id !== id);
       saveAllData();
       renderAll();
@@ -3470,8 +3529,8 @@
       const todayMp = getDayManpowerSummary(todayISO());
 
       const text = [
-        `*KS New Project — 30' × 300' Mega Showroom Report (${formatDisplayDate(todayISO())})*`,
-        `📊 कुल प्रगति (Weighted): *${prog.overallPct}%*`,
+        `*KS New Project — 30' × 350' Showroom Report (${formatDisplayDate(todayISO())})*`,
+        `📊 भौतिक प्रगति (Physical): *${prog.overallPct}%*`,
         `💰 कुल बजट: ${formatINR(appState.budget)}`,
         `💳 कुल भुगतान: *${formatINR(totalSpent)}*`,
         `🏦 शेष बजट: ${formatINR(remaining)}`,
@@ -3546,7 +3605,7 @@
       const blob = new Blob([JSON.stringify(getSerializableState(), null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `KS_New_Project_v4.1_Backup_${todayISO()}.json`;
+      a.download = `KS_Smart_Construction_ERP_v1.0_Backup_${todayISO()}.json`;
       a.click();
       showToast('JSON बैकअप फ़ाइल डाउनलोड हो गई!');
     };
@@ -3558,6 +3617,11 @@
       reader.onload = ev => {
         try {
           const parsed = JSON.parse(ev.target.result);
+          if (!parsed || typeof parsed !== 'object' || (!Array.isArray(parsed.expenses) && !Array.isArray(parsed.phases) && !Array.isArray(parsed.vendors))) throw new Error('यह KS Project Backup नहीं है।');
+          if (!confirm('यह Restore मौजूदा ऐप का डेटा बदल देगा। पहले वर्तमान डेटा का JSON Backup ले लें। क्या जारी रखें?')) { e.target.value = ''; return; }
+          // Keep a rollback snapshot so an interrupted/invalid restore can be recovered.
+          try { localStorage.setItem(STORAGE_KEY + '_pre_restore', JSON.stringify(getSerializableState())); }
+          catch (_) { showToast('Restore से पहले सुरक्षा कॉपी नहीं बन पाई। पहले JSON Backup डाउनलोड करें।', true); e.target.value = ''; return; }
           hydrateState(parsed);
           saveAllData();
           renderAll();
@@ -3583,46 +3647,9 @@
     }
   </script>
 
-  <!-- ==================== FIREBASE REALTIME DATABASE SYNC (NON-BLOCKING) ==================== -->
-  <script type="module">
-    const firebaseConfig = {
-      apiKey: "AIzaSyAz_J4BOcnpdjR4GeIO5RTZQr_euz2Y-uo",
-      authDomain: "ks-new-project-d4e5f.firebaseapp.com",
-      databaseURL: "https://ks-new-project-d4e5f-default-rtdb.asia-southeast1.firebasedatabase.app/",
-      projectId: "ks-new-project-d4e5f",
-      storageBucket: "ks-new-project-d4e5f.appspot.com",
-      messagingSenderId: "000000000000",
-      appId: "1:000000000000:web:ksnewproject30"
-    };
-
-    try {
-      const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
-      const { getDatabase, ref, set, onValue } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js');
-
-      const app = initializeApp(firebaseConfig);
-      const db = getDatabase(app);
-      const projectRef = ref(db, 'ks_new_project_v3');
-
-      window.bindCloudSync((payload) => {
-        set(projectRef, payload).catch((err) => {
-          console.warn('Firebase write fallback to local:', err);
-          window.bindCloudSync(null, false, 'Local Ready');
-        });
-      }, true, 'Cloud Synced');
-
-      onValue(projectRef, (snapshot) => {
-        const remoteVal = snapshot.val();
-        if (remoteVal && typeof remoteVal === 'object') {
-          window.receiveCloudData(remoteVal);
-        }
-      }, (err) => {
-        console.warn('Firebase read fallback to local:', err);
-        window.bindCloudSync(null, false, 'Local Ready');
-      });
-    } catch (error) {
-      console.warn('Firebase SDK offline fallback:', error);
-      window.bindCloudSync(null, false, 'Local Ready');
-    }
+  <!-- v5.0: cloud sync intentionally disabled until authenticated, per-user Firebase rules are configured. -->
+  <script>
+    window.bindCloudSync(null, false, 'इस डिवाइस पर सेव • Cloud Sync सेटअप बाकी');
   </script>
 </body>
 </html>
