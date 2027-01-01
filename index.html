@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KS Smart Construction ERP v2.5 — 30' × 350' Showroom</title>
+  <title>KS Smart Construction ERP v2.6 — 30' × 350' Showroom</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,7 +57,7 @@
       </div>
       <div class="inline-flex items-center justify-center gap-2">
         <h1 class="text-2xl font-extrabold text-white tracking-tight">KS Smart Construction ERP</h1>
-        <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold">v2.5</span>
+        <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold">v2.6</span>
       </div>
       <p class="text-xs font-semibold text-amber-300 mt-1">30' × 350' Showroom • Simple 6-Tab Site ERP</p>
 
@@ -100,7 +100,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-sm sm:text-base font-extrabold tracking-tight truncate">KS Construction ERP</span>
-              <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[10px] font-extrabold shrink-0">v2.5</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[10px] font-extrabold shrink-0">v2.6</span>
             </div>
             <p class="text-[11px] font-semibold text-amber-300/95 truncate">30' × 350' Showroom • Simple 6-Tab Tracker</p>
           </div>
@@ -294,14 +294,19 @@
 
       <!-- ==================== TAB 3: सामान आवक / बिल ==================== -->
       <section id="tab-inward" class="tab-section hidden space-y-3.5">
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">📦 नया सामान आवक / बिल एंट्री (Smart Bill Entry)</h2>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">नया वेंडर व सामान अपने आप जुड़ता है</span>
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="toggleInwardForm()" class="flex-1 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl gold-gradient text-white text-xs sm:text-sm font-extrabold shadow-sm active:scale-[0.99] transition">
+              <span>+ नया बिल / सामान आवक</span>
+              <span id="inwFormToggleArrow" class="text-sm">▼</span>
+            </button>
           </div>
-          <p class="text-xs text-slate-500 mb-3">सीमेंट/सरिया हो या बना हुआ <strong>मेन गेट</strong>—बस वेंडर और सामान का नाम लिखें, बिल सेव करते ही वेंडर सूची में अपने आप जुड़ जाएगा।</p>
+          <div id="inwSavedBanner" class="hidden mt-2.5 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-extrabold"></div>
 
-          <form onsubmit="saveSmartBill(event)" class="space-y-3">
+          <div id="inwardFormWrap" class="hidden mt-3 pt-3 border-t border-slate-200">
+            <p class="text-xs text-slate-500 mb-3">सीमेंट/सरिया हो या बना हुआ <strong>मेन गेट</strong>—बस वेंडर और सामान का नाम लिखें, बिल सेव करते ही वेंडर सूची में अपने आप जुड़ जाएगा।</p>
+
+            <form id="smartBillForm" onsubmit="saveSmartBill(event)" class="space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">1. वेंडर / दुकान का नाम *</label>
@@ -387,8 +392,12 @@
               <button type="button" onclick="clearBillPhoto()" class="ml-auto px-2 py-1 rounded bg-red-100 text-red-700 text-xs font-bold">हटाएं</button>
             </div>
 
-            <button type="submit" id="inwSubmitBtn" class="w-full py-3 rounded-xl gold-gradient text-white text-sm font-extrabold shadow">बिल / सामान आवक सेव करें</button>
-          </form>
+            <div class="flex gap-2">
+              <button type="button" onclick="toggleInwardForm(false)" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold">बंद करें</button>
+              <button type="submit" id="inwSubmitBtn" class="flex-1 py-3 rounded-xl gold-gradient text-white text-sm font-extrabold shadow">बिल / सामान आवक सेव करें</button>
+            </div>
+            </form>
+          </div>
         </div>
 
         <!-- Custom Material Stock Manager -->
@@ -718,6 +727,76 @@
     </div>
   </div>
 
+  <div id="editBillModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4 overflow-y-auto" onclick="closeEditBillModal()">
+    <div class="bg-white w-full max-w-md rounded-2xl p-5 shadow-2xl border border-slate-200 my-auto" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-extrabold text-slate-900">✏️ बिल / सामान आवक Edit करें</h3>
+        <button type="button" onclick="closeEditBillModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">×</button>
+      </div>
+      <form onsubmit="saveEditedBill(event)" class="space-y-2.5">
+        <input type="hidden" id="ebId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">वेंडर / दुकान *</label>
+            <input type="text" id="ebVendor" list="partySuggestions" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">तारीख *</label>
+            <input type="date" id="ebDate" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">सामान का नाम *</label>
+            <input type="text" id="ebItem" list="itemSuggestions" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">चरण (Phase)</label>
+            <select id="ebPhase" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">मात्रा *</label>
+            <input type="number" id="ebQty" oninput="recalcEditBillTotal()" required min="0.01" step="any" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">यूनिट</label>
+            <input type="text" id="ebUnit" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">रेट ₹</label>
+            <input type="number" id="ebRate" oninput="recalcEditBillTotal()" min="0" step="any" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-emerald-900 mb-1">कुल बिल राशि ₹ *</label>
+            <input type="number" id="ebTotal" required min="1" step="any" class="w-full px-3 py-2 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm font-extrabold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">भुगतान स्थिति *</label>
+            <select id="ebPayStatus" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm bg-white font-bold">
+              <option value="Credit">उधार बाकी (Pending)</option>
+              <option value="UPI">Paid - UPI</option>
+              <option value="Cash">Paid - Cash (नकद)</option>
+              <option value="RTGS">Paid - RTGS / NEFT</option>
+              <option value="Cheque">Paid - Cheque</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">बिल नं. / गाड़ी नं. / नोट</label>
+          <input type="text" id="ebNote" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEditBillModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">रद्द</button>
+          <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-white text-xs font-extrabold">अपडेट सेव करें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="budgetModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4" onclick="closeBudgetModal()">
     <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-2xl" onclick="event.stopPropagation()">
       <h3 class="text-base font-extrabold mb-3">कुल बजट अपडेट करें</h3>
@@ -790,7 +869,7 @@
     ];
 
     const appState = {
-      appVersion: 'ks-smart-construction-erp-v2.5',
+      appVersion: 'ks-smart-construction-erp-v2.6',
       securityPin: '1234',
       unlocked: false,
       pinBuffer: '',
@@ -1003,7 +1082,7 @@
 
     function syncDatalistsAndSelects() {
       const phaseOpts = `<option value="">-- सामान्य --</option>` + appState.phases.map(p => `<option value="${p.id}">${escapeHTML(p.title)}</option>`).join('');
-      ['inwPhase','payPhase','miscPhase','qpPhaseInput','diaryPhaseInput'].forEach(id => {
+      ['inwPhase','ebPhase','payPhase','miscPhase','qpPhaseInput','diaryPhaseInput'].forEach(id => {
         const el = document.getElementById(id); if (!el) return;
         const v = el.value; el.innerHTML = phaseOpts; if (v) el.value = v;
       });
@@ -1035,18 +1114,40 @@
       return { days, earned, paid, balance: earned - paid };
     }
 
+    function normKey(s) {
+      return String(s || '').toLowerCase().replace(/[^a-z0-9ऀ-ॿ]/g, '');
+    }
+
     function getVendorDueByName(name) {
-      const k = name.trim().toLowerCase();
-      const billed = appState.vendorSupplies.filter(s => s.vendorName && s.vendorName.trim().toLowerCase() === k).reduce((s,x)=>s+(Number(x.totalAmount)||0),0)
-        + appState.miscWorks.filter(m => m.person && m.person.trim().toLowerCase() === k && m.payStatus === 'Pending').reduce((s,x)=>s+(Number(x.amount)||0),0);
-      const paid = appState.expenses.filter(e => e.vendor && e.vendor.trim().toLowerCase() === k).reduce((s,e)=>s+(Number(e.amount)||0),0);
-      return Math.max(0, billed - paid);
+      const k = normKey(name);
+      if (!k) return 0;
+      // Only count bills that are Credit (unpaid) OR have no matching paid expense
+      const totalBilled = appState.vendorSupplies
+        .filter(s => normKey(s.vendorName) === k)
+        .reduce((sum, x) => {
+          const isPaidStatus = x.payStatus && x.payStatus !== 'Credit' && x.payStatus !== 'Pending';
+          const hasLinkedExp = appState.expenses.some(e => e.linkedSupplyId === x.id);
+          // If bill is marked Paid (UPI/Cash/RTGS/Cheque) and somehow lacks linked expense, treat it as settled here so it doesn't show false pending due
+          if (isPaidStatus && !hasLinkedExp) return sum;
+          return sum + (Number(x.totalAmount) || 0);
+        }, 0)
+        + appState.miscWorks
+            .filter(m => normKey(m.person) === k && m.payStatus === 'Pending')
+            .reduce((sum, x) => sum + (Number(x.amount) || 0), 0);
+      const paid = appState.expenses
+        .filter(e => normKey(e.vendor) === k)
+        .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+      return Math.max(0, totalBilled - paid);
     }
 
     function getTotalDuesSummary() {
-      const vNames = new Set(appState.vendorSupplies.map(s => s.vendorName).filter(Boolean));
+      const keyMap = new Map();
+      appState.vendorSupplies.forEach(s => {
+        const k = normKey(s.vendorName);
+        if (k && !keyMap.has(k)) keyMap.set(k, s.vendorName);
+      });
       let vendorDue = 0;
-      vNames.forEach(n => { vendorDue += getVendorDueByName(n); });
+      keyMap.forEach(n => { vendorDue += getVendorDueByName(n); });
       let labourDue = 0;
       appState.workers.forEach(w => { const b = getWorkerFinancials(w).balance; if (b > 0) labourDue += b; });
       let miscPending = appState.miscWorks.filter(m => m.payStatus === 'Pending').reduce((s,m)=>s+(Number(m.amount)||0),0);
@@ -1183,6 +1284,74 @@
     }
 
     /* ---------- TAB 3: SMART INWARD / BILL & STOCK ---------- */
+    let lastSavedBillId = '';
+
+    window.toggleInwardForm = forceState => {
+      const wrap = document.getElementById('inwardFormWrap');
+      const arrow = document.getElementById('inwFormToggleArrow');
+      if (!wrap) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : wrap.classList.contains('hidden');
+      wrap.classList.toggle('hidden', !shouldOpen);
+      if (arrow) arrow.textContent = shouldOpen ? '▲' : '▼';
+    };
+
+    window.openEditBillModal = id => {
+      const b = appState.vendorSupplies.find(x => x.id === id);
+      if (!b) return;
+      syncDatalistsAndSelects();
+      document.getElementById('ebId').value = b.id;
+      document.getElementById('ebVendor').value = b.vendorName || '';
+      document.getElementById('ebDate').value = b.date || todayISO();
+      document.getElementById('ebItem').value = b.itemName || '';
+      document.getElementById('ebPhase').value = b.phaseId || '';
+      document.getElementById('ebQty').value = b.qty || 1;
+      document.getElementById('ebUnit').value = b.unit || 'Nos';
+      document.getElementById('ebRate').value = b.rate || 0;
+      document.getElementById('ebTotal').value = b.totalAmount || 0;
+      document.getElementById('ebPayStatus').value = b.payStatus || 'Credit';
+      document.getElementById('ebNote').value = b.billNote || '';
+      document.getElementById('editBillModal').classList.remove('hidden');
+    };
+    window.closeEditBillModal = () => document.getElementById('editBillModal').classList.add('hidden');
+    window.recalcEditBillTotal = () => {
+      const q = Number(document.getElementById('ebQty').value) || 0;
+      const r = Number(document.getElementById('ebRate').value) || 0;
+      if (q > 0 && r > 0) document.getElementById('ebTotal').value = Math.round(q * r);
+    };
+    window.saveEditedBill = e => {
+      e.preventDefault();
+      const id = document.getElementById('ebId').value;
+      const b = appState.vendorSupplies.find(x => x.id === id);
+      if (!b) return;
+      const vendorName = document.getElementById('ebVendor').value.trim();
+      const date = document.getElementById('ebDate').value || todayISO();
+      const itemName = document.getElementById('ebItem').value.trim();
+      const phaseId = document.getElementById('ebPhase').value || '';
+      const qty = Number(document.getElementById('ebQty').value) || 1;
+      const unit = document.getElementById('ebUnit').value.trim() || 'Nos';
+      const rate = Number(document.getElementById('ebRate').value) || 0;
+      const totalAmount = Number(document.getElementById('ebTotal').value) || Math.round(qty * rate);
+      const payStatus = document.getElementById('ebPayStatus').value;
+      const billNote = document.getElementById('ebNote').value.trim();
+
+      if (!vendorName || !itemName || totalAmount <= 0) return;
+      Object.assign(b, { vendorName, date, itemName, phaseId, qty, unit, rate: rate || Math.round(totalAmount / qty), totalAmount, payStatus, billNote });
+
+      // Sync linked expense
+      const expIdx = appState.expenses.findIndex(x => x.linkedSupplyId === id);
+      if (payStatus === 'Credit') {
+        if (expIdx > -1) appState.expenses.splice(expIdx, 1);
+      } else {
+        const expObj = { id: expIdx > -1 ? appState.expenses[expIdx].id : ('exp-' + Date.now()), date, category: 'मटेरियल / बिल (Material)', vendor: vendorName, phaseId, amount: totalAmount, mode: payStatus, description: `${itemName} (${qty} ${unit}) ${billNote}`, billPhotoUrl: b.billPhotoUrl || '', linkedSupplyId: id };
+        if (expIdx > -1) appState.expenses[expIdx] = expObj;
+        else appState.expenses.unshift(expObj);
+      }
+
+      lastSavedBillId = id;
+      saveAllData(); renderAll(); closeEditBillModal();
+      showToast(`✅ बिल अपडेट हो गया: ${vendorName} (${formatINR(totalAmount)})`);
+    };
+
     window.toggleInwStockSelect = () => {
       document.getElementById('inwStockLinkWrap').classList.toggle('hidden', !document.getElementById('inwTrackStock').checked);
     };
@@ -1288,20 +1457,33 @@
         appState.expenses.unshift({ id: 'exp-' + Date.now(), date, category: 'मटेरियल / बिल (Material)', vendor: vendorName, phaseId, amount: totalAmount, mode: payStatus, description: `${itemName} (${qty} ${unit}) ${billNote}`, billPhotoUrl, linkedSupplyId: supplyId });
       }
 
+      lastSavedBillId = supplyId;
+      document.getElementById('inwVendorName').value = '';
       document.getElementById('inwItemName').value = '';
       document.getElementById('inwQty').value = '1';
       document.getElementById('inwRate').value = '';
       document.getElementById('inwTotal').value = '';
       document.getElementById('inwNote').value = '';
+      document.getElementById('inwTrackStock').checked = false;
+      document.getElementById('inwStockLinkWrap').classList.add('hidden');
       clearBillPhoto();
+      toggleInwardForm(false);
+      const banner = document.getElementById('inwSavedBanner');
+      if (banner) {
+        banner.textContent = `✅ सेव हो गया: ${vendorName} — ${itemName} (${formatINR(totalAmount)} • ${payStatus === 'Credit' ? 'उधार' : 'Paid ' + payStatus})`;
+        banner.classList.remove('hidden');
+        setTimeout(() => banner.classList.add('hidden'), 6000);
+      }
       saveAllData(); renderAll();
       showToast(`✅ ${vendorName} — ${itemName} (${formatINR(totalAmount)}) सेव हो गया!`);
     };
 
     window.deleteBill = id => {
-      if (!confirm('यह बिल हटाएं?')) return;
+      if (!confirm('यह बिल (और इससे जुड़ा पेमेंट) हटाएं?')) return;
       appState.vendorSupplies = appState.vendorSupplies.filter(b => b.id !== id);
+      appState.expenses = appState.expenses.filter(e => e.linkedSupplyId !== id);
       saveAllData(); renderAll();
+      showToast('बिल हटा दिया गया।');
     };
 
     function renderInwardHistory() {
@@ -1321,9 +1503,10 @@
       const list = appState.vendorSupplies.filter(s => !q || `${s.vendorName} ${s.itemName} ${s.billNote}`.toLowerCase().includes(q));
       const box = document.getElementById('vendorBillsListContainer');
       box.innerHTML = !list.length ? '<div class="text-xs text-slate-400 text-center py-4">कोई बिल एंट्री नहीं</div>' : list.map(s => `
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+        <div class="p-3 rounded-xl ${s.id === lastSavedBillId ? 'bg-emerald-50 border-2 border-emerald-400' : 'bg-slate-50 border border-slate-200'} flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
+              ${s.id === lastSavedBillId ? '<span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[9px] font-extrabold">नया</span>' : ''}
               <strong class="text-xs font-extrabold">${escapeHTML(s.vendorName)}</strong>
               <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">${escapeHTML(s.itemName)} • ${s.qty} ${escapeHTML(s.unit)}</span>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.payStatus==='Credit'?'bg-rose-100 text-rose-700':'bg-emerald-100 text-emerald-800'}">${s.payStatus==='Credit'?'उधार':s.payStatus}</span>
@@ -1334,7 +1517,8 @@
           <div class="flex items-center gap-2 shrink-0">
             ${s.billPhotoUrl ? `<a href="${escapeHTML(s.billPhotoUrl)}" target="_blank" class="px-2 py-1 rounded bg-blue-600 text-white text-[10px] font-bold">बिल ↗</a>` : ''}
             <strong class="text-xs sm:text-sm font-extrabold">${formatINR(s.totalAmount)}</strong>
-            <button onclick="deleteBill('${s.id}')" class="text-red-500 font-bold text-sm">×</button>
+            <button type="button" onclick="openEditBillModal('${s.id}')" title="Edit Bill" class="px-1.5 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold">✏️</button>
+            <button type="button" onclick="deleteBill('${s.id}')" title="Delete Bill" class="text-red-500 font-bold text-sm px-1">×</button>
           </div>
         </div>`).join('');
     }
@@ -1568,7 +1752,9 @@
     };
 
     window.openDuesBreakdownModal = () => {
-      const vNames = Array.from(new Set(appState.vendorSupplies.map(s => s.vendorName).filter(Boolean)));
+      const vMap = new Map();
+      appState.vendorSupplies.forEach(s => { const k = normKey(s.vendorName); if (k && !vMap.has(k)) vMap.set(k, s.vendorName); });
+      const vNames = Array.from(vMap.values());
       const vRows = vNames.map(n => ({ n, d: getVendorDueByName(n) })).filter(x => x.d > 0);
       const wRows = appState.workers.map(w => ({ n: w.name, id: w.id, d: getWorkerFinancials(w).balance })).filter(x => x.d > 0);
       document.getElementById('duesBreakdownBody').innerHTML = `
